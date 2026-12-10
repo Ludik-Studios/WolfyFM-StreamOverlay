@@ -96,7 +96,6 @@ internal static class Program
             Visible = true
         };
 
-        // Doble clic en el ícono de bandeja alterna entre Spotify y YouTube
         _trayIcon.DoubleClick += (_, _) =>
         {
             _priority = (_priority == "spotify") ? "youtube" : "spotify";
@@ -131,7 +130,6 @@ internal static class Program
             try { return new Icon(customIco); } catch { }
         }
 
-        // Genera un ícono pixel-art retro de 16x16 en memoria
         using var bmp = new Bitmap(16, 16);
         using (var g = Graphics.FromImage(bmp))
         {
@@ -277,6 +275,34 @@ internal static class Program
 
         string title = string.IsNullOrWhiteSpace(props.Title) ? "Sin título" : props.Title;
         string artist = string.IsNullOrWhiteSpace(props.Artist) ? "Artista desconocido" : props.Artist;
+
+        // Spotify Desktop solo envía el primer artista por SMTC; extraer todos desde el título de ventana
+        string appId = (session.SourceAppUserModelId ?? "").ToLowerInvariant();
+        if (appId.Contains("spotify") && !string.IsNullOrWhiteSpace(props.Title))
+        {
+            string suffix = $" - {props.Title}";
+            foreach (var proc in Process.GetProcessesByName("Spotify"))
+            {
+                using (proc)
+                {
+                    try
+                    {
+                        string winTitle = proc.MainWindowTitle;
+                        if (!string.IsNullOrEmpty(winTitle) && winTitle.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+                        {
+                            string allArtists = winTitle[..^suffix.Length].Trim();
+                            if (!string.IsNullOrEmpty(allArtists))
+                            {
+                                artist = allArtists;
+                            }
+                            break;
+                        }
+                    }
+                    catch { }
+                }
+            }
+        }
+
         string trackKey = $"{session.SourceAppUserModelId}|{title}|{artist}";
 
         if (trackKey != _lastTrackKey)
