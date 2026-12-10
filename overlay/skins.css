@@ -1,0 +1,197 @@
+﻿/* 1. Clásico Gris (Win95/98) */
+[data-skin="classic_gray"] {
+    --bg-main: #c0c0c0;
+}
+
+/* 2. Lavanda */
+[data-skin="lavender"] {
+    --bg-main: #b2b2e6;
+    --inset-bg: #b2b2e6;
+    --btn-bg: #b2b2e6;
+    --text-sub: #181838;
+    --border-light: #ececff;
+    --border-inner-light: #d6d6fa;
+    --border-shadow: #7272ad;
+    --border-dark: #1c1c3d;
+    --title-start: #52529c;
+    --title-end: #8e8ed6;
+    --progress-fill: #9898d4;
+    --menu-hover-bg: #52529c;
+    --icon-accent: #3e3e8a;
+}
+
+/* 3. Rosa Pastel */
+[data-skin="pastel_pink"] {
+    --bg-main: #cbb0b6;
+    --inset-bg: #cbb0b6;
+    --btn-bg: #cbb0b6;
+    --text-sub: #24171a;
+    --border-light: #f5e6e9;
+    --border-inner-light: #e3cdd2;
+    --border-shadow: #8c7278;
+    --border-dark: #2b1d20;
+    --title-start: #877378;
+    --title-end: #b0989e;
+    --title-text: #f2e9eb;
+    --progress-fill: #b599a0;
+    --menu-hover-bg: #877378;
+    --icon-accent: #6b5459;
+}
+
+/* 4. Azul Pizarra */
+[data-skin="slate_blue"] {
+    --bg-main: #a6bccb;
+    --inset-bg: #a6bccb;
+    --btn-bg: #a6bccb;
+    --text-sub: #142029;
+    --border-light: #e1eff8;
+    --border-inner-light: #c8dbe8;
+    --border-shadow: #667c8c;
+    --border-dark: #1b2832;
+    --title-start: #6c8496;
+    --title-end: #9cb3c4;
+    --title-text: #eef5fa;
+    --progress-fill: #8fa7b8;
+    --menu-hover-bg: #587082;
+    --icon-accent: #435969;
+}
+
+/* 5. Oxidado (S.T.A.L.K.E.R. / Metro) */
+[data-skin="rusted"] {
+    --bg-main: #463224;
+    --bg-texture: radial-gradient(circle at 15% 20%, rgba(163, 73, 28, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(122, 48, 16, 0.55) 0%, transparent 50%),
+    repeating-linear-gradient(135deg, rgba(20, 12, 7, 0.18) 0px, rgba(20, 12, 7, 0.18) 2px, transparent 2px, transparent 6px);
+    --inset-bg: #2b1e15;
+    --btn-bg: #463224;
+    --text-main: #f0d3b6;
+    --text-sub: #c79b73;
+    --text-shadow: 1px 1px 0 #140b06;
+    --border-light: #8f5939;
+    --border-inner-light: #6b432b;
+    --border-shadow: #24160d;
+    --border-dark: #0d0704;
+    --title-start: #5e2912;
+    --title-end: #964820;
+    --title-text: #ffe2c4;
+    --progress-fill: #9e461b;
+    --menu-hover-bg: #8f421d;
+    --menu-hover-text: #ffe8d1;
+    --icon-main: #f0d3b6;
+    --icon-accent: #ff8c42;
+    --cover-filter: sepia(0.28) contrast(1.08);
+}
+
+/* 6. Holográfico (Fallout / Pip-Boy) */
+[data-skin="holographic"] {
+    --bg-main: rgba(7, 28, 14, 0.72);
+    --bg-texture: repeating-linear-gradient(0deg, rgba(26, 255, 102, 0.08) 0px, rgba(26, 255, 102, 0.08) 1px, transparent 1px, transparent 3px);
+    --backdrop-blur: blur(6px);
+    --inset-bg: rgba(4, 18, 9, 0.75);
+    --btn-bg: rgba(7, 28, 14, 0.72);
+    --text-main: #4dff88;
+    --text-sub: #28cc60;
+    --text-shadow: 0 0 5px rgba(77, 255, 136, 0.65);
+    --border-light: #33ff77;
+    --border-inner-light: #1cc956;
+    --border-shadow: #0f6e30;
+    --border-dark: #073b19;
+    --window-glow: 0 0 10px rgba(38, 255, 110, 0.35), inset 0 0 12px rgba(38, 255, 110, 0.18);
+    --title-start: rgba(18, 128, 56, 0.75);
+    --title-end: rgba(9, 64, 28, 0.85);
+    --title-text: #b3ffcc;
+    --progress-fill: rgba(38, 255, 110, 0.32);
+    --menu-hover-bg: #26ff6e;
+    --menu-hover-text: #041a0b;
+    --icon-main: #4dff88;
+    --icon-accent: #66ff99;
+    --cover-filter: contrast(1.1) brightness(0.95) drop-shadow(0 0 2px #1aff66);
+}
+
+/* 7. Frutiger Aero (Marco cristalino transparente + panel interior aqua) */
+[data-skin="frutiger_aero"] {
+    --bg-main: rgba(145, 224, 252, 0.28);
+    --bg-texture: linear-gradient(125deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.10) 35%, rgba(120, 235, 210, 0.28) 52%, rgba(255, 255, 255, 0.36) 100%);
+    --backdrop-blur: blur(9px);
+    --body-bg: rgba(235, 250, 255, 0.62);
+    --body-border: 1px solid rgba(255, 255, 255, 0.85);
+    --inset-bg: rgba(242, 253, 255, 0.65);
+    --btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(212, 244, 255, 0.85) 49%, rgba(156, 228, 255, 0.85) 51%, rgba(204, 247, 235, 0.92) 100%);
+    --text-main: #03253a;
+    --text-sub: #084561;
+    --text-shadow: 0 0 5px rgba(255, 255, 255, 0.95);
+    --border-light: rgba(255, 255, 255, 0.92);
+    --border-inner-light: rgba(255, 255, 255, 0.65);
+    --border-shadow: rgba(55, 145, 185, 0.55);
+    --border-dark: rgba(14, 88, 122, 0.78);
+    --window-glow: 0 4px 14px rgba(0, 150, 210, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+    --window-radius: 7px;
+    --btn-radius: 4px;
+    --title-start: rgba(0, 119, 182, 0.78);
+    --title-end: rgba(0, 180, 216, 0.68);
+    --title-text: #ffffff;
+    --progress-fill: linear-gradient(180deg, #7ef29d 0%, #2ec4b6 50%, #0096c7 100%);
+    --menu-hover-bg: rgba(0, 150, 199, 0.82);
+    --menu-hover-text: #ffffff;
+    --icon-main: #04395e;
+    --icon-accent: #0077b6;
+    --cover-filter: saturate(1.06);
+}
+
+/* 8. Classic (Windows Vista Aero Glass ahumado transparente) */
+[data-skin="vista_classic"] {
+    --bg-main: rgba(14, 20, 28, 0.34);
+    --bg-texture: linear-gradient(125deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 36%, rgba(110, 180, 220, 0.16) 50%, rgba(0, 0, 0, 0.22) 100%);
+    --backdrop-blur: blur(9px);
+    --body-bg: rgba(12, 18, 25, 0.58);
+    --body-border: 1px solid rgba(155, 205, 235, 0.45);
+    --inset-bg: rgba(10, 15, 22, 0.52);
+    --btn-bg: linear-gradient(180deg, rgba(98, 116, 134, 0.68) 0%, rgba(48, 60, 72, 0.78) 49%, rgba(20, 28, 36, 0.88) 51%, rgba(36, 52, 66, 0.84) 100%);
+    --text-main: #f4f9fc;
+    --text-sub: #c2d6e3;
+    --text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+    --border-light: rgba(175, 220, 245, 0.75);
+    --border-inner-light: rgba(255, 255, 255, 0.32);
+    --border-shadow: rgba(25, 40, 52, 0.65);
+    --border-dark: rgba(5, 10, 15, 0.82);
+    --window-glow: 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    --window-radius: 6px;
+    --btn-radius: 3px;
+    --title-start: rgba(10, 16, 24, 0.65);
+    --title-end: rgba(38, 68, 88, 0.52);
+    --title-text: #ffffff;
+    --progress-fill: linear-gradient(180deg, #52d681 0%, #1ea853 50%, #137a3b 100%);
+    --menu-hover-bg: rgba(76, 148, 189, 0.68);
+    --menu-hover-text: #ffffff;
+    --icon-main: #eef6fa;
+    --icon-accent: #7ad0ff;
+}
+
+/* 9. Windows 7 (Aero Glass cielo transparente con haces de luz) */
+[data-skin="windows_7"] {
+    --bg-main: rgba(138, 198, 246, 0.25);
+    --bg-texture: linear-gradient(118deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.08) 30%, rgba(255, 255, 255, 0.42) 46%, rgba(125, 190, 242, 0.14) 64%, rgba(255, 255, 255, 0.34) 100%);
+    --backdrop-blur: blur(9px);
+    --body-bg: rgba(238, 246, 254, 0.66);
+    --body-border: 1px solid rgba(130, 175, 215, 0.85);
+    --inset-bg: rgba(232, 245, 255, 0.55);
+    --btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(226, 242, 255, 0.82) 49%, rgba(188, 222, 248, 0.82) 51%, rgba(218, 239, 255, 0.90) 100%);
+    --text-main: #081c30;
+    --text-sub: #143656;
+    --text-shadow: 0 0 6px rgba(255, 255, 255, 0.98);
+    --border-light: rgba(255, 255, 255, 0.90);
+    --border-inner-light: rgba(255, 255, 255, 0.65);
+    --border-shadow: rgba(70, 120, 165, 0.55);
+    --border-dark: rgba(28, 62, 94, 0.78);
+    --window-glow: 0 4px 14px rgba(45, 115, 180, 0.32), inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+    --window-radius: 7px;
+    --btn-radius: 3px;
+    --title-start: rgba(65, 140, 205, 0.42);
+    --title-end: rgba(145, 205, 250, 0.34);
+    --title-text: #061829;
+    --progress-fill: linear-gradient(180deg, #7cd4ff 0%, #26a0da 50%, #137cb8 100%);
+    --menu-hover-bg: rgba(43, 136, 216, 0.82);
+    --menu-hover-text: #ffffff;
+    --icon-main: #0a2540;
+    --icon-accent: #136cb5;
+}

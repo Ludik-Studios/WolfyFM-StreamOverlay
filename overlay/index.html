@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" data-skin="classic_gray">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolfy FM - Stream Widget</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="skins.css" />
+</head>
+<body>
+
+<div class="win98-window" id="win98-window">
+    <!-- Barra de título -->
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <img id="window-icon" class="window-icon" alt="icon" />
+            <span class="title-bar-text" id="window-title">Wolfy FM</span>
+        </div>
+        <div class="title-bar-controls">
+            <div class="win-btn-small" id="btn-minimize" title="Alternar modo compacto">_</div>
+            <div class="win-btn-small" id="btn-expand" title="Expandir ventana">□</div>
+        </div>
+    </div>
+
+    <!-- Barra de menú -->
+    <div class="menu-bar">
+        <span class="menu-item" id="menu-prev" title="Canción anterior"><u>A</u>nterior</span>
+        <span class="menu-item" id="menu-next" title="Siguiente canción"><u>S</u>iguiente</span>
+        <span class="menu-item" id="menu-history" title="Ver última canción"><u>H</u>istorial</span>
+        <span class="menu-item" id="menu-about" title="Info del reproductor"><u>A</u>cerca de</span>
+        <span class="menu-item" id="menu-skins" title="Cambiar apariencia"><u>S</u>kins</span>
+
+        <div class="skins-dropdown" id="skins-dropdown"></div>
+
+        <button class="menu-icon-btn" id="btn-hard-refresh" title="Refrescar portada y datos">
+            <svg width="13" height="13" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                <path d="M3,2 H9 V4 H11 L8.5,6.5 L6,4 H8 V3 H4 V5 H3 Z" fill="var(--icon-accent)"/>
+                <path d="M9,10 H3 V8 H1 L3.5,5.5 L6,8 H4 V9 H8 V7 H9 Z" fill="var(--icon-accent)"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="window-body" id="window-body">
+        <div class="cover-frame">
+            <img id="cover-img" alt="Portada" />
+        </div>
+
+        <div class="player-info">
+            <div class="track-meta" id="track-meta">
+                <div class="song-title" id="song-title">
+                    <span class="marquee-text" id="song-title-text">Esperando música...</span>
+                </div>
+                <div class="song-artist" id="song-artist">
+                    <span class="marquee-text" id="song-artist-text">Windows Media</span>
+                </div>
+            </div>
+
+            <!-- Controles en modo compacto -->
+            <div class="compact-controls">
+                <button class="win98-btn btn-mini" id="compact-refresh-btn" title="Refrescar datos">
+                    <svg width="11" height="11" viewBox="0 0 12 12" shape-rendering="crispEdges">
+                        <path d="M3,2 H9 V4 H11 L8.5,6.5 L6,4 H8 V3 H4 V5 H3 Z" fill="var(--icon-accent)"/>
+                        <path d="M9,10 H3 V8 H1 L3.5,5.5 L6,8 H4 V9 H8 V7 H9 Z" fill="var(--icon-accent)"/>
+                    </svg>
+                </button>
+                <button class="win98-btn btn-mini" id="compact-prev-btn" title="Anterior">◀◀</button>
+                <button class="win98-btn btn-mini" id="compact-play-btn" title="Reproducir / Pausar">▶</button>
+                <button class="win98-btn btn-mini" id="compact-next-btn" title="Siguiente">▶▶</button>
+                <button class="win98-btn btn-mini" id="compact-priority-btn" title="Cambiar prioridad Spotify / YouTube"></button>
+            </div>
+
+            <div class="progress-volume-row">
+                <div class="timer-box" id="timer-box" title="Haz clic para adelantar o retroceder">
+                    <div class="progress-fill" id="progress-fill"></div>
+                    <span class="timer-text" id="timer-text">00:00 / 00:00</span>
+                </div>
+
+                <div class="volume-control" id="volume-control" title="Ajustar indicador visual">
+                    <div class="volume-track" id="volume-track">
+                        <div class="volume-thumb" id="volume-thumb"></div>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <polygon points="2,6 5,6 9,2 9,14 5,10 2,10" fill="#ffd700" stroke="var(--icon-main)" stroke-width="1"/>
+                        <path d="M11,5 Q13,8 11,11" fill="none" stroke="var(--icon-main)" stroke-width="1.2"/>
+                        <path d="M13,3 Q16,8 13,13" fill="none" stroke="var(--icon-main)" stroke-width="1.2"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <button class="win98-btn btn-play" id="play-status-btn" title="Reproducir / Pausar">Reproducir</button>
+                <button class="win98-btn btn-icon" id="btn-priority" title="Prioridad: Spotify (clic para cambiar)"></button>
+
+                <button class="win98-btn btn-icon" id="btn-prev" title="Canción anterior">
+                    <svg width="14" height="12" viewBox="0 0 14 12" shape-rendering="crispEdges">
+                        <rect x="2" y="2" width="2" height="8" fill="var(--icon-main)"/>
+                        <polygon points="11,2 5,6 11,10" fill="var(--icon-main)"/>
+                    </svg>
+                </button>
+
+                <button class="win98-btn btn-icon" id="btn-next" title="Siguiente canción">
+                    <svg width="14" height="12" viewBox="0 0 14 12" shape-rendering="crispEdges">
+                        <polygon points="3,2 9,6 3,10" fill="var(--icon-main)"/>
+                        <rect x="10" y="2" width="2" height="8" fill="var(--icon-main)"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de estado -->
+    <div class="status-bar">
+        <span id="status-text">Prioridad: Spotify</span>
+        <div class="resize-grip"></div>
+    </div>
+</div>
+
+<script src="skins.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
