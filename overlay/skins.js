@@ -86,3 +86,116 @@ function initSkinsMenu(onSkinChanged, baseUrl = "http://localhost:5123") {
     applySkin(currentSkinId, false, false);
     return { closeDropdown, syncFromServer };
 }
+
+function applyMarqueeToElement(el, mode, direction = "left", force = false) {
+    if (!el) return;
+
+    const normalized = (mode === "always" || mode === "off") ? mode : "auto";
+    const dir = (direction === "right" || direction === "loop") ? direction : "left";
+
+    el.setAttribute("data-marquee", normalized);
+    el.setAttribute("data-marquee-dir", dir);
+    el.classList.remove("is-scrolling");
+
+    const container = el.parentElement;
+    if (!container) return;
+
+    if (normalized === "off") {
+        el.classList.remove("is-marquee-linear", "is-marquee-loop");
+        el.dataset.marqueeSig = "off";
+        return;
+    }
+
+    const cw = container.clientWidth;
+    const tw = el.scrollWidth;
+    if (cw <= 0) return;
+
+    const overflow = Math.ceil(tw - cw);
+    if (normalized === "auto" && overflow <= 2) {
+        el.classList.remove("is-marquee-linear", "is-marquee-loop");
+        el.dataset.marqueeSig = `static|${el.textContent}|${cw}|${tw}`;
+        return;
+    }
+
+    if (dir === "loop") {
+        let fromPx = 0;
+        let toPx = 0;
+
+        if (tw < cw - 4) {
+            // Texto corto: empieza a la izquierda, va hasta el borde derecho y regresa a la izquierda
+            fromPx = 0;
+            toPx = Math.floor(cw - tw);
+        } else if (overflow > 2) {
+            // Texto largo: empieza desplazado a la izquierda, recorre a la derecha hasta 0 y regresa a la izquierda
+            fromPx = -overflow;
+            toPx = 0;
+        } else {
+            // Ancho casi exacto al contenedor
+            fromPx = -20;
+            toPx = 20;
+        }
+
+        const sig = `loop|${normalized}|${el.textContent}|${cw}|${tw}|${fromPx}|${toPx}`;
+        if (!force && el.dataset.marqueeSig === sig && el.classList.contains("is-marquee-loop")) {
+            return;
+        }
+
+        el.dataset.marqueeSig = sig;
+        el.classList.remove("is-marquee-linear", "is-marquee-loop");
+
+        const travel = Math.abs(toPx - fromPx);
+        const durSec = Math.max(3.5, Math.min(24, 2.2 + (travel * 2) / 55));
+
+        el.style.setProperty("--loop-from", `${fromPx}px`);
+        el.style.setProperty("--loop-to", `${toPx}px`);
+        el.style.setProperty("--loop-dur", `${durSec.toFixed(2)}s`);
+        void el.offsetWidth;
+        el.classList.add("is-marquee-loop");
+        return;
+    }
+
+    // Desplazamiento continuo en una dirección (left o right)
+    const sig = `${dir}|${normalized}|${el.textContent}|${cw}|${tw}`;
+    if (!force && el.dataset.marqueeSig === sig && el.classList.contains("is-marquee-linear")) {
+        return;
+    }
+
+    el.dataset.marqueeSig = sig;
+    el.classList.remove("is-marquee-linear", "is-marquee-loop");
+
+    const totalDist = cw + tw;
+    const durSec = Math.max(4.5, Math.min(28, totalDist / 48));
+
+    if (dir === "right") {
+        el.style.setProperty("--marquee-start", `-${tw}px`);
+        el.style.setProperty("--marquee-end", `${cw}px`);
+    } else {
+        el.style.setProperty("--marquee-start", `${cw}px`);
+        el.style.setProperty("--marquee-end", `-${tw}px`);
+    }
+
+    el.style.setProperty("--always-dur", `${durSec.toFixed(2)}s`);
+    void el.offsetWidth;
+    el.classList.add("is-marquee-linear");
+}
+
+function syncMarqueeMode(mode, direction = "left", force = false) {
+    if (typeof direction === "boolean") {
+        force = direction;
+        direction = "left";
+    }
+    requestAnimationFrame(() => {
+        document.querySelectorAll(".marquee-text").forEach(el => {
+            applyMarqueeToElement(el, mode, direction, force);
+        });
+    });
+}
+
+function syncPlayerMarqueeModes(titleMode, artistMode, titleDir = "left", artistDir = "left", force = false) {
+    requestAnimationFrame(() => {
+        const titleEl = document.querySelector(".song-title .marquee-text") || document.querySelector(".song-title.marquee-text");
+        const artistEl = document.querySelector(".song-artist .marquee-text") || document.querySelector(".song-artist.marquee-text");
+        applyMarqueeToElement(titleEl, titleMode, titleDir, force);
+        applyMarqueeToElement(artistEl, artistMode, artistDir, force);
+    });
+}

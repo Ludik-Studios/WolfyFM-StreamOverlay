@@ -27,6 +27,14 @@
     --cover-filter: none;
     --scroll-dur: 8s;
     --scroll-dist: 0px;
+    --scroll-from: 0px;
+    --scroll-to: 0px;
+    --marquee-start: 100%;
+    --marquee-end: -100%;
+    --always-dur: 8s;
+    --loop-from: 0px;
+    --loop-to: 0px;
+    --loop-dur: 6s;
 }
 
 * {
@@ -346,13 +354,13 @@ body {
 
 @keyframes marqueePingPong {
     0%, 16% {
-        transform: translateX(0);
+        transform: translateX(var(--scroll-from, 0px));
     }
     46%, 62% {
-        transform: translateX(var(--scroll-dist, 0px));
+        transform: translateX(var(--scroll-to, var(--scroll-dist, 0px)));
     }
     92%, 100% {
-        transform: translateX(0);
+        transform: translateX(var(--scroll-from, 0px));
     }
 }
 
@@ -387,7 +395,7 @@ body {
     left: 0;
     top: 0;
     bottom: 0;
-    width: 0%;
+    width: 0;
     background: var(--progress-fill);
     transition: width 0.25s linear;
     z-index: 1;
@@ -564,4 +572,57 @@ body {
 
 .win98-window.compact .compact-controls {
     display: flex;
+}
+
+/* Modos de marquesina (Izq / Der / Loop) */
+@keyframes wolfy-marquee-linear {
+    0% {
+        transform: translateX(var(--marquee-start, 100%));
+    }
+    100% {
+        transform: translateX(var(--marquee-end, -100%));
+    }
+}
+
+@keyframes wolfy-marquee-bounce {
+    0%, 10% {
+        transform: translateX(var(--loop-from, 0px));
+    }
+    45%, 55% {
+        transform: translateX(var(--loop-to, 0px));
+    }
+    90%, 100% {
+        transform: translateX(var(--loop-from, 0px));
+    }
+}
+
+.marquee-text.is-marquee-linear {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    will-change: transform;
+    animation: wolfy-marquee-linear var(--always-dur, 8s) linear infinite !important;
+}
+
+.marquee-text.is-marquee-loop {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    will-change: transform;
+    animation: wolfy-marquee-bounce var(--loop-dur, 6s) linear infinite !important;
+}
+
+.marquee-text.is-marquee-linear:hover,
+.marquee-text.is-marquee-loop:hover,
+.track-meta:hover .marquee-text.is-marquee-linear,
+.track-meta:hover .marquee-text.is-marquee-loop,
+.status-bar:hover .marquee-text.is-marquee-linear,
+.status-bar:hover .marquee-text.is-marquee-loop {
+    animation-play-state: paused !important;
+}
+
+.marquee-text[data-marquee="off"],
+.marquee-text[data-marquee="off"].is-scrolling,
+.marquee-text[data-marquee="off"].is-marquee-linear,
+.marquee-text[data-marquee="off"].is-marquee-loop {
+    animation: none !important;
+    transform: translateX(0) !important;
 }

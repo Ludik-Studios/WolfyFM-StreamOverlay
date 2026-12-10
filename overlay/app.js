@@ -147,6 +147,16 @@ function updatePriorityUI(priority) {
 function renderData(data) {
     if (data.skin) {
         skinsController?.syncFromServer?.(data.skin);
+
+        if (typeof syncPlayerMarqueeModes === "function") {
+            syncPlayerMarqueeModes(
+                data.titleMarqueeMode,
+                data.artistMarqueeMode,
+                data.titleMarqueeDir,
+                data.artistMarqueeDir
+            );
+        }
+    
     }
 
     if (!data.active) {

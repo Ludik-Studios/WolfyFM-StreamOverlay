@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-skin="classic_gray">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolfy Control Panel</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="skins.css" />
+    <link rel="stylesheet" href="panel.css" />
+</head>
+<body class="panel-page">
+
+<div class="win98-window panel-window" id="panel-window">
+    <!-- Barra de título -->
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <img id="window-icon" class="window-icon" alt="icon" />
+            <span class="title-bar-text">Wolfy Control Panel</span>
+        </div>
+        <div class="title-bar-controls">
+            <span class="bridge-pill" id="bridge-pill">Conectando...</span>
+        </div>
+    </div>
+
+    <!-- Barra de menú rápida -->
+    <div class="menu-bar panel-menu">
+        <a class="menu-item menu-link" href="index.html" target="_blank" title="Abrir Wolfy FM en otra pestaña"><u>R</u>eproductor</a>
+        <a class="menu-item menu-link" href="counter.html" target="_blank" title="Abrir Wolfy Stats en otra pestaña"><u>C</u>ontador</a>
+        <span class="menu-item" id="menu-refresh-all" title="Refrescar caché de medios y sincronizar Twitch"><u>A</u>ctualizar todo</span>
+    </div>
+
+    <!-- Pestañas estilo Windows 98 -->
+    <div class="window-body panel-body">
+        <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" data-tab="general" type="button">General y Skins</button>
+            <button class="tab-btn" data-tab="counter" type="button">Contador y Metas</button>
+            <button class="tab-btn" data-tab="connections" type="button">Twitch y Streamlabs</button>
+        </div>
+
+        <div class="tab-surface">
+            <!-- TAB 1: GENERAL, MEDIA, SKINS Y MARQUESINA -->
+            <section class="tab-pane active" id="tab-general">
+                <fieldset class="win98-group">
+                    <legend>Apariencia global (sincronizada)</legend>
+                    <div class="skins-grid" id="skins-grid"></div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Reproductor y prioridad (Wolfy FM)</legend>
+
+                    <div class="media-preview">
+                        <div class="media-meta">
+                            <div class="media-title" id="media-title">Sin reproducción activa</div>
+                            <div class="media-artist" id="media-artist">—</div>
+                        </div>
+                        <div class="media-transport">
+                            <button class="win98-btn transport-btn" id="btn-prev" type="button" title="Anterior">⏮</button>
+                            <button class="win98-btn transport-btn" id="btn-toggle" type="button" title="Reproducir / Pausar">⏯</button>
+                            <button class="win98-btn transport-btn" id="btn-next" type="button" title="Siguiente">⏭</button>
+                        </div>
+                    </div>
+
+                    <div class="priority-row">
+                        <span class="field-label">Fuente prioritaria:</span>
+                        <div class="priority-buttons">
+                            <button class="win98-btn prio-btn" id="btn-prio-spotify" type="button">Spotify</button>
+                            <button class="win98-btn prio-btn" id="btn-prio-youtube" type="button">YouTube / Nav.</button>
+                            <button class="win98-btn" id="btn-refresh-cache" type="button">Refrescar caché</button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Animación de texto (Marquesina)</legend>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Reproductor — Título:</span>
+                        <div class="marquee-controls-right">
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-btn" data-target="playerTitle" data-mode="auto" type="button">Auto</button>
+                                <button class="win98-btn marquee-btn" data-target="playerTitle" data-mode="always" type="button">Siempre</button>
+                                <button class="win98-btn marquee-btn" data-target="playerTitle" data-mode="off" type="button">Apagado</button>
+                            </div>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-dir-btn" data-target="playerTitleDir" data-dir="left" type="button" title="Mover hacia la izquierda">← Izq</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerTitleDir" data-dir="right" type="button" title="Mover hacia la derecha">Der →</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerTitleDir" data-dir="loop" type="button" title="Ir a la derecha y volver a la izquierda">⇄ Loop</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Reproductor — Artista:</span>
+                        <div class="marquee-controls-right">
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-btn" data-target="playerArtist" data-mode="auto" type="button">Auto</button>
+                                <button class="win98-btn marquee-btn" data-target="playerArtist" data-mode="always" type="button">Siempre</button>
+                                <button class="win98-btn marquee-btn" data-target="playerArtist" data-mode="off" type="button">Apagado</button>
+                            </div>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-dir-btn" data-target="playerArtistDir" data-dir="left" type="button" title="Mover hacia la izquierda">← Izq</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerArtistDir" data-dir="right" type="button" title="Mover hacia la derecha">Der →</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerArtistDir" data-dir="loop" type="button" title="Ir a la derecha y volver a la izquierda">⇄ Loop</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Contador (Wolfy Stats):</span>
+                        <div class="marquee-controls-right">
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-btn" data-target="counter" data-mode="auto" type="button">Auto</button>
+                                <button class="win98-btn marquee-btn" data-target="counter" data-mode="always" type="button">Siempre</button>
+                                <button class="win98-btn marquee-btn" data-target="counter" data-mode="off" type="button">Apagado</button>
+                            </div>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-dir-btn" data-target="counterDir" data-dir="left" type="button" title="Mover hacia la izquierda">← Izq</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="counterDir" data-dir="right" type="button" title="Mover hacia la derecha">Der →</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="counterDir" data-dir="loop" type="button" title="Ir a la derecha y volver a la izquierda">⇄ Loop</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marquee-hint">Auto: solo si no cabe • Siempre: recorre todo el tiempo • Apagado: fijo • ← Izq / Der → / ⇄ Loop (ida y vuelta)</div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 2: CONTADOR Y METAS -->
+            <section class="tab-pane" id="tab-counter">
+                <fieldset class="win98-group">
+                    <legend>Estado en vivo (Wolfy Stats)</legend>
+                    <div class="live-stats-grid">
+                        <div class="live-stat-card">
+                            <div class="live-stat-top">
+                                <strong>Seguidores</strong>
+                                <div class="mini-actions">
+                                    <button class="win98-btn mini-btn" id="btn-f-minus" type="button">-</button>
+                                    <button class="win98-btn mini-btn" id="btn-f-plus" type="button">+</button>
+                                </div>
+                            </div>
+                            <div class="timer-box stat-bar">
+                                <div class="progress-fill" id="followers-fill"></div>
+                                <span class="timer-text stat-value" id="followers-text">0 / 100</span>
+                            </div>
+                        </div>
+
+                        <div class="live-stat-card">
+                            <div class="live-stat-top">
+                                <strong>Suscriptores</strong>
+                                <div class="mini-actions">
+                                    <button class="win98-btn mini-btn" id="btn-s-minus" type="button">-</button>
+                                    <button class="win98-btn mini-btn" id="btn-s-plus" type="button">+</button>
+                                    <button class="win98-btn mini-btn reset-btn" id="btn-s-reset" type="button" title="Reiniciar subs a 0">0</button>
+                                </div>
+                            </div>
+                            <div class="timer-box stat-bar">
+                                <div class="progress-fill" id="subs-fill"></div>
+                                <span class="timer-text stat-value" id="subs-text">0 / 10</span>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Editar valores y marquesina</legend>
+                    <div class="form-grid-3">
+                        <label>Seguidores <input type="number" id="input-followers" min="0" /></label>
+                        <label>Meta Seg. <input type="number" id="input-followers-goal" min="0" /></label>
+                        <label title="Auto-avance local si no hay meta en Twitch">Auto Seg + <input type="number" id="input-followers-step" min="0" /></label>
+
+                        <label>Suscriptores <input type="number" id="input-subs" min="0" /></label>
+                        <label>Meta Subs <input type="number" id="input-subs-goal" min="0" /></label>
+                        <label title="Auto-avance local al llegar a la meta">Auto Subs + <input type="number" id="input-subs-step" min="0" /></label>
+                    </div>
+
+                    <div class="form-stack">
+                        <label>
+                            <span>Último follower / sub:</span>
+                            <input type="text" id="input-last-supporter" placeholder="Ej: Wolfy" />
+                        </label>
+                        <label>
+                            <span>Texto inferior (usa {nombre} opcional):</span>
+                            <input type="text" id="input-ticker-text" placeholder="Ej: Último follow/sub:" />
+                        </label>
+                    </div>
+
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-reload-form" type="button">Cargar actuales</button>
+                        <button class="win98-btn" id="btn-save-counter" type="button">Guardar contador</button>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 3: CONEXIONES Y TOKENS -->
+            <section class="tab-pane" id="tab-connections">
+                <fieldset class="win98-group">
+                    <legend>Twitch API — Metas y seguidores reales</legend>
+                    <div class="conn-status-row">
+                        <span>Estado: <strong id="tw-status">Sin configurar</strong></span>
+                        <span class="conn-hint" id="tw-goal-badge"></span>
+                    </div>
+                    <div class="form-grid-2">
+                        <label>
+                            <span>Client ID:</span>
+                            <input type="text" id="input-tw-client-id" placeholder="Pega tu Client ID" />
+                        </label>
+                        <label>
+                            <span>Client Secret:</span>
+                            <input type="password" id="input-tw-client-secret" placeholder="Pega tu Client Secret" />
+                        </label>
+                    </div>
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-sync-twitch" type="button">Sincronizar ahora</button>
+                        <button class="win98-btn" id="btn-save-twitch" type="button">Guardar credenciales</button>
+                        <button class="win98-btn" id="btn-connect-twitch" type="button">Autorizar en Twitch</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Streamlabs — Alertas en vivo (Socket API)</legend>
+                    <div class="conn-status-row">
+                        <span>Estado: <strong id="sl-status">Sin token</strong></span>
+                    </div>
+                    <div class="form-stack">
+                        <label>
+                            <span>Token API Socket (el campo largo que empieza con eyJ...):</span>
+                            <input type="password" id="input-sl-token" placeholder="Pega tu Socket API Token de Streamlabs" />
+                        </label>
+                    </div>
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-save-streamlabs" type="button">Guardar token</button>
+                    </div>
+                </fieldset>
+            </section>
+        </div>
+    </div>
+
+    <!-- Barra de estado inferior -->
+    <div class="status-bar panel-status-bar">
+        <span id="status-text">Listo</span>
+        <div class="resize-grip"></div>
+    </div>
+</div>
+
+<script src="skins.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

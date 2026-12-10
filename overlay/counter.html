@@ -25,7 +25,6 @@
 
     <!-- Barra de menú -->
     <div class="menu-bar">
-        <span class="menu-item" id="menu-edit" title="Editar valores, metas y conexiones"><u>E</u>ditar</span>
         <span class="menu-item" id="menu-skins" title="Cambiar apariencia (sincronizada)"><u>S</u>kins</span>
         <div class="skins-dropdown" id="skins-dropdown"></div>
     </div>
@@ -71,52 +70,9 @@
                 <span class="timer-text stat-value" id="subs-text">0 / 10</span>
             </div>
         </div>
-
-        <!-- Panel de edición manual y conexiones -->
-        <div class="edit-panel" id="edit-panel">
-            <div class="edit-grid">
-                <label>Seg: <input type="number" id="input-followers" min="0" /></label>
-                <label>Meta: <input type="number" id="input-followers-goal" min="0" /></label>
-                <label>Subs: <input type="number" id="input-subs" min="0" /></label>
-                <label>Meta: <input type="number" id="input-subs-goal" min="0" /></label>
-                <label title="Auto-avance local si no hay meta en Twitch">Auto Seg +: <input type="number" id="input-followers-step" min="0" /></label>
-                <label title="Auto-avance local si no hay meta en Twitch">Auto Subs +: <input type="number" id="input-subs-step" min="0" /></label>
-            </div>
-
-            <div class="edit-full">
-                <label>
-                    <span>Último follower / sub:</span>
-                    <input type="text" id="input-last-supporter" placeholder="Ej: Wolfy" />
-                </label>
-                <label>
-                    <span>Texto inferior (usa {nombre} opcional):</span>
-                    <input type="text" id="input-ticker-text" placeholder="Ej: ¡Gracias {nombre} por apoyar!" />
-                </label>
-                <label>
-                    <span>Streamlabs Token (<span id="sl-status">Sin token</span>):</span>
-                    <input type="password" id="input-sl-token" placeholder="Socket Token (opcional)" />
-                </label>
-            </div>
-
-            <div class="twitch-box">
-                <div class="twitch-box-header">
-                    <span>Twitch Metas (<span id="tw-status">Sin configurar</span>)</span>
-                    <button class="win98-btn twitch-btn" id="btn-connect-twitch" type="button">Conectar</button>
-                </div>
-                <div class="twitch-inputs">
-                    <input type="text" id="input-tw-client-id" placeholder="Client ID" />
-                    <input type="password" id="input-tw-client-secret" placeholder="Client Secret" />
-                </div>
-            </div>
-
-            <div class="edit-buttons">
-                <button class="win98-btn" id="btn-save-edit">Guardar</button>
-                <button class="win98-btn" id="btn-cancel-edit">Cancelar</button>
-            </div>
-        </div>
     </div>
 
-    <!-- Barra de estado inferior con marquee -->
+    <!-- Barra de estado inferior con marquee (visible también en modo compacto) -->
     <div class="status-bar">
         <div class="status-marquee" id="status-marquee">
             <span class="marquee-text" id="status-text">Último follow/sub: Nadie todavía</span>

@@ -63,6 +63,12 @@ internal static class Program
         public int SubsStep { get; set; } = 0;
         public string LastSupporter { get; set; } = "Nadie todavía";
         public string TickerText { get; set; } = "Último follow/sub:";
+        public string PlayerTitleMarquee { get; set; } = "auto";
+        public string PlayerArtistMarquee { get; set; } = "auto";
+        public string CounterMarquee { get; set; } = "auto";
+        public string PlayerTitleDir { get; set; } = "left";
+        public string PlayerArtistDir { get; set; } = "left";
+        public string CounterDir { get; set; } = "left";
     }
 
     private sealed class BridgeSecrets
@@ -182,6 +188,22 @@ internal static class Program
         catch { }
     }
 
+    private static string NormalizeMarqueeMode(string? mode) =>
+        (mode ?? "").Trim().ToLowerInvariant() switch
+        {
+            "always" => "always",
+            "off" => "off",
+            _ => "auto"
+        };
+
+    private static string NormalizeMarqueeDir(string? dir) =>
+        (dir ?? "").Trim().ToLowerInvariant() switch
+        {
+            "right" => "right",
+            "loop" => "loop",
+            _ => "left"
+        };
+
     private static void HandleTwitchAuthUpdated(string accessToken, string refreshToken, string broadcasterId, string broadcasterName)
     {
         lock (_secretsLock)
@@ -242,7 +264,6 @@ internal static class Program
 
     private static void CheckAndAdvanceGoals()
     {
-        // Solo auto-avanza localmente si Twitch no está controlando esa meta
         if (!_twitchControlsFollowerGoal && _state.FollowersStep > 0)
         {
             if (_state.FollowersGoal <= 0)
@@ -300,6 +321,13 @@ internal static class Program
             return new
             {
                 skin = _state.Skin,
+                priority = _priority,
+                playerTitleMarquee = _state.PlayerTitleMarquee,
+                playerArtistMarquee = _state.PlayerArtistMarquee,
+                counterMarquee = _state.CounterMarquee,
+                playerTitleDir = _state.PlayerTitleDir,
+                playerArtistDir = _state.PlayerArtistDir,
+                counterDir = _state.CounterDir,
                 followers = _state.Followers,
                 followersGoal = _state.FollowersGoal,
                 followersStep = _state.FollowersStep,
@@ -342,6 +370,10 @@ internal static class Program
         _trayMenu = new ContextMenuStrip();
 
         var headerItem = new ToolStripMenuItem("Wolfy FM Bridge (Activo)") { Enabled = false };
+        var openPanelItem = new ToolStripMenuItem("Abrir panel de control", null, (_, _) => OpenHtmlInBrowser("panel.html"))
+        {
+            Font = new Font(_trayMenu.Font, FontStyle.Bold)
+        };
         _priorityMenuItem = new ToolStripMenuItem("Prioridad: Spotify (Cambiar)", null, (_, _) =>
         {
             _priority = (_priority == "spotify") ? "youtube" : "spotify";
@@ -357,6 +389,7 @@ internal static class Program
 
         _trayMenu.Items.Add(headerItem);
         _trayMenu.Items.Add(new ToolStripSeparator());
+        _trayMenu.Items.Add(openPanelItem);
         _trayMenu.Items.Add(_priorityMenuItem);
         _trayMenu.Items.Add(refreshItem);
         _trayMenu.Items.Add(openOverlayItem);
@@ -368,12 +401,12 @@ internal static class Program
         _trayIcon = new NotifyIcon
         {
             Icon = LoadOrCreateRetroIcon(),
-            Text = "Wolfy FM Bridge • Prioridad: Spotify",
+            Text = "Wolfy FM Bridge • Doble clic: Panel de control",
             ContextMenuStrip = _trayMenu,
             Visible = true
         };
 
-        _trayIcon.DoubleClick += (_, _) => OpenHtmlInBrowser("index.html");
+        _trayIcon.DoubleClick += (_, _) => OpenHtmlInBrowser("panel.html");
     }
 
     private static void OpenHtmlInBrowser(string fileName)
@@ -459,7 +492,7 @@ internal static class Program
               <div style="background:#27272a;border:2px solid {color};padding:24px 32px;border-radius:8px;max-width:440px;text-align:center;">
                 <h2 style="margin:0 0 10px;color:{color};">{WebUtility.HtmlEncode(title)}</h2>
                 <p style="margin:0 0 14px;line-height:1.45;">{WebUtility.HtmlEncode(message)}</p>
-                <small style="color:#a1a1aa;">Ya puedes cerrar esta pestaña y volver a Wolfy Stats.</small>
+                <small style="color:#a1a1aa;">Ya puedes cerrar esta pestaña y volver a Wolfy Control Panel.</small>
               </div>
             </body>
             </html>
@@ -508,7 +541,6 @@ internal static class Program
                 string path = context.Request.Url?.AbsolutePath.ToLowerInvariant() ?? "/";
                 var qs = context.Request.QueryString;
 
-                // Callback HTML de autorización de Twitch
                 if (path == "/twitch/callback")
                 {
                     var q = ParseQuery(context.Request.Url?.Query);
@@ -547,6 +579,46 @@ internal static class Program
                         lock (_stateLock) { _state.Skin = newSkin; }
                         SaveState();
                     }
+                    payload = BuildStatePayload();
+                }
+                else if (path == "/marquee")
+                {
+                    var q = ParseQuery(context.Request.Url?.Query);
+                    bool changed = false;
+                    lock (_stateLock)
+                    {
+                        if (q.TryGetValue("playerTitle", out var ptm))
+                        {
+                            _state.PlayerTitleMarquee = NormalizeMarqueeMode(ptm);
+                            changed = true;
+                        }
+                        if (q.TryGetValue("playerArtist", out var pam))
+                        {
+                            _state.PlayerArtistMarquee = NormalizeMarqueeMode(pam);
+                            changed = true;
+                        }
+                        if (q.TryGetValue("counter", out var cm))
+                        {
+                            _state.CounterMarquee = NormalizeMarqueeMode(cm);
+                            changed = true;
+                        }
+                        if (q.TryGetValue("playerTitleDir", out var ptd))
+                        {
+                            _state.PlayerTitleDir = NormalizeMarqueeDir(ptd);
+                            changed = true;
+                        }
+                        if (q.TryGetValue("playerArtistDir", out var pad))
+                        {
+                            _state.PlayerArtistDir = NormalizeMarqueeDir(pad);
+                            changed = true;
+                        }
+                        if (q.TryGetValue("counterDir", out var cd))
+                        {
+                            _state.CounterDir = NormalizeMarqueeDir(cd);
+                            changed = true;
+                        }
+                    }
+                    if (changed) SaveState();
                     payload = BuildStatePayload();
                 }
                 else if (path == "/counter")
@@ -915,12 +987,28 @@ internal static class Program
 
     private static async Task<object> GetCurrentMediaAsync(GlobalSystemMediaTransportControlsSession? session)
     {
-        string currentSkin;
-        lock (_stateLock) { currentSkin = _state.Skin; }
+        string currentSkin, currentTitleMarquee, currentArtistMarquee, currentTitleDir, currentArtistDir;
+        lock (_stateLock)
+        {
+            currentSkin = _state.Skin;
+            currentTitleMarquee = _state.PlayerTitleMarquee;
+            currentArtistMarquee = _state.PlayerArtistMarquee;
+            currentTitleDir = _state.PlayerTitleDir;
+            currentArtistDir = _state.PlayerArtistDir;
+        }
 
         if (session == null)
         {
-            return new { active = false, priority = _priority, skin = currentSkin };
+            return new
+            {
+                active = false,
+                priority = _priority,
+                skin = currentSkin,
+                titleMarqueeMode = currentTitleMarquee,
+                artistMarqueeMode = currentArtistMarquee,
+                titleMarqueeDir = currentTitleDir,
+                artistMarqueeDir = currentArtistDir
+            };
         }
 
         var props = await session.TryGetMediaPropertiesAsync();
@@ -1004,6 +1092,10 @@ internal static class Program
             isPlaying,
             priority = _priority,
             skin = currentSkin,
+            titleMarqueeMode = currentTitleMarquee,
+            artistMarqueeMode = currentArtistMarquee,
+            titleMarqueeDir = currentTitleDir,
+            artistMarqueeDir = currentArtistDir,
             title,
             artist = _cachedArtist,
             positionSeconds = Math.Max(0, (int)realPosition.TotalSeconds),
