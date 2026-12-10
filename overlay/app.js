@@ -145,9 +145,8 @@ function updatePriorityUI(priority) {
 }
 
 function renderData(data) {
-    if (data.priority) {
-        state.priority = data.priority;
-        updatePriorityUI(state.priority);
+    if (data.skin) {
+        skinsController?.syncFromServer?.(data.skin);
     }
 
     if (!data.active) {

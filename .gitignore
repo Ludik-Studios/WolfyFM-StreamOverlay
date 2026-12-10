@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 App/
 .idea/
+wolfy_state.json
+wolfy_secrets.json
+*.zip

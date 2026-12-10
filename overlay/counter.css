@@ -1,0 +1,214 @@
+﻿.counter-window {
+    width: 332px;
+}
+
+.counter-window .skins-dropdown {
+    left: 22px;
+    width: 280px;
+}
+
+.counter-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px;
+}
+
+.stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+.stat-actions {
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.counter-window:hover .stat-actions {
+    opacity: 1;
+}
+
+.stat-btn {
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.stat-bar {
+    height: 24px;
+    cursor: default;
+}
+
+.stat-value {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.counter-window .status-bar {
+    gap: 6px;
+    overflow: hidden;
+}
+
+.status-marquee {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.status-bar:hover .marquee-text.is-scrolling {
+    animation-play-state: paused;
+}
+
+.edit-panel {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-shadow);
+}
+
+.edit-panel.open {
+    display: flex;
+}
+
+.edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.edit-grid label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--text-main);
+}
+
+.edit-grid input,
+.edit-full input,
+.twitch-inputs input {
+    height: 20px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--text-main);
+    background: var(--inset-bg);
+    border-top: 1px solid var(--border-shadow);
+    border-left: 1px solid var(--border-shadow);
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    outline: none;
+}
+
+.edit-grid input {
+    width: 68px;
+}
+
+.edit-full {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.edit-full label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 11px;
+    color: var(--text-main);
+}
+
+.edit-full input {
+    width: 100%;
+}
+
+.twitch-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--border-shadow);
+}
+
+.twitch-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-main);
+}
+
+.twitch-btn {
+    height: 20px;
+    padding: 0 8px;
+    font-size: 11px;
+}
+
+.twitch-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.twitch-inputs input {
+    width: 100%;
+}
+
+.edit-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.edit-buttons .win98-btn {
+    height: 22px;
+    padding: 0 10px;
+    font-size: 11px;
+}
+
+.counter-window.compact .counter-body {
+    flex-direction: row;
+    gap: 8px;
+    padding: 6px 8px;
+}
+
+.counter-window.compact .stat-row {
+    flex: 1;
+    min-width: 0;
+}
+
+.counter-window.compact .stat-bar {
+    height: 20px;
+}
+
+.counter-window.compact .stat-value {
+    font-size: 11px;
+}
+
+.counter-window.compact .edit-panel {
+    display: none;
+}

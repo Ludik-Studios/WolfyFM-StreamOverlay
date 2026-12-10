@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-skin="classic_gray">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolfy Stats - Contador</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="skins.css" />
+    <link rel="stylesheet" href="counter.css" />
+</head>
+<body>
+
+<div class="win98-window counter-window" id="counter-window">
+    <!-- Barra de título -->
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <img id="window-icon" class="window-icon" alt="icon" />
+            <span class="title-bar-text" id="window-title">Wolfy Stats</span>
+        </div>
+        <div class="title-bar-controls">
+            <div class="win-btn-small" id="btn-minimize" title="Alternar modo compacto">_</div>
+            <div class="win-btn-small" id="btn-expand" title="Expandir ventana">□</div>
+        </div>
+    </div>
+
+    <!-- Barra de menú -->
+    <div class="menu-bar">
+        <span class="menu-item" id="menu-edit" title="Editar valores, metas y conexiones"><u>E</u>ditar</span>
+        <span class="menu-item" id="menu-skins" title="Cambiar apariencia (sincronizada)"><u>S</u>kins</span>
+        <div class="skins-dropdown" id="skins-dropdown"></div>
+    </div>
+
+    <!-- Cuerpo del contador -->
+    <div class="window-body counter-body">
+        <!-- Seguidores -->
+        <div class="stat-row">
+            <div class="stat-header">
+                <div class="stat-label">
+                    <svg width="13" height="13" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M8,14 L2,8 C0.5,6.2 1,3 4,2.5 C5.8,2.2 7.2,3.4 8,4.6 C8.8,3.4 10.2,2.2 12,2.5 C15,3 15.5,6.2 14,8 Z" fill="#e63946" stroke="var(--icon-main)" stroke-width="1"/>
+                    </svg>
+                    <span>Seguidores</span>
+                </div>
+                <div class="stat-actions">
+                    <button class="win98-btn stat-btn" id="btn-f-minus" title="Restar 1">-</button>
+                    <button class="win98-btn stat-btn" id="btn-f-plus" title="Sumar 1">+</button>
+                </div>
+            </div>
+            <div class="timer-box stat-bar">
+                <div class="progress-fill" id="followers-fill"></div>
+                <span class="timer-text stat-value" id="followers-text">0 / 100</span>
+            </div>
+        </div>
+
+        <!-- Suscriptores -->
+        <div class="stat-row">
+            <div class="stat-header">
+                <div class="stat-label">
+                    <svg width="13" height="13" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <polygon points="8,1 10.2,5.6 15,6.2 11.4,9.6 12.3,14.5 8,12.1 3.7,14.5 4.6,9.6 1,6.2 5.8,5.6" fill="#ffd700" stroke="var(--icon-main)" stroke-width="1"/>
+                    </svg>
+                    <span>Suscriptores</span>
+                </div>
+                <div class="stat-actions">
+                    <button class="win98-btn stat-btn" id="btn-s-minus" title="Restar 1">-</button>
+                    <button class="win98-btn stat-btn" id="btn-s-plus" title="Sumar 1">+</button>
+                </div>
+            </div>
+            <div class="timer-box stat-bar">
+                <div class="progress-fill" id="subs-fill"></div>
+                <span class="timer-text stat-value" id="subs-text">0 / 10</span>
+            </div>
+        </div>
+
+        <!-- Panel de edición manual y conexiones -->
+        <div class="edit-panel" id="edit-panel">
+            <div class="edit-grid">
+                <label>Seg: <input type="number" id="input-followers" min="0" /></label>
+                <label>Meta: <input type="number" id="input-followers-goal" min="0" /></label>
+                <label>Subs: <input type="number" id="input-subs" min="0" /></label>
+                <label>Meta: <input type="number" id="input-subs-goal" min="0" /></label>
+                <label title="Auto-avance local si no hay meta en Twitch">Auto Seg +: <input type="number" id="input-followers-step" min="0" /></label>
+                <label title="Auto-avance local si no hay meta en Twitch">Auto Subs +: <input type="number" id="input-subs-step" min="0" /></label>
+            </div>
+
+            <div class="edit-full">
+                <label>
+                    <span>Último follower / sub:</span>
+                    <input type="text" id="input-last-supporter" placeholder="Ej: Wolfy" />
+                </label>
+                <label>
+                    <span>Texto inferior (usa {nombre} opcional):</span>
+                    <input type="text" id="input-ticker-text" placeholder="Ej: ¡Gracias {nombre} por apoyar!" />
+                </label>
+                <label>
+                    <span>Streamlabs Token (<span id="sl-status">Sin token</span>):</span>
+                    <input type="password" id="input-sl-token" placeholder="Socket Token (opcional)" />
+                </label>
+            </div>
+
+            <div class="twitch-box">
+                <div class="twitch-box-header">
+                    <span>Twitch Metas (<span id="tw-status">Sin configurar</span>)</span>
+                    <button class="win98-btn twitch-btn" id="btn-connect-twitch" type="button">Conectar</button>
+                </div>
+                <div class="twitch-inputs">
+                    <input type="text" id="input-tw-client-id" placeholder="Client ID" />
+                    <input type="password" id="input-tw-client-secret" placeholder="Client Secret" />
+                </div>
+            </div>
+
+            <div class="edit-buttons">
+                <button class="win98-btn" id="btn-save-edit">Guardar</button>
+                <button class="win98-btn" id="btn-cancel-edit">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de estado inferior con marquee -->
+    <div class="status-bar">
+        <div class="status-marquee" id="status-marquee">
+            <span class="marquee-text" id="status-text">Último follow/sub: Nadie todavía</span>
+        </div>
+        <div class="resize-grip"></div>
+    </div>
+</div>
+
+<script src="skins.js"></script>
+<script src="counter.js"></script>
+</body>
+</html>

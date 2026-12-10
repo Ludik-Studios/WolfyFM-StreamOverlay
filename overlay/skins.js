@@ -10,7 +10,7 @@
     { id: "windows_7",     name: "Windows 7",     swatch: "linear-gradient(135deg, #bfe3fc, #5ca8e6)" }
 ];
 
-function initSkinsMenu(onSkinChanged) {
+function initSkinsMenu(onSkinChanged, baseUrl = "http://localhost:5123") {
     const storageKey = "wolfy_fm_skin";
     const menuBtn = document.getElementById("menu-skins");
     const dropdown = document.getElementById("skins-dropdown");
@@ -20,19 +20,34 @@ function initSkinsMenu(onSkinChanged) {
         currentSkinId = "classic_gray";
     }
 
-    function applySkin(skinId, notify) {
+    let ignoreSyncUntil = 0;
+
+    function applySkin(skinId, notify, pushToServer) {
         const skin = SKINS_CATALOG.find(s => s.id === skinId) || SKINS_CATALOG[0];
         currentSkinId = skin.id;
         document.documentElement.setAttribute("data-skin", skin.id);
         localStorage.setItem(storageKey, skin.id);
         renderDropdown();
 
+        if (pushToServer) {
+            ignoreSyncUntil = Date.now() + 1200;
+            fetch(`${baseUrl}/skin?id=${encodeURIComponent(skin.id)}`, { cache: "no-store" }).catch(() => {});
+        }
+
         if (notify && typeof onSkinChanged === "function") {
             onSkinChanged(skin.name);
         }
     }
 
+    function syncFromServer(skinId) {
+        if (Date.now() < ignoreSyncUntil) return;
+        if (!skinId || skinId === currentSkinId) return;
+        if (!SKINS_CATALOG.some(s => s.id === skinId)) return;
+        applySkin(skinId, false, false);
+    }
+
     function renderDropdown() {
+        if (!dropdown) return;
         dropdown.innerHTML = SKINS_CATALOG.map(skin => `
       <div class="skin-option" data-skin="${skin.id}">
         <div class="skin-option-left">
@@ -46,25 +61,28 @@ function initSkinsMenu(onSkinChanged) {
         dropdown.querySelectorAll(".skin-option").forEach(el => {
             el.addEventListener("click", (e) => {
                 e.stopPropagation();
-                applySkin(el.dataset.skin, true);
+                applySkin(el.dataset.skin, true, true);
                 closeDropdown();
             });
         });
     }
 
     function closeDropdown() {
+        if (!dropdown || !menuBtn) return;
         dropdown.classList.remove("open");
         menuBtn.classList.remove("active");
     }
 
-    menuBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = dropdown.classList.toggle("open");
-        menuBtn.classList.toggle("active", isOpen);
-    });
+    if (menuBtn && dropdown) {
+        menuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = dropdown.classList.toggle("open");
+            menuBtn.classList.toggle("active", isOpen);
+        });
 
-    document.addEventListener("click", closeDropdown);
+        document.addEventListener("click", closeDropdown);
+    }
 
-    applySkin(currentSkinId, false);
-    return { closeDropdown };
+    applySkin(currentSkinId, false, false);
+    return { closeDropdown, syncFromServer };
 }
