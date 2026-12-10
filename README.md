@@ -1,21 +1,51 @@
-﻿# Wolfy FM - Stream Media Overlay
+﻿# Wolfy FM & Wolfy Stats — Retro Stream Overlays
 
-Widget de reproducción musical estilo Windows 95/98, Vista, Windows 7 y Frutiger Aero para OBS Studio, conectado directamente a los controles multimedia nativos de Windows (SMTC).
+Conjunto de overlays retro estilo Windows 98 para OBS Studio y Streamlabs Desktop, respaldados por un puente local ligero en C# (.NET 8) que corre en la bandeja del sistema de Windows.
 
-## Características
-- Lectura en tiempo real de título, artista, duración, barra de progreso y carátula.
-- Botón de prioridad para alternar entre **Spotify** y **YouTube**.
-- **9 skins incluidas:** Clásico Gris, Lavanda, Rosa Pastel, Azul Pizarra, Oxidado, Holográfico, Frutiger Aero, Classic (Vista) y Windows 7.
-- Modo ventana completa y modo compacto/delgado.
-- Ícono en la bandeja del sistema (System Tray) sin ventana de consola.
+## Características principales
 
-## Instalación rápida (Sin compilar)
-1. Descarga el archivo `.zip` desde la sección **[Releases](../../releases)** de este repositorio.
-2. Extrae la carpeta donde prefieras y ejecuta `StreamMediaBridge.exe` (aparecerá un ícono en la bandeja inferior derecha de Windows).
-3. En **OBS Studio**, agrega una fuente de **Navegador**, marca **Archivo local** y selecciona `overlay/index.html`.
-4. Configura el ancho en `468` y el alto en `206`.
+### Reproductor de música (`Wolfy FM` — `overlay/index.html`)
+* **Lectura en tiempo real por Windows SMTC:** Compatible con Spotify y YouTube/navegador, con prioridad intercambiable desde la bandeja del sistema.
+* **Metadatos y carátulas limpias:** Detecta múltiples colaboradores en Spotify (ventana + Deezer/iTunes) y recorta automáticamente el marco negro inferior de las carátulas de Spotify.
+* **Controles integrados:** Reproducir/pausar, siguiente, anterior, barra de progreso interactiva y modo compacto.
 
-## Personalización
-- **Nombre e ícono de ventana:** Edita `CONFIG.windowTitle` y `CONFIG.customIconFile` al inicio de `overlay/app.js`.
-- **Nuevas skins:** Añade una paleta en `overlay/skins.css` y regístrala en `overlay/skins.js`.
-- **Compilar desde código:** Requiere .NET 8 SDK (`dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true`).
+### Contador en vivo (`Wolfy Stats` — `overlay/counter.html`)
+* **Sincronización oficial con Twitch:** Lee directamente tus metas activas (*Creator Goals*), el total exacto de seguidores y el último seguidor mediante OAuth con renovación automática de token.
+* **Alertas en vivo con Streamlabs:** Conexión por WebSocket (Socket API) para sumar seguidores y suscriptores al instante y actualizar la marquesina inferior.
+* **Control manual y personalización:** Botones rápidos `+` / `-`, panel de edición de metas, auto-avance local de metas opcional y texto personalizado con soporte para `{nombre}`.
+
+### Apariencia y utilidades
+* **9 skins retro sincronizadas:** Cambiar la skin en *Wolfy FM* o *Wolfy Stats* actualiza ambas ventanas al mismo tiempo (`Clásico Gris`, `Lavanda`, `Rosa Pastel`, `Azul Pizarra`, `Oxidado`, `Holográfico`, `Frutiger Aero`, `Classic` y `Windows 7`).
+* **Bandeja del sistema (*System Tray*):** Corre en segundo plano sin ventana de consola. Doble clic abre el reproductor; clic derecho permite cambiar prioridad, abrir ambos overlays y sincronizar Twitch al instante.
+
+---
+
+## Instalación rápida (Release)
+
+1. Descarga el archivo `WolfyFM-StreamOverlay-v1.1.0.zip` desde la sección **Releases** y descomprímelo en una carpeta fija.
+2. Asegúrate de tener instalado el **.NET 8 Desktop Runtime (x64)** para Windows.
+3. Ejecuta `StreamMediaBridge.exe` (aparecerá el ícono retro junto al reloj de Windows).
+4. En **OBS Studio** o **Streamlabs Desktop**, agrega dos fuentes de navegador (*Browser Source*) marcando **Archivo local**:
+    * **Reproductor:** `overlay/index.html`
+    * **Contador:** `overlay/counter.html`
+
+---
+
+## Configurar Streamlabs y Twitch (Opcional)
+
+Abre `overlay/counter.html` en tu navegador (clic derecho en el ícono de la bandeja → **Abrir contador en navegador**) y haz clic en **Editar**:
+
+* **Streamlabs:** Ve a tu panel de Streamlabs → *Configuración de API* → *Tokens de API*, copia **Su Token API Socket**, pégalo en el campo *Streamlabs Token* y pulsa **Guardar**.
+* **Twitch (Metas de Creador y seguidores reales):**
+    1. Crea una app en [dev.twitch.tv/console/apps](https://dev.twitch.tv/console/apps) con URL de redireccionamiento `http://localhost:5123/twitch/callback`.
+    2. Pega tu **Client ID** y **Client Secret** en la sección *Twitch Metas* y pulsa **Conectar** para autorizar en tu navegador.
+
+> **Privacidad:** Tus tokens y credenciales se guardan únicamente de forma local en `wolfy_secrets.json` (y tu estado en `wolfy_state.json`) junto al ejecutable. Nunca se envían a servidores externos de terceros.
+
+---
+
+## Compilar desde el código fuente
+
+```bat
+dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o App
+xcopy /E /I /Y overlay App\overlay
