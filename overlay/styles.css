@@ -626,3 +626,59 @@ body {
     animation: none !important;
     transform: translateX(0) !important;
 }
+
+/* ==========================================================================
+   PREFERENCIAS GLOBALES: ESCALA DE FUENTE Y TRANSPARENCIA DEL CONTORNO
+   ========================================================================== */
+:root {
+    --wolfy-font-scale: 1;
+    --wolfy-border-opacity: 1;
+}
+
+/* 1) Escala de fuente (alta especificidad para ganar a skins.css y os-themes.css) */
+html[data-skin][data-os][data-font-custom="1"] body,
+html[data-skin][data-os][data-font-custom="1"] .win98-window,
+html[data-skin][data-os][data-font-custom="1"] .msn-window {
+    font-size: calc(12px * var(--wolfy-font-scale, 1)) !important;
+}
+
+html[data-skin][data-os][data-font-custom="1"] .win98-window *:not(svg):not(path):not(img),
+html[data-skin][data-os][data-font-custom="1"] .msn-window *:not(svg):not(path):not(img) {
+    font-size: calc(11px * var(--wolfy-font-scale, 1)) !important;
+}
+
+html[data-skin][data-os][data-font-custom="1"] .title-bar-text,
+html[data-skin][data-os][data-font-custom="1"] .msn-title-text,
+html[data-skin][data-os][data-font-custom="1"] .media-title,
+html[data-skin][data-os][data-font-custom="1"] .track-title,
+html[data-skin][data-os][data-font-custom="1"] .last-profile-title {
+    font-size: calc(13px * var(--wolfy-font-scale, 1)) !important;
+}
+
+/* 2) Transparencia del contorno exterior del widget */
+html[data-skin][data-os][data-border-trans="1"] .win98-window,
+html[data-skin][data-os][data-border-trans="1"] .msn-window,
+html[data-skin][data-os][data-border-trans="2"] .win98-window,
+html[data-skin][data-os][data-border-trans="2"] .msn-window {
+    background-image: none !important;
+    background-color: color-mix(in srgb, var(--bg-main, #c0c0c0) calc(var(--wolfy-border-opacity, 1) * 100%), transparent) !important;
+    border-top-color: color-mix(in srgb, var(--border-light, #ffffff) calc(var(--wolfy-border-opacity, 1) * 100%), transparent) !important;
+    border-left-color: color-mix(in srgb, var(--border-light, #ffffff) calc(var(--wolfy-border-opacity, 1) * 100%), transparent) !important;
+    border-right-color: color-mix(in srgb, var(--border-dark, #000000) calc(var(--wolfy-border-opacity, 1) * 100%), transparent) !important;
+    border-bottom-color: color-mix(in srgb, var(--border-dark, #000000) calc(var(--wolfy-border-opacity, 1) * 100%), transparent) !important;
+    box-shadow:
+            inset 1px 1px 0 color-mix(in srgb, var(--border-light, #ffffff) calc(var(--wolfy-border-opacity, 1) * 100%), transparent),
+            inset -1px -1px 0 color-mix(in srgb, var(--border-shadow, #808080) calc(var(--wolfy-border-opacity, 1) * 100%), transparent) !important;
+}
+
+html[data-skin][data-os][data-border-trans="1"] .win98-window > .title-bar,
+html[data-skin][data-os][data-border-trans="1"] .msn-window > .msn-titlebar,
+html[data-skin][data-os][data-border-trans="2"] .win98-window > .title-bar,
+html[data-skin][data-os][data-border-trans="2"] .msn-window > .msn-titlebar {
+    opacity: var(--wolfy-border-opacity, 1) !important;
+}
+
+html[data-skin][data-os][data-border-trans="2"] .win98-window,
+html[data-skin][data-os][data-border-trans="2"] .msn-window {
+    box-shadow: none !important;
+}

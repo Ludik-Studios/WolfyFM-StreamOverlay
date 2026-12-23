@@ -8,4 +8,13 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <PackageReference Include="SharpCompress" Version="0.50.12" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="plugins\pokemon\assets\badges\johto\" />
+      <Folder Include="plugins\pokemon\assets\badges\kanto\" />
+    </ItemGroup>
+
 </Project>

@@ -1,4 +1,5 @@
 ﻿const SKINS_CATALOG = [
+    { id: "default",       name: "Default (Del SO)", swatch: "linear-gradient(135deg, #4b91ff 0%, #ece9d8 50%, #28c840 100%)" },
     { id: "classic_gray",  name: "Clásico Gris",  swatch: "#c0c0c0" },
     { id: "lavender",      name: "Lavanda",       swatch: "#b2b2e6" },
     { id: "pastel_pink",   name: "Rosa Pastel",   swatch: "#cbb0b6" },
@@ -10,26 +11,77 @@
     { id: "windows_7",     name: "Windows 7",     swatch: "linear-gradient(135deg, #bfe3fc, #5ca8e6)" }
 ];
 
+(function initWolfySkinsApi() {
+    const STORAGE_KEY = "wolfy_fm_skin";
+    const loadedCssHrefs = new Set();
+
+    function applyGlobalSkin(skinId, persist = true) {
+        if (!skinId || typeof skinId !== "string") return;
+        document.documentElement.setAttribute("data-skin", skinId);
+        if (persist) {
+            try { localStorage.setItem(STORAGE_KEY, skinId); } catch { }
+        }
+    }
+
+    function registerPluginSkins(skinsList, cssHref = "") {
+        if (cssHref && !loadedCssHrefs.has(cssHref)) {
+            loadedCssHrefs.add(cssHref);
+            if (!document.querySelector(`link[rel="stylesheet"][href="${cssHref}"]`)) {
+                const link = document.createElement("link");
+                link.rel = "stylesheet";
+                link.href = cssHref;
+                document.head.appendChild(link);
+            }
+        }
+
+        let added = false;
+        if (Array.isArray(skinsList)) {
+            for (const entry of skinsList) {
+                if (!entry || !entry.id || SKINS_CATALOG.some(s => s.id === entry.id)) continue;
+                SKINS_CATALOG.push({
+                    id: String(entry.id),
+                    name: String(entry.name || entry.id),
+                    swatch: String(entry.swatch || "#c0c0c0"),
+                    pluginId: entry.pluginId ? String(entry.pluginId) : ""
+                });
+                added = true;
+            }
+        }
+
+        if (added) {
+            window.dispatchEvent(new CustomEvent("wolfy:skins-updated", { detail: { catalog: SKINS_CATALOG } }));
+        }
+    }
+
+    window.WolfySkins = {
+        catalog: SKINS_CATALOG,
+        apply: applyGlobalSkin,
+        register: registerPluginSkins
+    };
+})();
+
 function initSkinsMenu(onSkinChanged, baseUrl = "http://localhost:5123") {
     const storageKey = "wolfy_fm_skin";
     const menuBtn = document.getElementById("menu-skins");
     const dropdown = document.getElementById("skins-dropdown");
 
     let currentSkinId = localStorage.getItem(storageKey) || "classic_gray";
+    let ignoreSyncUntil = 0;
+    let pendingServerSkinId = "";
+
     if (!SKINS_CATALOG.some(s => s.id === currentSkinId)) {
+        pendingServerSkinId = currentSkinId;
         currentSkinId = "classic_gray";
     }
 
-    let ignoreSyncUntil = 0;
-
-    function applySkin(skinId, notify, pushToServer) {
+    function applySkin(skinId, notify, pushToServer, persist = true) {
         const skin = SKINS_CATALOG.find(s => s.id === skinId) || SKINS_CATALOG[0];
         currentSkinId = skin.id;
-        document.documentElement.setAttribute("data-skin", skin.id);
-        localStorage.setItem(storageKey, skin.id);
+        window.WolfySkins.apply(skin.id, persist);
         renderDropdown();
 
         if (pushToServer) {
+            pendingServerSkinId = "";
             ignoreSyncUntil = Date.now() + 1200;
             fetch(`${baseUrl}/skin?id=${encodeURIComponent(skin.id)}`, { cache: "no-store" }).catch(() => {});
         }
@@ -42,8 +94,12 @@ function initSkinsMenu(onSkinChanged, baseUrl = "http://localhost:5123") {
     function syncFromServer(skinId) {
         if (Date.now() < ignoreSyncUntil) return;
         if (!skinId || skinId === currentSkinId) return;
-        if (!SKINS_CATALOG.some(s => s.id === skinId)) return;
-        applySkin(skinId, false, false);
+        if (!SKINS_CATALOG.some(s => s.id === skinId)) {
+            pendingServerSkinId = skinId;
+            return;
+        }
+        pendingServerSkinId = "";
+        applySkin(skinId, false, false, true);
     }
 
     function renderDropdown() {
@@ -61,7 +117,7 @@ function initSkinsMenu(onSkinChanged, baseUrl = "http://localhost:5123") {
         dropdown.querySelectorAll(".skin-option").forEach(el => {
             el.addEventListener("click", (e) => {
                 e.stopPropagation();
-                applySkin(el.dataset.skin, true, true);
+                applySkin(el.dataset.skin, true, true, true);
                 closeDropdown();
             });
         });
@@ -83,7 +139,17 @@ function initSkinsMenu(onSkinChanged, baseUrl = "http://localhost:5123") {
         document.addEventListener("click", closeDropdown);
     }
 
-    applySkin(currentSkinId, false, false);
+    window.addEventListener("wolfy:skins-updated", () => {
+        if (pendingServerSkinId && SKINS_CATALOG.some(s => s.id === pendingServerSkinId)) {
+            const target = pendingServerSkinId;
+            pendingServerSkinId = "";
+            applySkin(target, false, false, true);
+            return;
+        }
+        renderDropdown();
+    });
+
+    applySkin(currentSkinId, false, false, !pendingServerSkinId);
     return { closeDropdown, syncFromServer };
 }
 
@@ -122,15 +188,12 @@ function applyMarqueeToElement(el, mode, direction = "left", force = false) {
         let toPx = 0;
 
         if (tw < cw - 4) {
-            // Texto corto: empieza a la izquierda, va hasta el borde derecho y regresa a la izquierda
             fromPx = 0;
             toPx = Math.floor(cw - tw);
         } else if (overflow > 2) {
-            // Texto largo: empieza desplazado a la izquierda, recorre a la derecha hasta 0 y regresa a la izquierda
             fromPx = -overflow;
             toPx = 0;
         } else {
-            // Ancho casi exacto al contenedor
             fromPx = -20;
             toPx = 20;
         }
@@ -154,7 +217,6 @@ function applyMarqueeToElement(el, mode, direction = "left", force = false) {
         return;
     }
 
-    // Desplazamiento continuo en una dirección (left o right)
     const sig = `${dir}|${normalized}|${el.textContent}|${cw}|${tw}`;
     if (!force && el.dataset.marqueeSig === sig && el.classList.contains("is-marquee-linear")) {
         return;

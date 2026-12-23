@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-skin="classic_gray" data-msn-mode="classic">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolfy MSN Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="skins.css" />
+    <link rel="stylesheet" href="chat.css" />
+    <link rel="stylesheet" href="os-themes.css" />
+</head>
+<body class="msn-page" data-widget="chat">
+
+<div class="msn-window" id="msn-window">
+    <!-- Barra de título estilo MSN Messenger -->
+    <div class="msn-titlebar">
+        <div class="msn-title-left">
+        <span class="msn-buddy-logo" aria-hidden="true">
+          <svg viewBox="0 0 18 18" width="16" height="16">
+            <circle cx="6.5" cy="5.5" r="2.6" fill="#63d938" stroke="#184d14" stroke-width="1"/>
+            <path d="M2.5 14c0-2.8 1.8-4.6 4-4.6s4 1.8 4 4.6z" fill="#4ec227" stroke="#184d14" stroke-width="1"/>
+            <circle cx="11.5" cy="6.2" r="2.6" fill="#46b5ff" stroke="#0d3f73" stroke-width="1"/>
+            <path d="M7.5 15c0-2.8 1.8-4.6 4-4.6s4 1.8 4 4.6z" fill="#2495e6" stroke="#0d3f73" stroke-width="1"/>
+          </svg>
+        </span>
+            <span class="msn-title-text" id="msn-title-text">Conversación - Stream Chat</span>
+        </div>
+        <div class="msn-win-controls">
+            <div class="msn-ctl">_</div>
+            <div class="msn-ctl">□</div>
+            <div class="msn-ctl msn-ctl-close">×</div>
+        </div>
+    </div>
+
+    <!-- Panel superior 1: Barra de menú clásica -->
+    <div class="msn-menubar" id="msn-menubar">
+        <span><u>A</u>rchivo</span>
+        <span><u>E</u>dición</span>
+        <span><u>A</u>cciones</span>
+        <span><u>H</u>erramientas</span>
+        <span class="msn-conn-dots" id="msn-conn-dots">
+        <span class="conn-chip" id="chip-twitch" title="Twitch">TW</span>
+        <span class="conn-chip" id="chip-kick" title="Kick">KK</span>
+      </span>
+    </div>
+
+    <!-- Panel superior 2: Barra de herramientas MSN -->
+    <div class="msn-toolbar" id="msn-toolbar">
+        <div class="msn-tool-btn"><span class="tool-ico">👥</span><span>Invitar</span></div>
+        <div class="msn-tool-btn"><span class="tool-ico">📁</span><span>Archivos</span></div>
+        <div class="msn-tool-btn"><span class="tool-ico">🎥</span><span>Video</span></div>
+        <div class="msn-tool-btn"><span class="tool-ico">🔔</span><span id="msn-sound-label">Sonido ON</span></div>
+    </div>
+
+    <!-- Panel superior 3: Cabecera del contacto -->
+    <div class="msn-contact-bar" id="msn-contact-bar">
+        <span class="msn-online-dot" id="msn-online-dot"></span>
+        <span class="msn-contact-to">Para:</span>
+        <span class="msn-contact-name" id="msn-channel-label">Chat en vivo</span>
+    </div>
+
+    <!-- Cuerpo principal: historial + columna derecha de perfil MSN -->
+    <div class="msn-main">
+        <div class="msn-transcript-wrap">
+            <div class="msn-notice-banner" id="msn-notice-banner">Nunca compartas tu contraseña ni información personal en el chat.</div>
+            <div class="msn-messages" id="msn-messages"></div>
+        </div>
+
+        <aside class="msn-avatar-col" id="msn-avatar-col">
+            <div class="msn-dp-frame">
+                <img id="msn-avatar-img" alt="Avatar" />
+                <span class="msn-dp-status"></span>
+            </div>
+            <div class="msn-dp-caption">En línea</div>
+        </aside>
+    </div>
+
+    <!-- Parte baja: Caja decorativa estilo MSN -->
+    <div class="msn-compose-area" id="msn-compose-area">
+        <div class="msn-format-strip">
+            <span class="fmt-pill"><b>A</b></span>
+            <span class="fmt-pill">☺</span>
+            <span class="fmt-pill">⚡</span>
+            <span class="fmt-hint" id="msn-last-activity">Esperando mensajes...</span>
+        </div>
+        <div class="msn-input-mock">
+            <div class="msn-fake-box">Escribe en el chat del stream para aparecer aquí...</div>
+            <div class="msn-send-mock"><u>E</u>nviar</div>
+        </div>
+    </div>
+
+    <!-- Barra de estado -->
+    <div class="msn-statusbar">
+        <span id="msn-status-text">MSN Messenger • Conectado</span>
+        <div class="resize-grip"></div>
+    </div>
+</div>
+
+<script src="os-themes.js"></script>
+<script src="skins.js"></script>
+<script src="plugin-loader.js"></script>
+<script src="embed-bridge.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

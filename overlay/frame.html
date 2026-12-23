@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-skin="classic_gray">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolfy Game Frame</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="skins.css" />
+    <link rel="stylesheet" href="os-themes.css" />
+    <link rel="stylesheet" href="frame.css" />
+</head>
+<body class="frame-page" data-widget="frame">
+
+<div class="win98-window frame-window" id="frame-window">
+    <!-- Barra de título -->
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <img id="window-icon" class="window-icon" alt="icon" />
+            <span class="title-bar-text" id="frame-title">Wolfy Game.exe</span>
+        </div>
+        <div class="title-bar-controls">
+            <div class="win-btn-small">_</div>
+            <div class="win-btn-small">□</div>
+            <div class="win-btn-small">×</div>
+        </div>
+    </div>
+
+    <!-- Área interior del juego -->
+    <div class="frame-bezel">
+        <div class="game-viewport" id="game-viewport">
+            <div class="standby-screen" id="standby-screen">
+                <svg class="hourglass-icon" viewBox="0 0 16 16" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect x="2" y="1" width="12" height="2" fill="#c0c0c0"/>
+                    <rect x="2" y="13" width="12" height="2" fill="#c0c0c0"/>
+                    <rect x="2" y="1" width="12" height="1" fill="#ffffff"/>
+                    <rect x="2" y="14" width="12" height="1" fill="#808080"/>
+                    <rect x="3" y="3" width="1" height="3" fill="#ffffff"/>
+                    <rect x="12" y="3" width="1" height="3" fill="#808080"/>
+                    <rect x="4" y="6" width="1" height="1" fill="#ffffff"/>
+                    <rect x="11" y="6" width="1" height="1" fill="#808080"/>
+                    <rect x="5" y="7" width="1" height="2" fill="#ffffff"/>
+                    <rect x="10" y="7" width="1" height="2" fill="#808080"/>
+                    <rect x="4" y="9" width="1" height="1" fill="#ffffff"/>
+                    <rect x="11" y="9" width="1" height="1" fill="#808080"/>
+                    <rect x="3" y="10" width="1" height="3" fill="#ffffff"/>
+                    <rect x="12" y="10" width="1" height="3" fill="#808080"/>
+                    <rect x="4" y="3" width="8" height="3" fill="#181818"/>
+                    <rect x="5" y="6" width="6" height="1" fill="#181818"/>
+                    <rect x="6" y="7" width="4" height="2" fill="#181818"/>
+                    <rect x="5" y="9" width="6" height="1" fill="#181818"/>
+                    <rect x="4" y="10" width="8" height="3" fill="#181818"/>
+                    <rect x="5" y="4" width="6" height="2" fill="#e6c86e"/>
+                    <rect x="6" y="6" width="4" height="1" fill="#e6c86e"/>
+                    <rect x="7" y="7" width="2" height="3" fill="#f7e396" class="hourglass-stream"/>
+                    <rect x="6" y="11" width="4" height="1" fill="#e6c86e"/>
+                    <rect x="4" y="12" width="8" height="1" fill="#e6c86e"/>
+                </svg>
+                <span class="standby-text" id="standby-text">Esperando señal de juego...</span>
+                <span class="standby-res" id="standby-res">1280 × 720</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de estado inferior -->
+    <div class="status-bar frame-status-bar">
+        <span id="frame-res-badge">1280 × 720 (16:9)</span>
+        <div class="resize-grip"></div>
+    </div>
+</div>
+
+<script src="os-themes.js"></script>
+<script src="skins.js"></script>
+<script src="plugin-loader.js"></script>
+<script src="embed-bridge.js"></script>
+<script src="frame.js"></script>
+</body>
+</html>

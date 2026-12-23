@@ -135,6 +135,8 @@ function updatePriorityUI(priority) {
         ? "Prioridad: YouTube (clic para cambiar a Spotify)"
         : "Prioridad: Spotify (clic para cambiar a YouTube)";
 
+    document.documentElement.setAttribute("data-priority", isYoutube ? "youtube" : "spotify");
+
     if (dom.priorityBtn.dataset.source !== priority) {
         dom.priorityBtn.dataset.source = priority;
         dom.priorityBtn.innerHTML = iconHtml;
@@ -156,7 +158,12 @@ function renderData(data) {
                 data.artistMarqueeDir
             );
         }
-    
+    }
+
+    if (data.priority && data.priority !== state.priority) {
+        state.priority = data.priority;
+        updatePriorityUI(state.priority);
+        dom.statusText.textContent = `Prioridad: ${state.priority === "youtube" ? "YouTube" : "Spotify"}`;
     }
 
     if (!data.active) {
@@ -274,15 +281,39 @@ document.getElementById("volume-track").addEventListener("click", (e) => {
     document.getElementById("volume-thumb").style.left = `${pct}%`;
 });
 
+const embedParams = new URLSearchParams(location.search);
+const IS_EMBED = embedParams.get("embed") === "1" && window.self !== window.top;
+const EMBED_UID = embedParams.get("uid") || "";
+
+function notifyEmbedCompact(isCompact) {
+    if (!IS_EMBED || !EMBED_UID) return;
+    try {
+        window.parent.postMessage({ source: "wolfy-embed", uid: EMBED_UID, type: "compactChanged", compact: isCompact }, "*");
+    } catch { }
+}
+
+function setCompactMode(nextCompact, notifyParent = true) {
+    skinsController.closeDropdown();
+    dom.window.classList.toggle("compact", nextCompact);
+    dom.btnMinimize.textContent = "_";
+    dom.btnExpand.textContent = nextCompact ? "❐" : "□";
+    dom.btnExpand.title = nextCompact ? "Salir de modo compacto" : "Alternar modo compacto";
+    if (notifyParent) notifyEmbedCompact(nextCompact);
+}
+
 dom.btnMinimize.addEventListener("click", () => {
     skinsController.closeDropdown();
-    const isCompact = dom.window.classList.toggle("compact");
-    dom.btnMinimize.textContent = isCompact ? "+" : "_";
 });
 
-dom.btnExpand.addEventListener("click", () => {
-    dom.window.classList.remove("compact");
-    dom.btnMinimize.textContent = "_";
+dom.btnExpand.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setCompactMode(!dom.window.classList.contains("compact"), true);
+});
+
+window.addEventListener("message", (e) => {
+    if (e.data?.source === "wolfy-profile" && e.data?.type === "resetDefaultMode") {
+        setCompactMode(false, false);
+    }
 });
 
 document.getElementById("menu-history").addEventListener("click", () => {
@@ -294,5 +325,5 @@ document.getElementById("menu-about").addEventListener("click", () => {
 });
 
 // Arranque
-sendCommand("/priority?source=spotify");
+sendCommand("/nowplaying");
 setInterval(() => sendCommand("/nowplaying", true), CONFIG.pollIntervalMs);

@@ -60,6 +60,7 @@ body.panel-page {
 /* Pestañas Win98 */
 .tabs-bar {
     display: flex;
+    flex-wrap: wrap;
     gap: 2px;
     padding-left: 2px;
     position: relative;
@@ -67,7 +68,7 @@ body.panel-page {
 }
 
 .tab-btn {
-    padding: 5px 12px;
+    padding: 5px 10px;
     font-family: inherit;
     font-size: 11px;
     font-weight: bold;
@@ -125,7 +126,7 @@ body.panel-page {
     color: var(--text-main);
 }
 
-/* Cuadrícula de Skins */
+/* Cuadrícula de Skins y Estilos de SO */
 .skins-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -377,6 +378,12 @@ body.panel-page {
     width: 100%;
 }
 
+.tab-surface input[type="range"] {
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
 .conn-status-row {
     display: flex;
     align-items: center;
@@ -409,11 +416,632 @@ body.panel-page {
     font-size: 11px;
 }
 
+/* Selectores desplegables estilo Valve (Marco de Juego y Chat MSN) */
+.valve-picker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.valve-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.valve-dropdown {
+    position: relative;
+}
+
+.valve-trigger {
+    width: 100%;
+    height: 24px;
+    justify-content: space-between;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.valve-caret {
+    margin-left: 8px;
+}
+
+.valve-menu {
+    display: none;
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    max-height: 175px;
+    overflow-y: auto;
+    background-color: var(--bg-main, #c0c0c0);
+    background-image: var(--bg-texture);
+    border-top: 2px solid var(--border-light);
+    border-left: 2px solid var(--border-light);
+    border-right: 2px solid var(--border-dark);
+    border-bottom: 2px solid var(--border-dark);
+    box-shadow: inset -1px -1px 0 var(--border-shadow), 2px 3px 8px rgba(0, 0, 0, 0.4);
+    padding: 2px;
+    z-index: 60;
+}
+
+.valve-menu.open {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.valve-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 6px;
+    font-size: 11px;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.valve-option:hover,
+.valve-option.is-selected {
+    background-color: var(--menu-hover-bg);
+    color: var(--menu-hover-text);
+    text-shadow: none;
+}
+
+.custom-res-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+}
+
+.custom-res-row.chat-custom-size-row {
+    grid-template-columns: 1fr 1fr 1fr auto;
+}
+
+.custom-res-row label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    color: var(--text-main);
+}
+
+.custom-res-apply {
+    height: 22px;
+    padding: 0 10px;
+    font-size: 11px;
+}
+
+.frame-bg-btn,
+.chat-skin-btn,
+.chat-sound-toggle,
+.chat-preset-vis-btn {
+    height: 22px;
+    padding: 0 10px;
+    font-size: 11px;
+}
+
+.frame-bg-btn.is-active,
+.chat-skin-btn.is-active,
+.chat-sound-toggle.is-active,
+.chat-preset-vis-btn.is-active,
+.chat-vis-btn.is-active,
+.chat-avatar-mode-btn.is-active {
+    font-weight: bold;
+    border-top: 2px solid var(--border-shadow);
+    border-left: 2px solid var(--border-shadow);
+    border-right: 2px solid var(--border-light);
+    border-bottom: 2px solid var(--border-light);
+}
+
+/* Controles de visibilidad y avatar del Chat MSN */
+.chat-toggles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+}
+
+.chat-toggle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.chat-vis-btn,
+.chat-avatar-mode-btn {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 11px;
+}
+
+/* Subida de sonido / avatar para Chat MSN */
+.chat-upload-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.chat-upload-row input[type="file"] {
+    flex: 1;
+    min-width: 170px;
+    height: auto;
+    padding: 3px;
+}
+
+.chat-upload-row .win98-btn {
+    height: 24px;
+    padding: 0 9px;
+    font-size: 11px;
+}
+
 @media (max-width: 560px) {
     .skins-grid,
     .form-grid-3,
     .form-grid-2,
-    .live-stats-grid {
+    .live-stats-grid,
+    .valve-picker-grid,
+    .custom-res-row,
+    .custom-res-row.chat-custom-size-row,
+    .chat-toggles-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* Pestaña de Perfiles */
+.profiles-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.profiles-toolbar-bottom {
+    justify-content: flex-start;
+}
+
+.profile-new-btn {
+    height: 25px;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.profiles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.profiles-empty {
+    padding: 12px;
+    font-size: 11px;
+    text-align: center;
+    background: var(--inset-bg);
+    color: var(--text-main);
+    opacity: 0.85;
+    border: 1px solid var(--border-shadow);
+}
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px 9px;
+    background: var(--inset-bg);
+    border-top: 1px solid var(--border-shadow);
+    border-left: 1px solid var(--border-shadow);
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 140px;
+    flex: 1;
+}
+
+.profile-name-display {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-main);
+    cursor: text;
+}
+
+.profile-name-input {
+    height: 22px;
+    max-width: 210px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.profile-meta-line {
+    font-size: 10px;
+    color: var(--text-main);
+    opacity: 0.78;
+    word-break: break-all;
+}
+
+.profile-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.profile-actions .win98-btn {
+    height: 23px;
+    padding: 0 9px;
+    font-size: 11px;
+}
+
+/* ==========================================================================
+   TAB PLUGINS — TARJETAS DE PLUGINS INSTALADOS
+   ========================================================================== */
+.plugins-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.plugins-toolbar-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+}
+
+.plugins-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plugin-card {
+    padding: 8px 10px;
+    background: var(--inset-bg, #ffffff);
+    color: var(--text-main, #000000);
+    border-top: 2px solid var(--border-shadow, #808080);
+    border-left: 2px solid var(--border-shadow, #808080);
+    border-right: 2px solid var(--border-light, #ffffff);
+    border-bottom: 2px solid var(--border-light, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.plugin-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.plugin-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.plugin-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.plugin-name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.plugin-ver-badge {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 5px;
+    background: var(--btn-bg, #c0c0c0);
+    color: var(--btn-text, #000000);
+    border: 1px solid var(--border-shadow, #808080);
+}
+
+.plugin-status-pill {
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border: 1px solid var(--border-shadow, #808080);
+    flex-shrink: 0;
+}
+
+.plugin-status-pill.is-enabled {
+    background: #1f8b4c;
+    color: #ffffff;
+    border-color: #145a31;
+}
+
+.plugin-status-pill.is-disabled {
+    background: var(--btn-bg, #c0c0c0);
+    color: var(--text-main, #000000);
+    opacity: 0.7;
+}
+
+.plugin-meta-line {
+    font-size: 11px;
+    opacity: 0.78;
+}
+
+.plugin-desc {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.plugin-section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border-shadow, #808080);
+}
+
+.plugin-section-label {
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.plugin-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.plugin-chip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.plugin-chip-btn .skin-swatch {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.plugin-chip-dim {
+    font-size: 10px;
+    opacity: 0.75;
+}
+
+/* Recuadro drag & drop para instalar plugins (.zip) */
+.plugin-dropzone {
+    min-height: 92px;
+    padding: 14px 12px;
+    background: var(--inset-bg, #ffffff);
+    color: var(--text-main, #000000);
+    border-top: 2px solid var(--border-shadow, #808080);
+    border-left: 2px solid var(--border-shadow, #808080);
+    border-right: 2px solid var(--border-light, #ffffff);
+    border-bottom: 2px solid var(--border-light, #ffffff);
+    outline: 2px dashed var(--border-shadow, #808080);
+    outline-offset: -7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 5px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.12s ease, outline-color 0.12s ease;
+}
+
+.plugin-dropzone:hover,
+.plugin-dropzone:focus-visible,
+.plugin-dropzone.is-drag-over {
+    background: var(--btn-hover-bg, #eef4ff);
+    outline-color: var(--accent-color, #0078d7);
+}
+
+.plugin-drop-icon {
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.plugin-drop-title {
+    font-size: 12px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.plugin-drop-sub {
+    font-size: 11px;
+    opacity: 0.78;
+    pointer-events: none;
+}
+
+.plugin-install-status {
+    margin-top: 6px;
+    font-size: 11px;
+    min-height: 15px;
+}
+
+.plugin-install-status:empty {
+    display: none;
+}
+
+.plugin-install-status.is-ok {
+    color: #1f8b4c;
+    font-weight: bold;
+}
+
+.plugin-install-status.is-warn {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.plugin-install-status.is-error {
+    color: #c1121f;
+    font-weight: bold;
+}
+
+.plugin-card-head-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.plugin-uninstall-btn {
+    height: 22px;
+    padding: 0 8px;
+    font-size: 11px;
+}
+
+.plugin-uninstall-btn:hover {
+    background: #c1121f !important;
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   PESTAÑA DERECHA (ÚLTIMO PERFIL) Y REORDENAMIENTO DE PERFILES
+   ========================================================================== */
+.tab-btn-right {
+    margin-left: auto;
+    max-width: 195px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-row.is-drag-over {
+    outline: 2px dashed var(--accent-color, #0078d7);
+    outline-offset: -2px;
+}
+
+.profile-row.is-last-loaded {
+    border-left: 3px solid var(--accent-color, #0078d7);
+}
+
+.profile-grip {
+    font-size: 13px;
+    line-height: 1;
+    cursor: grab;
+    opacity: 0.65;
+    padding: 4px 2px;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.profile-grip:active {
+    cursor: grabbing;
+}
+
+.profile-order-btns {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.profile-mini-btn {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.last-profile-card {
+    padding: 10px 12px;
+    background: var(--inset-bg, #ffffff);
+    color: var(--text-main, #000000);
+    border-top: 2px solid var(--border-shadow, #808080);
+    border-left: 2px solid var(--border-shadow, #808080);
+    border-right: 2px solid var(--border-light, #ffffff);
+    border-bottom: 2px solid var(--border-light, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.last-profile-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.last-profile-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.last-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.last-profile-widgets-title {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    opacity: 0.82;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-shadow, #808080);
+}
+
+.last-profile-widgets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.last-profile-widget-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    background: var(--btn-bg, #e6e6e6);
+    color: var(--btn-text, #111111);
+    border: 1px solid var(--border-shadow, #808080);
+}
+
+.last-profile-widget-chip.is-hidden {
+    opacity: 0.6;
+}
+
+/* Modo embebido dentro del editor de perfiles */
+body.panel-page.is-panel-embedded {
+    padding: 0;
+    background: transparent;
+    display: block;
+    min-height: 100vh;
+}
+
+body.panel-page.is-panel-embedded .panel-window {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    box-sizing: border-box;
 }

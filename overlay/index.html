@@ -1,122 +1,647 @@
 <!DOCTYPE html>
-<html lang="es" data-skin="classic_gray">
+<html lang="es" data-skin="default">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wolfy FM - Stream Widget</title>
+    <title>Wolfy Control Panel</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="skins.css" />
+    <link rel="stylesheet" href="os-themes.css" />
+    <link rel="stylesheet" href="panel.css" />
 </head>
-<body>
+<body class="panel-page" data-widget="panel">
 
-<div class="win98-window" id="win98-window">
+<div class="win98-window panel-window" id="panel-window">
     <!-- Barra de título -->
     <div class="title-bar">
         <div class="title-bar-left">
             <img id="window-icon" class="window-icon" alt="icon" />
-            <span class="title-bar-text" id="window-title">Wolfy FM</span>
+            <span class="title-bar-text">Wolfy Control Panel</span>
         </div>
         <div class="title-bar-controls">
-            <div class="win-btn-small" id="btn-minimize" title="Alternar modo compacto">_</div>
-            <div class="win-btn-small" id="btn-expand" title="Expandir ventana">□</div>
+            <span class="bridge-pill" id="bridge-pill">Conectando...</span>
         </div>
     </div>
 
-    <!-- Barra de menú -->
-    <div class="menu-bar">
-        <span class="menu-item" id="menu-prev" title="Canción anterior"><u>A</u>nterior</span>
-        <span class="menu-item" id="menu-next" title="Siguiente canción"><u>S</u>iguiente</span>
-        <span class="menu-item" id="menu-history" title="Ver última canción"><u>H</u>istorial</span>
-        <span class="menu-item" id="menu-about" title="Info del reproductor"><u>A</u>cerca de</span>
-        <span class="menu-item" id="menu-skins" title="Cambiar apariencia"><u>S</u>kins</span>
-
-        <div class="skins-dropdown" id="skins-dropdown"></div>
-
-        <button class="menu-icon-btn" id="btn-hard-refresh" title="Refrescar portada y datos">
-            <svg width="13" height="13" viewBox="0 0 12 12" shape-rendering="crispEdges">
-                <path d="M3,2 H9 V4 H11 L8.5,6.5 L6,4 H8 V3 H4 V5 H3 Z" fill="var(--icon-accent)"/>
-                <path d="M9,10 H3 V8 H1 L3.5,5.5 L6,8 H4 V9 H8 V7 H9 Z" fill="var(--icon-accent)"/>
-            </svg>
-        </button>
+    <!-- Barra de menú rápida -->
+    <div class="menu-bar panel-menu">
+        <a class="menu-item menu-link" href="player.html" target="_blank" title="Abrir Wolfy FM en otra pestaña"><u>R</u>eproductor</a>
+        <a class="menu-item menu-link" href="counter.html" target="_blank" title="Abrir Wolfy Stats en otra pestaña"><u>C</u>ontador</a>
+        <a class="menu-item menu-link" href="frame.html" target="_blank" title="Abrir Wolfy Game Frame en otra pestaña"><u>M</u>arco</a>
+        <a class="menu-item menu-link" href="chat.html" target="_blank" title="Abrir Chat MSN en otra pestaña">C<u>h</u>at MSN</a>
+        <span class="menu-item" id="menu-refresh-all" title="Refrescar caché de medios y sincronizar Twitch"><u>A</u>ctualizar todo</span>
     </div>
 
-    <!-- Contenido principal -->
-    <div class="window-body" id="window-body">
-        <div class="cover-frame">
-            <img id="cover-img" alt="Portada" />
+    <!-- Pestañas estilo Windows 98 -->
+    <div class="window-body panel-body">
+        <div class="tabs-bar" role="tablist">
+            <button class="tab-btn active" data-tab="general" type="button">General y Skins</button>
+            <button class="tab-btn" data-tab="player" type="button">Reproductor</button>
+            <button class="tab-btn" data-tab="counter" type="button">Contador y Metas</button>
+            <button class="tab-btn" data-tab="frame" type="button">Marco de Juego</button>
+            <button class="tab-btn" data-tab="chat" type="button">Chat MSN</button>
+            <button class="tab-btn" data-tab="profiles" type="button">Perfiles</button>
+            <button class="tab-btn" data-tab="plugins" type="button">Plugins</button>
+            <button class="tab-btn tab-btn-right" data-tab="last-profile" id="tab-btn-last-profile" type="button" title="Último perfil cargado">Último perfil</button>
         </div>
 
-        <div class="player-info">
-            <div class="track-meta" id="track-meta">
-                <div class="song-title" id="song-title">
-                    <span class="marquee-text" id="song-title-text">Esperando música...</span>
-                </div>
-                <div class="song-artist" id="song-artist">
-                    <span class="marquee-text" id="song-artist-text">Windows Media</span>
-                </div>
-            </div>
-
-            <!-- Controles en modo compacto -->
-            <div class="compact-controls">
-                <button class="win98-btn btn-mini" id="compact-refresh-btn" title="Refrescar datos">
-                    <svg width="11" height="11" viewBox="0 0 12 12" shape-rendering="crispEdges">
-                        <path d="M3,2 H9 V4 H11 L8.5,6.5 L6,4 H8 V3 H4 V5 H3 Z" fill="var(--icon-accent)"/>
-                        <path d="M9,10 H3 V8 H1 L3.5,5.5 L6,8 H4 V9 H8 V7 H9 Z" fill="var(--icon-accent)"/>
-                    </svg>
-                </button>
-                <button class="win98-btn btn-mini" id="compact-prev-btn" title="Anterior">◀◀</button>
-                <button class="win98-btn btn-mini" id="compact-play-btn" title="Reproducir / Pausar">▶</button>
-                <button class="win98-btn btn-mini" id="compact-next-btn" title="Siguiente">▶▶</button>
-                <button class="win98-btn btn-mini" id="compact-priority-btn" title="Cambiar prioridad Spotify / YouTube"></button>
-            </div>
-
-            <div class="progress-volume-row">
-                <div class="timer-box" id="timer-box" title="Haz clic para adelantar o retroceder">
-                    <div class="progress-fill" id="progress-fill"></div>
-                    <span class="timer-text" id="timer-text">00:00 / 00:00</span>
-                </div>
-
-                <div class="volume-control" id="volume-control" title="Ajustar indicador visual">
-                    <div class="volume-track" id="volume-track">
-                        <div class="volume-thumb" id="volume-thumb"></div>
+        <div class="tab-surface">
+            <!-- TAB 1: GENERAL, SKINS, ESTILO SO, TWITCH Y STREAMLABS -->
+            <section class="tab-pane active" id="tab-general">
+                <fieldset class="win98-group">
+                    <legend>Apariencia global (sincronizada)</legend>
+                    <div class="marquee-control-row" style="margin-bottom:8px;">
+                        <span class="field-label">Categoría de skins:</span>
+                        <select class="win98-select" id="select-skins-source" style="min-width:210px;height:24px;padding:0 6px;font-family:inherit;font-size:12px;">
+                            <option value="default">Default (Wolfy FM)</option>
+                            <option value="plugins">Plugins</option>
+                        </select>
                     </div>
-                    <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                        <polygon points="2,6 5,6 9,2 9,14 5,10 2,10" fill="#ffd700" stroke="var(--icon-main)" stroke-width="1"/>
-                        <path d="M11,5 Q13,8 11,11" fill="none" stroke="var(--icon-main)" stroke-width="1.2"/>
-                        <path d="M13,3 Q16,8 13,13" fill="none" stroke="var(--icon-main)" stroke-width="1.2"/>
-                    </svg>
-                </div>
-            </div>
+                    <div class="skins-grid" id="skins-grid"></div>
+                </fieldset>
 
-            <div class="controls-row">
-                <button class="win98-btn btn-play" id="play-status-btn" title="Reproducir / Pausar">Reproducir</button>
-                <button class="win98-btn btn-icon" id="btn-priority" title="Prioridad: Spotify (clic para cambiar)"></button>
+                <fieldset class="win98-group">
+                    <legend>Preferencias visuales (global)</legend>
 
-                <button class="win98-btn btn-icon" id="btn-prev" title="Canción anterior">
-                    <svg width="14" height="12" viewBox="0 0 14 12" shape-rendering="crispEdges">
-                        <rect x="2" y="2" width="2" height="8" fill="var(--icon-main)"/>
-                        <polygon points="11,2 5,6 11,10" fill="var(--icon-main)"/>
-                    </svg>
-                </button>
+                    <div class="form-grid-2">
+                        <label>
+                            <span>Tamaño de fuente (<strong id="pref-font-scale-label">100</strong>%):</span>
+                            <input type="range" id="input-pref-font-scale" min="75" max="150" step="5" value="100" />
+                        </label>
+                        <label>
+                            <span>Transparencia de bordes (<strong id="pref-border-trans-label">0</strong>%):</span>
+                            <input type="range" id="input-pref-border-trans" min="0" max="100" step="5" value="0" />
+                        </label>
+                    </div>
 
-                <button class="win98-btn btn-icon" id="btn-next" title="Siguiente canción">
-                    <svg width="14" height="12" viewBox="0 0 14 12" shape-rendering="crispEdges">
-                        <polygon points="3,2 9,6 3,10" fill="var(--icon-main)"/>
-                        <rect x="10" y="2" width="2" height="8" fill="var(--icon-main)"/>
-                    </svg>
-                </button>
-            </div>
+                    <div class="marquee-hint">0% = bordes sólidos • 100% = bordes totalmente transparentes • Se aplica al panel y a tus perfiles</div>
+
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-reset-prefs" type="button">Restablecer preferencias</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Estilo de ventana y botones (Sistema Operativo)</legend>
+                    <div class="marquee-control-row" style="margin-bottom:8px;">
+                        <span class="field-label">Categoría de estilos:</span>
+                        <select class="win98-select" id="select-os-source" style="min-width:210px;height:24px;padding:0 6px;font-family:inherit;font-size:12px;">
+                            <option value="default">Default (Sistemas Operativos)</option>
+                            <option value="plugins">Plugins</option>
+                        </select>
+                    </div>
+                    <div class="skins-grid" id="os-themes-grid"></div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Twitch API — Metas y seguidores reales</legend>
+                    <div class="conn-status-row">
+                        <span>Estado: <strong id="tw-status">Sin configurar</strong></span>
+                        <span class="conn-hint" id="tw-goal-badge"></span>
+                    </div>
+                    <div class="form-grid-2">
+                        <label>
+                            <span>Client ID:</span>
+                            <input type="text" id="input-tw-client-id" placeholder="Pega tu Client ID" />
+                        </label>
+                        <label>
+                            <span>Client Secret:</span>
+                            <input type="password" id="input-tw-client-secret" placeholder="Pega tu Client Secret" />
+                        </label>
+                    </div>
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-sync-twitch" type="button">Sincronizar ahora</button>
+                        <button class="win98-btn" id="btn-save-twitch" type="button">Guardar credenciales</button>
+                        <button class="win98-btn" id="btn-connect-twitch" type="button">Autorizar en Twitch</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Streamlabs — Alertas en vivo (Socket API)</legend>
+                    <div class="conn-status-row">
+                        <span>Estado: <strong id="sl-status">Sin token</strong></span>
+                    </div>
+                    <div class="form-stack">
+                        <label>
+                            <span>Token API Socket (el campo largo que empieza con eyJ...):</span>
+                            <input type="password" id="input-sl-token" placeholder="Pega tu Socket API Token de Streamlabs" />
+                        </label>
+                    </div>
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-save-streamlabs" type="button">Guardar token</button>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 2: REPRODUCTOR (WOLFY FM) -->
+            <section class="tab-pane" id="tab-player">
+                <fieldset class="win98-group">
+                    <legend>Reproductor y prioridad (Wolfy FM)</legend>
+
+                    <div class="media-preview">
+                        <div class="media-meta">
+                            <div class="media-title" id="media-title">Sin reproducción activa</div>
+                            <div class="media-artist" id="media-artist">—</div>
+                        </div>
+                        <div class="media-transport">
+                            <button class="win98-btn transport-btn" id="btn-prev" type="button" title="Anterior">⏮</button>
+                            <button class="win98-btn transport-btn" id="btn-toggle" type="button" title="Reproducir / Pausar">⏯</button>
+                            <button class="win98-btn transport-btn" id="btn-next" type="button" title="Siguiente">⏭</button>
+                        </div>
+                    </div>
+
+                    <div class="priority-row">
+                        <span class="field-label">Fuente prioritaria:</span>
+                        <div class="priority-buttons">
+                            <button class="win98-btn prio-btn" id="btn-prio-spotify" type="button">Spotify</button>
+                            <button class="win98-btn prio-btn" id="btn-prio-youtube" type="button">YouTube / Nav.</button>
+                            <button class="win98-btn" id="btn-refresh-cache" type="button">Refrescar caché</button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Animación de texto (Marquesina)</legend>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Reproductor — Título:</span>
+                        <div class="marquee-controls-right">
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-btn" data-target="playerTitle" data-mode="auto" type="button">Auto</button>
+                                <button class="win98-btn marquee-btn" data-target="playerTitle" data-mode="always" type="button">Siempre</button>
+                                <button class="win98-btn marquee-btn" data-target="playerTitle" data-mode="off" type="button">Apagado</button>
+                            </div>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-dir-btn" data-target="playerTitleDir" data-dir="left" type="button" title="Mover hacia la izquierda">← Izq</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerTitleDir" data-dir="right" type="button" title="Mover hacia la derecha">Der →</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerTitleDir" data-dir="loop" type="button" title="Ir a la derecha y volver a la izquierda">⇄ Loop</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Reproductor — Artista:</span>
+                        <div class="marquee-controls-right">
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-btn" data-target="playerArtist" data-mode="auto" type="button">Auto</button>
+                                <button class="win98-btn marquee-btn" data-target="playerArtist" data-mode="always" type="button">Siempre</button>
+                                <button class="win98-btn marquee-btn" data-target="playerArtist" data-mode="off" type="button">Apagado</button>
+                            </div>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-dir-btn" data-target="playerArtistDir" data-dir="left" type="button" title="Mover hacia la izquierda">← Izq</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerArtistDir" data-dir="right" type="button" title="Mover hacia la derecha">Der →</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="playerArtistDir" data-dir="loop" type="button" title="Ir a la derecha y volver a la izquierda">⇄ Loop</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marquee-hint">Auto: solo si no cabe • Siempre: recorre todo el tiempo • Apagado: fijo • ← Izq / Der → / ⇄ Loop (ida y vuelta)</div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 3: CONTADOR Y METAS -->
+            <section class="tab-pane" id="tab-counter">
+                <fieldset class="win98-group">
+                    <legend>Estado en vivo (Wolfy Stats)</legend>
+                    <div class="live-stats-grid">
+                        <div class="live-stat-card">
+                            <div class="live-stat-top">
+                                <strong>Seguidores</strong>
+                                <div class="mini-actions">
+                                    <button class="win98-btn mini-btn" id="btn-f-minus" type="button">-</button>
+                                    <button class="win98-btn mini-btn" id="btn-f-plus" type="button">+</button>
+                                </div>
+                            </div>
+                            <div class="timer-box stat-bar">
+                                <div class="progress-fill" id="followers-fill"></div>
+                                <span class="timer-text stat-value" id="followers-text">0 / 100</span>
+                            </div>
+                        </div>
+
+                        <div class="live-stat-card">
+                            <div class="live-stat-top">
+                                <strong>Suscriptores</strong>
+                                <div class="mini-actions">
+                                    <button class="win98-btn mini-btn" id="btn-s-minus" type="button">-</button>
+                                    <button class="win98-btn mini-btn" id="btn-s-plus" type="button">+</button>
+                                    <button class="win98-btn mini-btn reset-btn" id="btn-s-reset" type="button" title="Reiniciar subs a 0">0</button>
+                                </div>
+                            </div>
+                            <div class="timer-box stat-bar">
+                                <div class="progress-fill" id="subs-fill"></div>
+                                <span class="timer-text stat-value" id="subs-text">0 / 10</span>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Origen de datos (Twitch vs. Personalizado)</legend>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Seguidores y meta:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn chat-preset-vis-btn counter-link-btn" data-target="linkFollowers" data-linked="true" type="button">Vincular con Twitch</button>
+                            <button class="win98-btn chat-preset-vis-btn counter-link-btn" data-target="linkFollowers" data-linked="false" type="button">Personalizado</button>
+                        </div>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Suscriptores y meta:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn chat-preset-vis-btn counter-link-btn" data-target="linkSubs" data-linked="true" type="button">Vincular con Twitch</button>
+                            <button class="win98-btn chat-preset-vis-btn counter-link-btn" data-target="linkSubs" data-linked="false" type="button">Personalizado</button>
+                        </div>
+                    </div>
+
+                    <div class="marquee-hint" id="counter-link-hint">Vinculado: sincroniza cantidad y meta oficial desde Twitch • Personalizado: usa tus cantidades y metas manuales</div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Editar valores y marquesina</legend>
+                    <div class="form-grid-3">
+                        <label>Seguidores <input type="number" id="input-followers" min="0" /></label>
+                        <label>Meta Seg. <input type="number" id="input-followers-goal" min="0" /></label>
+                        <label title="Auto-avance local si no hay meta en Twitch">Auto Seg + <input type="number" id="input-followers-step" min="0" /></label>
+
+                        <label>Suscriptores <input type="number" id="input-subs" min="0" /></label>
+                        <label>Meta Subs <input type="number" id="input-subs-goal" min="0" /></label>
+                        <label title="Auto-avance local al llegar a la meta">Auto Subs + <input type="number" id="input-subs-step" min="0" /></label>
+                    </div>
+
+                    <div class="form-stack">
+                        <label>
+                            <span>Último follower / sub:</span>
+                            <input type="text" id="input-last-supporter" placeholder="Ej: Wolfy" />
+                        </label>
+                        <label>
+                            <span>Texto inferior (usa {nombre} opcional):</span>
+                            <input type="text" id="input-ticker-text" placeholder="Ej: Último follow/sub:" />
+                        </label>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Animación (Marquesina):</span>
+                        <div class="marquee-controls-right">
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-btn" data-target="counter" data-mode="auto" type="button">Auto</button>
+                                <button class="win98-btn marquee-btn" data-target="counter" data-mode="always" type="button">Siempre</button>
+                                <button class="win98-btn marquee-btn" data-target="counter" data-mode="off" type="button">Apagado</button>
+                            </div>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn marquee-dir-btn" data-target="counterDir" data-dir="left" type="button" title="Mover hacia la izquierda">← Izq</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="counterDir" data-dir="right" type="button" title="Mover hacia la derecha">Der →</button>
+                                <button class="win98-btn marquee-dir-btn" data-target="counterDir" data-dir="loop" type="button" title="Ir a la derecha y volver a la izquierda">⇄ Loop</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-reset-goals" type="button" title="Restablece Meta Seg. a 100 (+10) y Meta Subs a 10 (+0)">Restablecer metas default</button>
+                        <button class="win98-btn" id="btn-reload-form" type="button">Cargar actuales</button>
+                        <button class="win98-btn" id="btn-save-counter" type="button">Guardar contador</button>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 4: MARCO DE JUEGO -->
+            <section class="tab-pane" id="tab-frame">
+                <fieldset class="win98-group">
+                    <legend>Resolución del marco (estilo Valve)</legend>
+
+                    <div class="valve-picker-grid">
+                        <div class="valve-field">
+                            <span class="field-label">Relación de aspecto:</span>
+                            <div class="valve-dropdown" id="aspect-dropdown">
+                                <button class="win98-btn valve-trigger" id="btn-aspect-trigger" type="button">
+                                    <span id="aspect-current-label">Panorámica 16:9</span>
+                                    <span class="valve-caret">▾</span>
+                                </button>
+                                <div class="valve-menu" id="aspect-menu"></div>
+                            </div>
+                        </div>
+
+                        <div class="valve-field">
+                            <span class="field-label">Resolución:</span>
+                            <div class="valve-dropdown" id="res-dropdown">
+                                <button class="win98-btn valve-trigger" id="btn-res-trigger" type="button">
+                                    <span id="res-current-label">1280 × 720</span>
+                                    <span class="valve-caret">▾</span>
+                                </button>
+                                <div class="valve-menu" id="res-menu"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-res-row">
+                        <label>Ancho (px) <input type="number" id="input-frame-width" min="160" max="3840" /></label>
+                        <label>Alto (px) <input type="number" id="input-frame-height" min="120" max="2160" /></label>
+                        <button class="win98-btn custom-res-apply" id="btn-apply-custom-res" type="button">Aplicar personalizada</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Apariencia y pantalla sin señal</legend>
+
+                    <div class="form-stack">
+                        <label>
+                            <span>Título en la barra del marco:</span>
+                            <input type="text" id="input-frame-title" placeholder="Ej: Wolfy Game.exe" />
+                        </label>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Interior del marco:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn frame-bg-btn" data-bgmode="standby" type="button">Negro + Reloj</button>
+                            <button class="win98-btn frame-bg-btn" data-bgmode="tinted" type="button">Transparente (Tema)</button>
+                            <button class="win98-btn frame-bg-btn" data-bgmode="empty" type="button">Vacío (Juego debajo)</button>
+                        </div>
+                    </div>
+
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-save-frame-title" type="button">Guardar título</button>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 5: CHAT MSN MESSENGER -->
+            <section class="tab-pane" id="tab-chat">
+                <fieldset class="win98-group">
+                    <legend>Plataformas conectadas</legend>
+                    <div class="conn-status-row">
+                        <span>Twitch: <strong id="chat-tw-status">Sin canal</strong></span>
+                        <span>Kick: <strong id="chat-kk-status">Sin canal</strong></span>
+                        <span>Emotes 7TV/BTTV: <strong id="chat-emotes-count">0</strong></span>
+                    </div>
+                    <div class="form-grid-2">
+                        <label>
+                            <span>Canal de Twitch (sin #):</span>
+                            <input type="text" id="input-chat-twitch" placeholder="Ej: wolfy" />
+                        </label>
+                        <label>
+                            <span>Canal o Chatroom ID de Kick:</span>
+                            <input type="text" id="input-chat-kick" placeholder="Ej: wolfy o 123456" />
+                        </label>
+                    </div>
+                    <div class="marquee-hint">Comando de chat: !zumbido o !nudge • Otras plataformas: POST http://localhost:5123/chat/push</div>
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-chat-reload-emotes" type="button">Recargar emotes 7TV/BTTV</button>
+                        <button class="win98-btn" id="btn-chat-nudge" type="button">⚡ Enviar Zumbido</button>
+                        <button class="win98-btn" id="btn-chat-test" type="button">Enviar mensaje de prueba</button>
+                        <button class="win98-btn" id="btn-chat-clear" type="button">Limpiar chat</button>
+                        <button class="win98-btn" id="btn-save-chat-conn" type="button">Conectar canales</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Elementos visibles (Modo compacto) e Ícono de perfil</legend>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Ajuste rápido:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn chat-preset-vis-btn" id="btn-chat-vis-hide-all" type="button" title="Ocultar todas las barras, caja inferior y perfil">Ocultar todo</button>
+                            <button class="win98-btn chat-preset-vis-btn" id="btn-chat-vis-only-avatar" type="button" title="Ocultar barras y caja inferior, dejando solo el chat y la imagen de perfil">Solo imagen</button>
+                            <button class="win98-btn chat-preset-vis-btn" id="btn-chat-vis-show-all" type="button" title="Mostrar todas las barras, caja inferior y perfil">Mostrar todo</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-toggles-grid">
+                        <div class="chat-toggle-item">
+                            <span class="field-label">1. Barra de menú:</span>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn chat-vis-btn" data-prop="showMenuBar" data-val="true" type="button">Mostrar</button>
+                                <button class="win98-btn chat-vis-btn" data-prop="showMenuBar" data-val="false" type="button">Ocultar</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-toggle-item">
+                            <span class="field-label">2. Barra de herramientas:</span>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn chat-vis-btn" data-prop="showToolBar" data-val="true" type="button">Mostrar</button>
+                                <button class="win98-btn chat-vis-btn" data-prop="showToolBar" data-val="false" type="button">Ocultar</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-toggle-item">
+                            <span class="field-label">3. Barra de contacto:</span>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn chat-vis-btn" data-prop="showContactBar" data-val="true" type="button">Mostrar</button>
+                                <button class="win98-btn chat-vis-btn" data-prop="showContactBar" data-val="false" type="button">Ocultar</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-toggle-item">
+                            <span class="field-label">4. Aviso de seguridad:</span>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn chat-vis-btn" data-prop="showNoticeBanner" data-val="true" type="button">Mostrar</button>
+                                <button class="win98-btn chat-vis-btn" data-prop="showNoticeBanner" data-val="false" type="button">Ocultar</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-toggle-item">
+                            <span class="field-label">5. Caja de escritura baja:</span>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn chat-vis-btn" data-prop="showCompose" data-val="true" type="button">Mostrar</button>
+                                <button class="win98-btn chat-vis-btn" data-prop="showCompose" data-val="false" type="button">Ocultar</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-toggle-item">
+                            <span class="field-label">6. Ícono de perfil:</span>
+                            <div class="marquee-btn-group">
+                                <button class="win98-btn chat-vis-btn" data-prop="showAvatar" data-val="true" type="button">Mostrar</button>
+                                <button class="win98-btn chat-vis-btn" data-prop="showAvatar" data-val="false" type="button">Ocultar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Imagen de perfil:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn chat-avatar-mode-btn" data-mode="default" type="button">Virtual MSN (Verde)</button>
+                            <button class="win98-btn chat-avatar-mode-btn" data-mode="custom" type="button">Foto personalizada</button>
+                            <button class="win98-btn chat-avatar-mode-btn" data-mode="channel" type="button">Automático del canal</button>
+                        </div>
+                    </div>
+
+                    <div class="conn-status-row">
+                        <span>Foto subida: <strong id="chat-avatar-current">Ninguna</strong></span>
+                        <span class="conn-hint" id="chat-channel-avatar-state"></span>
+                    </div>
+
+                    <div class="chat-upload-row">
+                        <input type="file" id="input-chat-avatar-file" accept="image/*" />
+                        <button class="win98-btn" id="btn-upload-chat-avatar" type="button">Subir foto</button>
+                        <button class="win98-btn" id="btn-refresh-channel-avatar" type="button">Actualizar avatar canal</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Tamaño y estilo MSN</legend>
+
+                    <div class="valve-picker-grid">
+                        <div class="valve-field">
+                            <span class="field-label">Formato / Ocasión:</span>
+                            <div class="valve-dropdown" id="chat-cat-dropdown">
+                                <button class="win98-btn valve-trigger" id="btn-chat-cat-trigger" type="button">
+                                    <span id="chat-cat-current-label">Estándar (MSN Clásico)</span>
+                                    <span class="valve-caret">▾</span>
+                                </button>
+                                <div class="valve-menu" id="chat-cat-menu"></div>
+                            </div>
+                        </div>
+
+                        <div class="valve-field">
+                            <span class="field-label">Tamaño prehecho:</span>
+                            <div class="valve-dropdown" id="chat-size-dropdown">
+                                <button class="win98-btn valve-trigger" id="btn-chat-size-trigger" type="button">
+                                    <span id="chat-size-current-label">360 × 440</span>
+                                    <span class="valve-caret">▾</span>
+                                </button>
+                                <div class="valve-menu" id="chat-size-menu"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-res-row chat-custom-size-row">
+                        <label>Ancho (px) <input type="number" id="input-chat-width" min="240" max="1200" /></label>
+                        <label>Alto (px) <input type="number" id="input-chat-height" min="200" max="1080" /></label>
+                        <label>Letra (px) <input type="number" id="input-chat-font" min="10" max="28" /></label>
+                        <button class="win98-btn custom-res-apply" id="btn-apply-chat-custom-res" type="button">Aplicar personalizada</button>
+                    </div>
+
+                    <div class="form-stack">
+                        <label>
+                            <span>Título de la ventana:</span>
+                            <input type="text" id="input-chat-title" placeholder="Conversación - Stream Chat" />
+                        </label>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Tema visual:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn chat-skin-btn" data-global="false" type="button">MSN Clásico</button>
+                            <button class="win98-btn chat-skin-btn" data-global="true" type="button">Skin global Wolfy FM</button>
+                        </div>
+                    </div>
+
+                    <div class="actions-end">
+                        <button class="win98-btn" id="btn-save-chat-layout" type="button">Guardar título y tamaño</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Sonido de mensaje entrante</legend>
+                    <div class="conn-status-row">
+                        <span>Audio actual: <strong id="chat-sound-current">Timbre MSN clásico (integrado)</strong></span>
+                    </div>
+                    <div class="marquee-control-row">
+                        <span class="field-label">Notificación sonora:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn chat-sound-toggle" data-enabled="true" type="button">Activado</button>
+                            <button class="win98-btn chat-sound-toggle" data-enabled="false" type="button">Silenciado</button>
+                        </div>
+                    </div>
+                    <div class="form-grid-2">
+                        <label>
+                            <span>Volumen (<span id="chat-vol-label">75</span>%):</span>
+                            <input type="range" id="input-chat-vol" min="0" max="100" value="75" />
+                        </label>
+                        <label>
+                            <span>Cooldown anti-spam (ms):</span>
+                            <input type="number" id="input-chat-cooldown" min="0" max="15000" step="100" />
+                        </label>
+                    </div>
+                    <div class="chat-upload-row">
+                        <input type="file" id="input-chat-sound-file" accept="audio/*" />
+                        <button class="win98-btn" id="btn-upload-chat-sound" type="button">Subir sonido</button>
+                        <button class="win98-btn" id="btn-reset-chat-sound" type="button">Usar MSN clásico</button>
+                        <button class="win98-btn" id="btn-preview-chat-sound" type="button">Probar</button>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 6: PERFILES DE LAYOUT (UN SOLO HTML PARA OBS/STREAMLABS) -->
+            <section class="tab-pane" id="tab-profiles">
+                <fieldset class="win98-group">
+                    <legend>Perfiles de pantalla completa (Layout unificado)</legend>
+                    <div class="profiles-toolbar">
+                        <span class="marquee-hint">Arrastra ⋮⋮ o usa ▲/▼ para ordenar • Doble clic en el nombre para renombrar</span>
+                    </div>
+
+                    <div class="profiles-list" id="profiles-list">
+                        <div class="profiles-empty">Todavía no hay perfiles creados. Pulsa "+ Perfil nuevo" para generar perfil1.</div>
+                    </div>
+
+                    <div class="profiles-toolbar profiles-toolbar-bottom">
+                        <button class="win98-btn profile-new-btn" id="btn-profile-create-bottom" type="button">+ Perfil nuevo</button>
+                        <div class="profile-actions">
+                            <button class="win98-btn" id="btn-profiles-export" type="button" title="Descargar respaldo JSON de todos los perfiles">Exportar JSON</button>
+                            <button class="win98-btn" id="btn-profiles-import" type="button" title="Importar uno o varios perfiles desde un archivo JSON">Importar JSON</button>
+                            <input type="file" id="input-profiles-import" accept=".json,application/json" hidden />
+                        </div>
+                    </div>
+                    
+                </fieldset>
+            </section>
+
+            <!-- TAB 7: PLUGINS INSTALADOS -->
+            <section class="tab-pane" id="tab-plugins">
+                <fieldset class="win98-group">
+                    <legend>Instalar plugin (.zip / .rar / .7z)</legend>
+                    <div class="plugin-dropzone" id="plugin-dropzone" role="button" tabindex="0" title="Arrastra un archivo .zip, .rar o .7z o haz clic para seleccionarlo">
+                        <svg class="plugin-drop-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <div class="plugin-drop-title">Arrastra aquí el archivo .zip, .rar o .7z del plugin</div>
+                        <div class="plugin-drop-sub">o haz clic para abrir el explorador de archivos (máx. 25 MB)</div>
+                        <input type="file" id="input-plugin-zip" accept=".zip,.rar,.7z,application/zip,application/x-rar-compressed,application/vnd.rar,application/x-7z-compressed" hidden />
+                    </div>
+                    <div class="plugin-install-status" id="plugin-install-status"></div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Plugins instalados</legend>
+
+                    <div class="plugins-toolbar">
+                        <div class="plugins-toolbar-info">
+                            <span>Detectados: <strong id="plugins-count">0</strong></span>
+                            <span class="marquee-hint">Carpeta: plugins\&lt;id&gt;\plugin.json</span>
+                        </div>
+                        <button class="win98-btn" id="btn-plugins-reload" type="button">Recargar plugins</button>
+                    </div>
+
+                    <div class="plugins-list" id="plugins-list">
+                        <div class="profiles-empty">Buscando plugins instalados...</div>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 8: ÚLTIMO PERFIL CARGADO -->
+            <section class="tab-pane" id="tab-last-profile">
+                <fieldset class="win98-group">
+                    <legend>Último perfil cargado</legend>
+                    <div id="last-profile-container">
+                        <div class="profiles-empty">Todavía no se ha cargado ningún perfil.</div>
+                    </div>
+                </fieldset>
+            </section>
         </div>
     </div>
 
-    <!-- Barra de estado -->
-    <div class="status-bar">
-        <span id="status-text">Prioridad: Spotify</span>
+    <!-- Barra de estado inferior -->
+    <div class="status-bar panel-status-bar">
+        <span id="status-text">Listo</span>
         <div class="resize-grip"></div>
     </div>
 </div>
 
+<script src="os-themes.js"></script>
 <script src="skins.js"></script>
-<script src="app.js"></script>
+<script src="plugin-loader.js"></script>
+<script src="panel.js"></script>
 </body>
 </html>

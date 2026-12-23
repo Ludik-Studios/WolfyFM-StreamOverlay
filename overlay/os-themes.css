@@ -1,0 +1,1941 @@
+﻿/* ==========================================================================
+   WOLFY FM — ESTILOS DE VENTANA Y BOTONES POR SISTEMA OPERATIVO (data-os)
+   Aplica por igual a Wolfy FM, Wolfy Stats, Marco de Juego, Chat MSN y Panel.
+   ========================================================================== */
+
+/* Paletas nativas por SO cuando data-skin="default" */
+:root {
+    --chrome-border-w: 2px;
+    --chrome-title-h: 24px;
+    --chrome-title-font: 12px;
+    --chrome-ctl-w: 18px;
+    --chrome-ctl-h: 16px;
+    --chrome-ctl-font: 10px;
+    --ui-scale: 1;
+    --card-cover-w: 150px;
+    --card-cover-h: 150px;
+    --card-gap: 10px;
+    --compact-cover-w: 38px;
+    --compact-cover-h: 38px;
+    --fill-pct: 0%;
+}
+
+html[data-skin="default"][data-os="win98"] {
+    --bg-main: #c0c0c0;
+    --body-bg: #c0c0c0;
+    --bg-texture: none;
+    --title-start: #000080;
+    --title-end: #1084d0;
+    --title-text: #ffffff;
+    --text-main: #000000;
+    --inset-bg: #ffffff;
+    --btn-bg: #c0c0c0;
+    --btn-hover-bg: #d4d4d4;
+    --btn-active-bg: #b0b0b0;
+    --btn-text: #000000;
+    --btn-active-text: #000000;
+    --border-light: #ffffff;
+    --border-inner-light: #dfdfdf;
+    --border-shadow: #808080;
+    --border-dark: #000000;
+    --accent-color: #000080;
+    --progress-fill: #000080;
+    --menu-hover-bg: #000080;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="msn_gloss"] {
+    --bg-main: #e4eefb;
+    --body-bg: #e4eefb;
+    --bg-texture: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(180,208,242,0.2) 100%);
+    --title-start: #2867cc;
+    --title-end: #5294eb;
+    --title-text: #ffffff;
+    --text-main: #1c2d4a;
+    --inset-bg: #ffffff;
+    --btn-bg: #dce9fa;
+    --btn-hover-bg: #ebf3fe;
+    --btn-active-bg: #bfd6f5;
+    --btn-text: #1c3866;
+    --btn-active-text: #12294d;
+    --border-light: #ffffff;
+    --border-inner-light: #f2f7fe;
+    --border-shadow: #7f9db9;
+    --border-dark: #2b58a3;
+    --accent-color: #2867cc;
+    --progress-fill: #3d7ee0;
+    --menu-hover-bg: #316ac5;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="winxp"] {
+    --bg-main: #ece9d8;
+    --body-bg: #ece9d8;
+    --bg-texture: none;
+    --title-start: #0054e3;
+    --title-end: #2780ff;
+    --title-text: #ffffff;
+    --text-main: #000000;
+    --inset-bg: #ffffff;
+    --btn-bg: #f3f1ea;
+    --btn-hover-bg: #faf9f5;
+    --btn-active-bg: #dcd8c8;
+    --btn-text: #000000;
+    --btn-active-text: #000000;
+    --border-light: #ffffff;
+    --border-inner-light: #f7f5ee;
+    --border-shadow: #aca899;
+    --border-dark: #003c74;
+    --accent-color: #e68b2c;
+    --progress-fill: #29a329;
+    --menu-hover-bg: #316ac5;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="vista_aero"] {
+    --bg-main: rgba(206, 229, 248, 0.88);
+    --body-bg: rgba(206, 229, 248, 0.88);
+    --bg-texture: linear-gradient(125deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 38%, rgba(255,255,255,0.36) 52%, rgba(255,255,255,0.08) 100%);
+    --title-start: rgba(130, 176, 218, 0.72);
+    --title-end: rgba(185, 218, 245, 0.72);
+    --title-text: #0a1b2e;
+    --text-main: #0f2238;
+    --inset-bg: rgba(255, 255, 255, 0.92);
+    --btn-bg: #e4eff9;
+    --btn-hover-bg: #d9f0fc;
+    --btn-active-bg: #a7d9f5;
+    --btn-text: #10253c;
+    --btn-active-text: #091a2c;
+    --border-light: rgba(255, 255, 255, 0.92);
+    --border-inner-light: rgba(255, 255, 255, 0.7);
+    --border-shadow: #6b88a8;
+    --border-dark: #1b3248;
+    --accent-color: #3c7fb1;
+    --progress-fill: #3399ff;
+    --menu-hover-bg: #3399ff;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="vista_basic"] {
+    --bg-main: #dbe7f5;
+    --body-bg: #dbe7f5;
+    --bg-texture: none;
+    --title-start: #73a1d6;
+    --title-end: #9dc0e8;
+    --title-text: #0e223a;
+    --text-main: #122842;
+    --inset-bg: #ffffff;
+    --btn-bg: #e1ebf6;
+    --btn-hover-bg: #edf4fc;
+    --btn-active-bg: #b8d0eb;
+    --btn-text: #122842;
+    --btn-active-text: #0c1d33;
+    --border-light: #ffffff;
+    --border-inner-light: #f0f6fc;
+    --border-shadow: #7595bc;
+    --border-dark: #3b6394;
+    --accent-color: #4e78ab;
+    --progress-fill: #3399ff;
+    --menu-hover-bg: #3399ff;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="win7"] {
+    --bg-main: rgba(196, 232, 255, 0.85);
+    --body-bg: rgba(196, 232, 255, 0.85);
+    --bg-texture: linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(165,220,255,0.18) 42%, rgba(255,255,255,0.45) 55%, rgba(135,205,252,0.24) 100%);
+    --title-start: rgba(105, 185, 242, 0.72);
+    --title-end: rgba(178, 226, 255, 0.78);
+    --title-text: #061c33;
+    --text-main: #0b243d;
+    --inset-bg: rgba(255, 255, 255, 0.92);
+    --btn-bg: #eaf4fc;
+    --btn-hover-bg: #d9f0ff;
+    --btn-active-bg: #9cd2fa;
+    --btn-text: #0b243d;
+    --btn-active-text: #061c33;
+    --border-light: rgba(255, 255, 255, 0.95);
+    --border-inner-light: rgba(255, 255, 255, 0.75);
+    --border-shadow: #5c8db8;
+    --border-dark: #24578a;
+    --accent-color: #2b88d8;
+    --progress-fill: #2b88d8;
+    --menu-hover-bg: #3399ff;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="win10"] {
+    --bg-main: #f0f0f0;
+    --body-bg: #f0f0f0;
+    --bg-texture: none;
+    --title-start: #ffffff;
+    --title-end: #ffffff;
+    --title-text: #111111;
+    --text-main: #111111;
+    --inset-bg: #ffffff;
+    --btn-bg: #e1e1e1;
+    --btn-hover-bg: #e5f1fb;
+    --btn-active-bg: #cce4f7;
+    --btn-text: #111111;
+    --btn-active-text: #111111;
+    --border-light: #ffffff;
+    --border-inner-light: #f5f5f5;
+    --border-shadow: #adadad;
+    --border-dark: #0078d7;
+    --accent-color: #0078d7;
+    --progress-fill: #0078d7;
+    --menu-hover-bg: #0078d7;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="win11"] {
+    --bg-main: #f3f3f3;
+    --body-bg: #f3f3f3;
+    --bg-texture: none;
+    --title-start: #eaeef3;
+    --title-end: #eaeef3;
+    --title-text: #1a1a1a;
+    --text-main: #1a1a1a;
+    --inset-bg: #ffffff;
+    --btn-bg: #fbfbfb;
+    --btn-hover-bg: #f2f2f2;
+    --btn-active-bg: #e8f2fc;
+    --btn-text: #1a1a1a;
+    --btn-active-text: #004c91;
+    --border-light: #ffffff;
+    --border-inner-light: #fafafa;
+    --border-shadow: #cccccc;
+    --border-dark: #999999;
+    --accent-color: #0067c0;
+    --progress-fill: #0067c0;
+    --menu-hover-bg: #0067c0;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="macos9"] {
+    --bg-main: #dddddd;
+    --body-bg: #dddddd;
+    --bg-texture: none;
+    --title-start: #cccccc;
+    --title-end: #cccccc;
+    --title-text: #000000;
+    --text-main: #000000;
+    --inset-bg: #ffffff;
+    --btn-bg: #e4e4e4;
+    --btn-hover-bg: #f2f2f2;
+    --btn-active-bg: #666666;
+    --btn-text: #000000;
+    --btn-active-text: #ffffff;
+    --border-light: #ffffff;
+    --border-inner-light: #eeeeee;
+    --border-shadow: #888888;
+    --border-dark: #111111;
+    --accent-color: #333333;
+    --progress-fill: #333333;
+    --menu-hover-bg: #333333;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="macosx_aqua"] {
+    --bg-main: #f6f6f6;
+    --body-bg: #f6f6f6;
+    --bg-texture: repeating-linear-gradient(180deg, #ffffff 0px, #ffffff 2px, #f1f4f9 2px, #f1f4f9 4px);
+    --title-start: #fcfcfc;
+    --title-end: #d4d4d4;
+    --title-text: #111111;
+    --text-main: #111111;
+    --inset-bg: #ffffff;
+    --btn-bg: #e7edf5;
+    --btn-hover-bg: #f2f6fc;
+    --btn-active-bg: #3b8eea;
+    --btn-text: #111111;
+    --btn-active-text: #ffffff;
+    --border-light: #ffffff;
+    --border-inner-light: #f4f4f4;
+    --border-shadow: #9e9e9e;
+    --border-dark: #6e6e6e;
+    --accent-color: #267be0;
+    --progress-fill: #267be0;
+    --menu-hover-bg: #267be0;
+    --menu-hover-text: #ffffff;
+}
+
+html[data-skin="default"][data-os="win31"] {
+    --bg-main: #c0c0c0;
+    --body-bg: #c0c0c0;
+    --bg-texture: none;
+    --title-start: #000080;
+    --title-end: #000080;
+    --title-text: #ffffff;
+    --text-main: #000000;
+    --inset-bg: #ffffff;
+    --btn-bg: #c0c0c0;
+    --btn-hover-bg: #d4d4d4;
+    --btn-active-bg: #a8a8a8;
+    --btn-text: #000000;
+    --btn-active-text: #000000;
+    --border-light: #ffffff;
+    --border-inner-light: #dfdfdf;
+    --border-shadow: #808080;
+    --border-dark: #000000;
+    --accent-color: #000080;
+    --progress-fill: #000080;
+    --menu-hover-bg: #000080;
+    --menu-hover-text: #ffffff;
+}
+
+/* Base común usando las variables activas para TODOS los widgets y el Chat MSN */
+html[data-os] .win98-window,
+html[data-os] .msn-window {
+    background-color: var(--bg-main);
+    background-image: var(--bg-texture);
+    color: var(--text-main);
+}
+
+html[data-os] .title-bar,
+html[data-os] .msn-titlebar {
+    background: linear-gradient(90deg, var(--title-start) 0%, var(--title-end) 100%);
+    color: var(--title-text);
+    text-shadow: none;
+}
+
+html[data-os] .title-bar-text,
+html[data-os] .msn-title-text {
+    color: var(--title-text);
+    text-shadow: none;
+}
+
+html[data-os] .win98-btn,
+html[data-os] .msn-send-mock {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    text-shadow: none;
+}
+
+html[data-os] .win98-btn:hover {
+    background-color: var(--btn-hover-bg);
+}
+
+html[data-os] .win98-btn.is-active,
+html[data-os] .win98-btn:active {
+    background-color: var(--btn-active-bg);
+    color: var(--btn-active-text);
+}
+
+html[data-os] .tab-btn {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+html[data-os] .tab-btn.active {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border-bottom-color: var(--bg-main);
+}
+
+html[data-os] .progress-fill {
+    background-color: var(--progress-fill);
+}
+
+/* Barras y áreas internas del Chat MSN adaptadas a skin/SO */
+html[data-os]:not([data-os="msn_gloss"]) .msn-menubar,
+html[data-os]:not([data-os="msn_gloss"]) .msn-toolbar,
+html[data-os]:not([data-os="msn_gloss"]) .msn-contact-bar,
+html[data-os]:not([data-os="msn_gloss"]) .msn-format-strip,
+html[data-os]:not([data-os="msn_gloss"]) .msn-statusbar,
+html[data-skin]:not([data-skin="default"]) .msn-menubar,
+html[data-skin]:not([data-skin="default"]) .msn-toolbar,
+html[data-skin]:not([data-skin="default"]) .msn-contact-bar,
+html[data-skin]:not([data-skin="default"]) .msn-format-strip,
+html[data-skin]:not([data-skin="default"]) .msn-statusbar {
+    background: var(--bg-main);
+    color: var(--text-main);
+    border-color: var(--border-shadow);
+}
+
+html[data-os] .msn-contact-name,
+html[data-os] .msn-contact-to,
+html[data-os] .msn-tool-btn,
+html[data-os] .msn-dp-caption,
+html[data-os] .fmt-hint {
+    color: var(--text-main);
+}
+
+html[data-os] .msn-transcript-wrap,
+html[data-os] .msn-fake-box {
+    background: var(--inset-bg);
+    border-color: var(--border-shadow);
+}
+
+html[data-os] .msn-notice-banner {
+    background: var(--bg-main);
+    color: var(--text-main);
+    border-bottom-color: var(--border-shadow);
+}
+
+html[data-os] .msn-msg-body {
+    color: var(--text-main);
+}
+
+html[data-os] .msn-dp-frame {
+    background: var(--btn-bg);
+    border-color: var(--border-shadow);
+}
+
+/* ==========================================================================
+   GEOMETRÍA Y ACABADOS POR SISTEMA OPERATIVO (Ventanas y Chat MSN)
+   ========================================================================== */
+
+/* 0. WINDOWS 98 (Cuando se elige win98 sobre Chat MSN) */
+html[data-os="win98"] .msn-window {
+    border-radius: 0;
+    border-top: 2px solid var(--border-light);
+    border-left: 2px solid var(--border-light);
+    border-right: 2px solid var(--border-dark);
+    border-bottom: 2px solid var(--border-dark);
+    box-shadow: inset -1px -1px 0 var(--border-shadow), inset 1px 1px 0 var(--border-inner-light);
+}
+
+html[data-os="win98"] .msn-ctl {
+    width: 16px;
+    height: 14px;
+    border-radius: 0;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border-top: 1px solid var(--border-light);
+    border-left: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-dark);
+    border-bottom: 1px solid var(--border-dark);
+    box-shadow: inset -1px -1px 0 var(--border-shadow);
+}
+
+html[data-os="win98"] .msn-send-mock {
+    border-radius: 0;
+    border-top: 2px solid var(--border-light);
+    border-left: 2px solid var(--border-light);
+    border-right: 2px solid var(--border-dark);
+    border-bottom: 2px solid var(--border-dark);
+}
+
+/* 1. MSN / VISTA GLOSSY */
+html[data-os="msn_gloss"] .win98-window,
+html[data-os="msn_gloss"] .msn-window {
+    border-radius: 8px 8px 4px 4px;
+    border: 1px solid var(--border-dark);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+html[data-os="msn_gloss"] .title-bar,
+html[data-os="msn_gloss"] .msn-titlebar {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0.12) 52%, rgba(255, 255, 255, 0.18) 100%),
+    linear-gradient(90deg, var(--title-start) 0%, var(--title-end) 100%);
+    border-bottom: 1px solid var(--border-dark);
+    border-radius: 6px 6px 0 0;
+}
+
+html[data-os="msn_gloss"] .win-btn-small,
+html[data-os="msn_gloss"] .msn-ctl {
+    width: 19px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(0, 0, 0, 0.18) 100%);
+    color: var(--title-text);
+}
+
+html[data-os="msn_gloss"] .title-bar-controls .win-btn-small:last-child,
+html[data-os="msn_gloss"] .msn-ctl-close {
+    background: linear-gradient(180deg, #f09585 0%, #c93b2b 100%);
+    color: #ffffff;
+}
+
+html[data-os="msn_gloss"] .win98-btn,
+html[data-os="msn_gloss"] .msn-send-mock {
+    border-radius: 4px;
+    border: 1px solid var(--border-shadow);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(0, 0, 0, 0.08) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html[data-os="msn_gloss"] .win98-btn.is-active,
+html[data-os="msn_gloss"] .win98-btn:active {
+    border: 1px solid var(--accent-color);
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html[data-os="msn_gloss"] .tab-btn {
+    border-radius: 5px 5px 0 0;
+    border: 1px solid var(--border-shadow);
+}
+
+/* 2. WINDOWS XP (LUNA) */
+html[data-os="winxp"] .win98-window,
+html[data-os="winxp"] .msn-window {
+    border-radius: 8px 8px 2px 2px;
+    border: 2px solid var(--title-start);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+}
+
+html[data-os="winxp"] .title-bar,
+html[data-os="winxp"] .msn-titlebar {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, transparent 25%, rgba(0, 0, 0, 0.16) 88%, rgba(255, 255, 255, 0.22) 100%),
+    linear-gradient(90deg, var(--title-start) 0%, var(--title-end) 100%);
+    border-bottom: 1px solid var(--border-dark);
+    border-radius: 5px 5px 0 0;
+}
+
+html[data-os="winxp"] .win-btn-small,
+html[data-os="winxp"] .msn-ctl {
+    width: 19px;
+    height: 17px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(0, 0, 0, 0.2) 100%);
+    color: var(--title-text);
+}
+
+html[data-os="winxp"] .title-bar-controls .win-btn-small:last-child,
+html[data-os="winxp"] .msn-ctl-close {
+    background: linear-gradient(180deg, #f3795c 0%, #df4222 55%, #b9260d 100%);
+    color: #ffffff;
+}
+
+html[data-os="winxp"] .win98-btn,
+html[data-os="winxp"] .msn-send-mock {
+    border-radius: 4px;
+    border: 1px solid var(--border-dark);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 65%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+html[data-os="winxp"] .win98-btn:hover {
+    box-shadow: inset 0 0 0 1px #f8b332, inset 0 0 4px #f8b332;
+}
+
+html[data-os="winxp"] .win98-btn.is-active,
+html[data-os="winxp"] .win98-btn:active {
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html[data-os="winxp"] .tab-btn {
+    border-radius: 4px 4px 0 0;
+    border: 1px solid var(--border-shadow);
+}
+
+html[data-os="winxp"] .tab-btn.active {
+    border-top: 2px solid #e68b2c;
+}
+
+/* 3. WINDOWS VISTA AERO */
+html[data-os="vista_aero"] .win98-window,
+html[data-os="vista_aero"] .msn-window {
+    border-radius: 7px 7px 4px 4px;
+    border: 1px solid var(--border-dark);
+    background-image: linear-gradient(125deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0.24) 52%, rgba(255, 255, 255, 0.03) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+html[data-os="vista_aero"] .title-bar,
+html[data-os="vista_aero"] .msn-titlebar {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(0, 0, 0, 0.14) 52%, rgba(255, 255, 255, 0.18) 100%),
+    linear-gradient(90deg, var(--title-start) 0%, var(--title-end) 100%);
+    border-bottom: 1px solid var(--border-shadow);
+    border-radius: 6px 6px 0 0;
+}
+
+html[data-os="vista_aero"] .title-bar-controls,
+html[data-os="vista_aero"] .msn-win-controls {
+    gap: 0;
+    border: 1px solid var(--border-dark);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+html[data-os="vista_aero"] .win-btn-small,
+html[data-os="vista_aero"] .msn-ctl {
+    width: 22px;
+    height: 16px;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--border-shadow);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(0, 0, 0, 0.15) 100%);
+    color: var(--title-text);
+}
+
+html[data-os="vista_aero"] .title-bar-controls .win-btn-small:last-child,
+html[data-os="vista_aero"] .msn-ctl-close {
+    width: 28px;
+    border-right: none;
+    background: linear-gradient(180deg, #f3a49b 0%, #dc4a3d 50%, #a91c12 100%);
+    color: #ffffff;
+}
+
+html[data-os="vista_aero"] .win98-btn,
+html[data-os="vista_aero"] .msn-send-mock {
+    border-radius: 3px;
+    border: 1px solid var(--border-shadow);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 49%, rgba(0, 0, 0, 0.08) 51%, rgba(255, 255, 255, 0.15) 100%);
+}
+
+html[data-os="vista_aero"] .win98-btn:hover {
+    border-color: var(--accent-color);
+}
+
+html[data-os="vista_aero"] .win98-btn.is-active,
+html[data-os="vista_aero"] .win98-btn:active {
+    border-color: var(--accent-color);
+    box-shadow: inset 0 0 0 1px var(--accent-color);
+}
+
+html[data-os="vista_aero"] .tab-btn {
+    border-radius: 4px 4px 0 0;
+    border: 1px solid var(--border-shadow);
+}
+
+/* 4. WINDOWS VISTA BASIC */
+html[data-os="vista_basic"] .win98-window,
+html[data-os="vista_basic"] .msn-window {
+    border-radius: 6px 6px 3px 3px;
+    border: 1px solid var(--border-dark);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.32);
+}
+
+html[data-os="vista_basic"] .title-bar,
+html[data-os="vista_basic"] .msn-titlebar {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(0, 0, 0, 0.1) 52%, rgba(255, 255, 255, 0.15) 100%),
+    linear-gradient(90deg, var(--title-start) 0%, var(--title-end) 100%);
+    border-bottom: 1px solid var(--border-shadow);
+    border-radius: 5px 5px 0 0;
+}
+
+html[data-os="vista_basic"] .win-btn-small,
+html[data-os="vista_basic"] .msn-ctl {
+    width: 20px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid var(--border-dark);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(0, 0, 0, 0.12) 100%);
+    color: var(--title-text);
+}
+
+html[data-os="vista_basic"] .title-bar-controls .win-btn-small:last-child,
+html[data-os="vista_basic"] .msn-ctl-close {
+    border-color: #8c2d25;
+    background: linear-gradient(180deg, #f29d94 0%, #d3483b 50%, #b52a1e 100%);
+    color: #ffffff;
+}
+
+html[data-os="vista_basic"] .win98-btn,
+html[data-os="vista_basic"] .msn-send-mock {
+    border-radius: 3px;
+    border: 1px solid var(--border-shadow);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(0, 0, 0, 0.07) 100%);
+}
+
+html[data-os="vista_basic"] .win98-btn.is-active,
+html[data-os="vista_basic"] .win98-btn:active {
+    border-color: var(--accent-color);
+    box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+html[data-os="vista_basic"] .tab-btn {
+    border-radius: 4px 4px 0 0;
+    border: 1px solid var(--border-shadow);
+}
+
+/* 5. WINDOWS 7 AERO */
+html[data-os="win7"] .win98-window,
+html[data-os="win7"] .msn-window {
+    border-radius: 8px;
+    border: 1px solid var(--border-dark);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.06) 42%, rgba(255, 255, 255, 0.28) 55%, rgba(255, 255, 255, 0.08) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 6px 22px rgba(0, 0, 0, 0.38);
+}
+
+html[data-os="win7"] .title-bar,
+html[data-os="win7"] .msn-titlebar {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.14) 48%, rgba(0, 0, 0, 0.12) 52%, rgba(255, 255, 255, 0.22) 100%),
+    linear-gradient(90deg, var(--title-start) 0%, var(--title-end) 100%);
+    border-bottom: 1px solid var(--border-shadow);
+    border-radius: 7px 7px 0 0;
+}
+
+html[data-os="win7"] .title-bar-controls,
+html[data-os="win7"] .msn-win-controls {
+    gap: 0;
+    border: 1px solid var(--border-dark);
+    border-radius: 0 0 5px 5px;
+    overflow: hidden;
+}
+
+html[data-os="win7"] .win-btn-small,
+html[data-os="win7"] .msn-ctl {
+    width: 23px;
+    height: 16px;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid var(--border-shadow);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(0, 0, 0, 0.14) 100%);
+    color: var(--title-text);
+}
+
+html[data-os="win7"] .title-bar-controls .win-btn-small:last-child,
+html[data-os="win7"] .msn-ctl-close {
+    width: 30px;
+    border-right: none;
+    background: linear-gradient(180deg, #f8ada4 0%, #e44b3c 49%, #b71c12 51%, #d63628 100%);
+    color: #ffffff;
+}
+
+html[data-os="win7"] .win98-btn,
+html[data-os="win7"] .msn-send-mock {
+    border-radius: 4px;
+    border: 1px solid var(--border-shadow);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.12) 49%, rgba(0, 0, 0, 0.08) 51%, rgba(255, 255, 255, 0.18) 100%);
+}
+
+html[data-os="win7"] .win98-btn:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px var(--accent-color);
+}
+
+html[data-os="win7"] .win98-btn.is-active,
+html[data-os="win7"] .win98-btn:active {
+    border-color: var(--accent-color);
+    box-shadow: inset 0 0 0 1px var(--accent-color);
+}
+
+html[data-os="win7"] .tab-btn {
+    border-radius: 4px 4px 0 0;
+    border: 1px solid var(--border-shadow);
+}
+
+/* 6. WINDOWS 10 */
+html[data-os="win10"] .win98-window,
+html[data-os="win10"] .msn-window {
+    border-radius: 0;
+    border: 1px solid var(--accent-color);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+html[data-os="win10"] .title-bar,
+html[data-os="win10"] .msn-titlebar {
+    border-bottom: 1px solid var(--border-shadow);
+    border-radius: 0;
+    padding-right: 0;
+}
+
+html[data-os="win10"] .title-bar-controls,
+html[data-os="win10"] .msn-win-controls {
+    gap: 0;
+    height: 100%;
+}
+
+html[data-os="win10"] .win-btn-small,
+html[data-os="win10"] .msn-ctl {
+    width: 28px;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    background: transparent;
+    color: var(--title-text);
+    box-shadow: none;
+    font-weight: normal;
+}
+
+html[data-os="win10"] .win-btn-small:hover,
+html[data-os="win10"] .msn-ctl:hover {
+    background: rgba(128, 128, 128, 0.25);
+}
+
+html[data-os="win10"] .title-bar-controls .win-btn-small:last-child,
+html[data-os="win10"] .msn-ctl-close {
+    background: transparent;
+    color: var(--title-text);
+}
+
+html[data-os="win10"] .title-bar-controls .win-btn-small:last-child:hover,
+html[data-os="win10"] .msn-ctl-close:hover {
+    background: #e81123;
+    color: #ffffff;
+}
+
+html[data-os="win10"] .win98-btn,
+html[data-os="win10"] .msn-send-mock {
+    border-radius: 0;
+    border: 1px solid var(--border-shadow);
+    background-image: none;
+    box-shadow: none;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+html[data-os="win10"] .win98-btn:hover {
+    border-color: var(--accent-color);
+}
+
+html[data-os="win10"] .win98-btn.is-active,
+html[data-os="win10"] .win98-btn:active {
+    border-color: var(--accent-color);
+    box-shadow: inset 0 0 0 1px var(--accent-color);
+}
+
+html[data-os="win10"] .tab-btn {
+    border-radius: 0;
+    border: 1px solid var(--border-shadow);
+}
+
+html[data-os="win10"] .tab-btn.active {
+    border-top: 2px solid var(--accent-color);
+}
+
+/* 7. WINDOWS 11 (MICA) */
+html[data-os="win11"] .win98-window,
+html[data-os="win11"] .msn-window {
+    border-radius: 8px;
+    border: 1px solid var(--border-shadow);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    font-family: "Segoe UI Variable", "Segoe UI", Tahoma, sans-serif;
+}
+
+html[data-os="win11"] .title-bar,
+html[data-os="win11"] .msn-titlebar {
+    border-bottom: 1px solid var(--border-shadow);
+    border-radius: 8px 8px 0 0;
+}
+
+html[data-os="win11"] .win-btn-small,
+html[data-os="win11"] .msn-ctl {
+    width: 24px;
+    height: 18px;
+    border-radius: 4px;
+    border: none;
+    background: transparent;
+    color: var(--title-text);
+    box-shadow: none;
+    font-weight: normal;
+}
+
+html[data-os="win11"] .win-btn-small:hover,
+html[data-os="win11"] .msn-ctl:hover {
+    background: rgba(128, 128, 128, 0.22);
+}
+
+html[data-os="win11"] .title-bar-controls .win-btn-small:last-child,
+html[data-os="win11"] .msn-ctl-close {
+    background: transparent;
+    color: var(--title-text);
+}
+
+html[data-os="win11"] .title-bar-controls .win-btn-small:last-child:hover,
+html[data-os="win11"] .msn-ctl-close:hover {
+    background: #c42b1c;
+    color: #ffffff;
+}
+
+html[data-os="win11"] .win98-btn,
+html[data-os="win11"] .msn-send-mock {
+    border-radius: 5px;
+    border: 1px solid var(--border-shadow);
+    background-image: none;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+    font-family: "Segoe UI Variable", "Segoe UI", Tahoma, sans-serif;
+}
+
+html[data-os="win11"] .win98-btn.is-active,
+html[data-os="win11"] .win98-btn:active {
+    border-color: var(--accent-color);
+    box-shadow: inset 0 -2px 0 var(--accent-color);
+}
+
+html[data-os="win11"] .tab-btn {
+    border-radius: 5px 5px 0 0;
+    border: 1px solid var(--border-shadow);
+}
+
+/* 8. MAC OS 9 (PLATINUM) */
+html[data-os="macos9"] .win98-window,
+html[data-os="macos9"] .msn-window {
+    border-radius: 2px;
+    border: 1px solid var(--border-dark);
+    box-shadow: inset 1px 1px 0 var(--border-light), inset -1px -1px 0 var(--border-shadow), 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+html[data-os="macos9"] .title-bar,
+html[data-os="macos9"] .msn-titlebar {
+    background-color: var(--title-start);
+    background-image: repeating-linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.45) 0px,
+            rgba(255, 255, 255, 0.45) 1px,
+            rgba(0, 0, 0, 0.25) 1px,
+            rgba(0, 0, 0, 0.25) 2px
+    );
+    border-bottom: 1px solid var(--border-dark);
+    border-radius: 0;
+}
+
+html[data-os="macos9"] .title-bar-text,
+html[data-os="macos9"] .msn-title-text {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    padding: 0 8px;
+}
+
+html[data-os="macos9"] .win-btn-small,
+html[data-os="macos9"] .msn-ctl {
+    width: 14px;
+    height: 14px;
+    border-radius: 0;
+    border: 1px solid var(--border-dark);
+    background-color: var(--btn-bg);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(0, 0, 0, 0.15) 100%);
+    color: var(--btn-text);
+}
+
+html[data-os="macos9"] .win98-btn,
+html[data-os="macos9"] .msn-send-mock {
+    border-radius: 4px;
+    border: 1px solid var(--border-dark);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, transparent 60%, rgba(0, 0, 0, 0.12) 100%);
+    box-shadow: inset 1px 1px 0 var(--border-light), inset -1px -1px 0 var(--border-shadow);
+}
+
+html[data-os="macos9"] .win98-btn.is-active,
+html[data-os="macos9"] .win98-btn:active {
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+html[data-os="macos9"] .tab-btn {
+    border-radius: 3px 3px 0 0;
+    border: 1px solid var(--border-dark);
+}
+
+/* 9. MAC OS X AQUA */
+html[data-os="macosx_aqua"] .win98-window,
+html[data-os="macosx_aqua"] .msn-window {
+    border-radius: 8px 8px 4px 4px;
+    border: 1px solid var(--border-shadow);
+    background-image: repeating-linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.08) 0px,
+            rgba(255, 255, 255, 0.08) 2px,
+            rgba(0, 0, 0, 0.04) 2px,
+            rgba(0, 0, 0, 0.04) 4px
+    );
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+html[data-os="macosx_aqua"] .title-bar,
+html[data-os="macosx_aqua"] .msn-titlebar {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, transparent 50%, rgba(0, 0, 0, 0.12) 100%),
+    linear-gradient(90deg, var(--title-start) 0%, var(--title-end) 100%);
+    border-bottom: 1px solid var(--border-shadow);
+    border-radius: 7px 7px 0 0;
+}
+
+html[data-os="macosx_aqua"] .title-bar-controls,
+html[data-os="macosx_aqua"] .msn-win-controls {
+    order: -1;
+    margin-right: 8px;
+    gap: 5px;
+}
+
+html[data-os="macosx_aqua"] .win-btn-small,
+html[data-os="macosx_aqua"] .msn-ctl {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    font-size: 0;
+    color: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.38);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+html[data-os="macosx_aqua"] .title-bar-controls .win-btn-small:nth-child(1),
+html[data-os="macosx_aqua"] .msn-win-controls .msn-ctl:nth-child(1) {
+    background: radial-gradient(circle at 35% 30%, #ff9b94, #ff5f57 60%, #d4372f);
+}
+
+html[data-os="macosx_aqua"] .title-bar-controls .win-btn-small:nth-child(2),
+html[data-os="macosx_aqua"] .msn-win-controls .msn-ctl:nth-child(2) {
+    background: radial-gradient(circle at 35% 30%, #ffe699, #febc2e 60%, #d69611);
+}
+
+html[data-os="macosx_aqua"] .title-bar-controls .win-btn-small:nth-child(3),
+html[data-os="macosx_aqua"] .msn-win-controls .msn-ctl:nth-child(3) {
+    background: radial-gradient(circle at 35% 30%, #98f5a6, #28c840 60%, #179c2b);
+}
+
+html[data-os="macosx_aqua"] .win98-btn,
+html[data-os="macosx_aqua"] .msn-send-mock {
+    border-radius: 999px;
+    border: 1px solid var(--border-shadow);
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.1) 48%, rgba(0, 0, 0, 0.08) 52%, rgba(255, 255, 255, 0.25) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+
+html[data-os="macosx_aqua"] .win98-btn.is-active,
+html[data-os="macosx_aqua"] .win98-btn:active {
+    border-color: var(--accent-color);
+    box-shadow: inset 0 0 0 1px var(--accent-color), 0 0 4px var(--accent-color);
+}
+
+html[data-os="macosx_aqua"] .tab-btn {
+    border-radius: 5px 5px 0 0;
+    border: 1px solid var(--border-shadow);
+}
+
+/* 10. WINDOWS 3.1 (1992) */
+html[data-os="win31"] .win98-window,
+html[data-os="win31"] .msn-window {
+    border-radius: 0;
+    border: 3px solid var(--bg-main);
+    outline: 1px solid var(--border-dark);
+    box-shadow: inset 0 0 0 1px var(--border-dark);
+}
+
+html[data-os="win31"] .title-bar,
+html[data-os="win31"] .msn-titlebar {
+    background: var(--title-start);
+    border-bottom: 1px solid var(--border-dark);
+    border-radius: 0;
+}
+
+html[data-os="win31"] .win-btn-small,
+html[data-os="win31"] .msn-ctl {
+    width: 18px;
+    height: 16px;
+    border-radius: 0;
+    border: 1px solid var(--border-dark);
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    box-shadow: inset 1px 1px 0 var(--border-light), inset -1px -1px 0 var(--border-shadow);
+}
+
+html[data-os="win31"] .win98-btn,
+html[data-os="win31"] .msn-send-mock {
+    border-radius: 3px;
+    border: 2px solid var(--border-dark);
+    background-image: none;
+    box-shadow: inset 2px 2px 0 var(--border-light), inset -2px -2px 0 var(--border-shadow);
+}
+
+html[data-os="win31"] .win98-btn.is-active,
+html[data-os="win31"] .win98-btn:active {
+    box-shadow: inset 2px 2px 0 var(--border-shadow);
+}
+
+html[data-os="win31"] .tab-btn {
+    border-radius: 0;
+    border: 1px solid var(--border-dark);
+}
+
+/* ==========================================================================
+   MODO EMBEBIDO EN PERFILES, ESCALADO INTERNO, TARJETA Y CONTADOR VERTICAL
+   ========================================================================== */
+html.is-embedded,
+html.is-embedded body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    overflow: hidden !important;
+    background: transparent !important;
+    display: block !important;
+    box-sizing: border-box !important;
+}
+
+html.is-embedded .win98-window,
+html.is-embedded .msn-window {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded .title-bar,
+html.is-embedded .menu-bar,
+html.is-embedded .status-bar,
+html.is-embedded .msn-titlebar,
+html.is-embedded .msn-menubar,
+html.is-embedded .msn-toolbar,
+html.is-embedded .msn-contact-bar,
+html.is-embedded .msn-compose-area,
+html.is-embedded .msn-statusbar {
+    flex-shrink: 0 !important;
+}
+
+html.is-embedded .win98-window .window-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded .win98-window:not(.compact):not(.vertical-mode) .counter-body {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: calc(10px * var(--ui-scale, 1)) !important;
+    padding: calc(10px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded .win98-window.compact:not(.vertical-mode) .counter-body {
+    align-items: center !important;
+    padding: calc(6px * var(--ui-scale, 1)) calc(8px * var(--ui-scale, 1)) !important;
+    gap: calc(10px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded .frame-bezel {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+}
+
+html.is-embedded .game-viewport {
+    width: 100% !important;
+    height: 100% !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+}
+
+/* ---------------- ESCALADO INTERNO DEL REPRODUCTOR ---------------- */
+#win98-window:not(.compact) .wolfy-info-synthetic {
+    display: contents;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) .window-body {
+    display: flex !important;
+    align-items: center !important;
+    gap: calc(12px * var(--ui-scale, 1)) !important;
+    padding: calc(10px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) .wolfy-cover-wrap,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) .wolfy-cover-slot {
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #cover-img {
+    width: calc(112px * var(--ui-scale, 1)) !important;
+    height: calc(112px * var(--ui-scale, 1)) !important;
+    flex-shrink: 0 !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+html.is-embedded[data-priority="youtube"] #win98-window:not(.compact):not(.square-mode) #cover-img {
+    width: calc(160px * var(--ui-scale, 1)) !important;
+    height: calc(90px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #track-meta {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: calc(7px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window:not(.compact) #song-title {
+    font-size: calc(14px * var(--ui-scale, 1)) !important;
+    line-height: 1.25 !important;
+}
+
+html.is-embedded #win98-window:not(.compact) #song-artist {
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    line-height: 1.25 !important;
+}
+
+/* Barra de progreso y su texto escalables */
+html.is-embedded #win98-window:not(.compact) #timer-box {
+    height: calc(24px * var(--ui-scale, 1)) !important;
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window:not(.compact) #timer-box .timer-text,
+html.is-embedded #win98-window:not(.compact) #timer-box #timer-text,
+html.is-embedded #win98-window:not(.compact) #timer-box span {
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    line-height: 1 !important;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #play-status-btn,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-priority,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-prev,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-next {
+    height: calc(26px * var(--ui-scale, 1)) !important;
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-priority,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-prev,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-next {
+    min-width: calc(36px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-prev,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-next,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-prev span,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-next span {
+    font-size: calc(14px * var(--ui-scale, 1)) !important;
+    line-height: 1 !important;
+}
+
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-priority svg,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-prev svg,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #btn-next svg,
+html.is-embedded #win98-window:not(.compact):not(.square-mode) #play-status-btn svg {
+    width: calc(15px * var(--ui-scale, 1)) !important;
+    height: calc(15px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window:not(.compact) #volume-track {
+    width: calc(74px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window:not(.compact) .wolfy-vol-wrap svg {
+    width: calc(16px * var(--ui-scale, 1)) !important;
+    height: calc(16px * var(--ui-scale, 1)) !important;
+}
+
+/* ---------------- REPRODUCTOR COMPACTO: BASE COMÚN (SLOTS DETECTADOS) ---------------- */
+html.is-embedded #win98-window.compact .wolfy-compact-pass {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded #win98-window.compact .wolfy-promote-group {
+    display: contents !important;
+}
+
+html.is-embedded #win98-window.compact .wolfy-timer-row,
+html.is-embedded #win98-window.compact .wolfy-controls-row,
+html.is-embedded #win98-window.compact #timer-box {
+    display: none !important;
+}
+
+html.is-embedded #win98-window.compact .wolfy-compact-host {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded #win98-window.compact .wolfy-ctrl-slot,
+html.is-embedded #win98-window.compact .wolfy-ctrl-inner {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    max-height: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+html.is-embedded #win98-window.compact .wolfy-info-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+html.is-embedded #win98-window.compact #song-title {
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    line-height: 1.2 !important;
+}
+
+html.is-embedded #win98-window.compact #song-artist {
+    font-size: calc(10px * var(--ui-scale, 1)) !important;
+    line-height: 1.2 !important;
+}
+
+html.is-embedded #win98-window.compact #compact-play-btn,
+html.is-embedded #win98-window.compact #compact-priority-btn,
+html.is-embedded #win98-window.compact #compact-prev-btn,
+html.is-embedded #win98-window.compact #compact-next-btn,
+html.is-embedded #win98-window.compact #compact-refresh-btn {
+    width: calc(26px * var(--ui-scale, 1)) !important;
+    min-width: calc(26px * var(--ui-scale, 1)) !important;
+    height: calc(26px * var(--ui-scale, 1)) !important;
+    padding: 0 !important;
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+html.is-embedded #win98-window.compact #compact-play-btn svg,
+html.is-embedded #win98-window.compact #compact-priority-btn svg,
+html.is-embedded #win98-window.compact #compact-prev-btn svg,
+html.is-embedded #win98-window.compact #compact-next-btn svg,
+html.is-embedded #win98-window.compact #compact-refresh-btn svg {
+    width: calc(14px * var(--ui-scale, 1)) !important;
+    height: calc(14px * var(--ui-scale, 1)) !important;
+}
+
+/* ---------------- REPRODUCTOR COMPACTO: 1) HORIZONTAL (DEFAULT) ---------------- */
+html.is-embedded #win98-window.compact:not(.compact-stacked):not(.compact-card) .wolfy-compact-host {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: calc(8px * var(--ui-scale, 1)) !important;
+    padding: calc(6px * var(--ui-scale, 1)) calc(8px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window.compact:not(.compact-card) .wolfy-cover-slot,
+html.is-embedded #win98-window.compact:not(.compact-card) .wolfy-cover-slot #cover-img,
+html.is-embedded #win98-window.compact:not(.compact-card) #cover-img {
+    width: var(--compact-cover-w, 38px) !important;
+    height: var(--compact-cover-h, 38px) !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    object-fit: cover !important;
+    display: block !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded #win98-window.compact:not(.compact-stacked):not(.compact-card) .wolfy-info-slot {
+    flex: 1 1 60px !important;
+    min-width: 50px !important;
+}
+
+html.is-embedded #win98-window.compact:not(.compact-stacked):not(.compact-card) .wolfy-ctrl-slot {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+}
+
+html.is-embedded #win98-window.compact:not(.compact-stacked):not(.compact-card) .wolfy-ctrl-slot,
+html.is-embedded #win98-window.compact:not(.compact-stacked):not(.compact-card) .wolfy-ctrl-inner {
+    gap: calc(4px * var(--ui-scale, 1)) !important;
+}
+
+/* ---------------- REPRODUCTOR COMPACTO: 2) APILADO (INFO ARRIBA, CONTROLES ABAJO) ---------------- */
+html.is-embedded #win98-window.compact.compact-stacked .wolfy-compact-host {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-content: center !important;
+    align-items: center !important;
+    column-gap: calc(10px * var(--ui-scale, 1)) !important;
+    row-gap: var(--card-gap, 10px) !important;
+    padding: calc(10px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked .wolfy-cover-slot {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked .wolfy-info-slot {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    gap: calc(3px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked .wolfy-ctrl-slot {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    justify-content: center !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked .wolfy-ctrl-slot,
+html.is-embedded #win98-window.compact.compact-stacked .wolfy-ctrl-inner {
+    justify-content: center !important;
+    gap: calc(8px * var(--ui-scale, 1)) !important;
+}
+
+/* ---------------- REPRODUCTOR COMPACTO: 3) TARJETA (IMAGEN ARRIBA, INFO, CONTROLES) ---------------- */
+html.is-embedded #win98-window.compact.compact-card .wolfy-compact-host {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: var(--card-gap, 10px) !important;
+    padding: calc(10px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window.compact.compact-card .wolfy-cover-slot,
+html.is-embedded #win98-window.compact.compact-card .wolfy-cover-slot #cover-img,
+html.is-embedded #win98-window.compact.compact-card #cover-img {
+    order: 1 !important;
+    width: var(--card-cover-w, 150px) !important;
+    height: var(--card-cover-h, 150px) !important;
+    flex: 0 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    object-fit: cover !important;
+    display: block !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded #win98-window.compact.compact-card .wolfy-info-slot {
+    order: 2 !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    gap: calc(3px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window.compact.compact-card #song-title,
+html.is-embedded #win98-window.compact.compact-card #song-artist {
+    width: 100% !important;
+    text-align: center !important;
+}
+
+html.is-embedded #win98-window.compact.compact-card .wolfy-ctrl-slot {
+    order: 3 !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    flex: 0 0 auto !important;
+    justify-content: center !important;
+}
+
+html.is-embedded #win98-window.compact.compact-card .wolfy-ctrl-slot,
+html.is-embedded #win98-window.compact.compact-card .wolfy-ctrl-inner {
+    justify-content: center !important;
+    gap: calc(8px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked #song-title,
+html.is-embedded #win98-window.compact.compact-card #song-title {
+    font-size: calc(13.5px * var(--ui-scale, 1)) !important;
+    line-height: 1.22 !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked #song-artist,
+html.is-embedded #win98-window.compact.compact-card #song-artist {
+    font-size: calc(11.5px * var(--ui-scale, 1)) !important;
+    line-height: 1.22 !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked #compact-play-btn,
+html.is-embedded #win98-window.compact.compact-stacked #compact-priority-btn,
+html.is-embedded #win98-window.compact.compact-stacked #compact-prev-btn,
+html.is-embedded #win98-window.compact.compact-stacked #compact-next-btn,
+html.is-embedded #win98-window.compact.compact-stacked #compact-refresh-btn,
+html.is-embedded #win98-window.compact.compact-card #compact-play-btn,
+html.is-embedded #win98-window.compact.compact-card #compact-priority-btn,
+html.is-embedded #win98-window.compact.compact-card #compact-prev-btn,
+html.is-embedded #win98-window.compact.compact-card #compact-next-btn,
+html.is-embedded #win98-window.compact.compact-card #compact-refresh-btn {
+    width: calc(30px * var(--ui-scale, 1)) !important;
+    min-width: calc(30px * var(--ui-scale, 1)) !important;
+    height: calc(30px * var(--ui-scale, 1)) !important;
+    font-size: calc(13px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #win98-window.compact.compact-stacked #compact-play-btn svg,
+html.is-embedded #win98-window.compact.compact-stacked #compact-priority-btn svg,
+html.is-embedded #win98-window.compact.compact-stacked #compact-prev-btn svg,
+html.is-embedded #win98-window.compact.compact-stacked #compact-next-btn svg,
+html.is-embedded #win98-window.compact.compact-stacked #compact-refresh-btn svg,
+html.is-embedded #win98-window.compact.compact-card #compact-play-btn svg,
+html.is-embedded #win98-window.compact.compact-card #compact-priority-btn svg,
+html.is-embedded #win98-window.compact.compact-card #compact-prev-btn svg,
+html.is-embedded #win98-window.compact.compact-card #compact-next-btn svg,
+html.is-embedded #win98-window.compact.compact-card #compact-refresh-btn svg {
+    width: calc(15px * var(--ui-scale, 1)) !important;
+    height: calc(15px * var(--ui-scale, 1)) !important;
+}
+
+/* ---------------- REPRODUCTOR: FORMATO CUADRADO / TARJETA ---------------- */
+html:not(.is-embedded) #win98-window.square-mode {
+    width: 280px !important;
+    height: 330px !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#win98-window.square-mode .menu-bar,
+#win98-window.square-mode .status-bar {
+    display: none !important;
+}
+
+#win98-window.square-mode .window-body {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: var(--card-gap, 10px) !important;
+    padding: calc(10px * var(--ui-scale, 1)) !important;
+    box-sizing: border-box !important;
+}
+
+#win98-window.square-mode .wolfy-cover-wrap,
+#win98-window.square-mode .wolfy-cover-slot {
+    width: var(--card-cover-w, 150px) !important;
+    height: var(--card-cover-h, 150px) !important;
+    padding: 0 !important;
+    background: transparent !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    overflow: hidden !important;
+}
+
+#win98-window.square-mode #cover-img {
+    width: var(--card-cover-w, 150px) !important;
+    height: var(--card-cover-h, 150px) !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+    display: block !important;
+}
+
+#win98-window.square-mode #track-meta {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: var(--card-gap, 10px) !important;
+}
+
+#win98-window.square-mode #song-title,
+#win98-window.square-mode #song-artist {
+    width: 100% !important;
+    text-align: center !important;
+}
+
+#win98-window.square-mode #song-artist {
+    margin-top: calc(var(--card-gap, 10px) * -0.58) !important;
+}
+
+#win98-window.square-mode .wolfy-timer-row {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#win98-window.square-mode #timer-box {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    height: calc(20px * var(--ui-scale, 1)) !important;
+}
+
+#win98-window.square-mode .wolfy-vol-wrap {
+    display: none !important;
+}
+
+#win98-window.square-mode .wolfy-controls-row {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: calc(8px * var(--ui-scale, 1)) !important;
+}
+
+#win98-window.square-mode #btn-prev,
+#win98-window.square-mode #play-status-btn,
+#win98-window.square-mode #btn-next,
+#win98-window.square-mode #btn-priority {
+    width: calc(34px * var(--ui-scale, 1)) !important;
+    min-width: calc(34px * var(--ui-scale, 1)) !important;
+    max-width: calc(34px * var(--ui-scale, 1)) !important;
+    height: calc(34px * var(--ui-scale, 1)) !important;
+    padding: 0 !important;
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#win98-window.square-mode #btn-prev {
+    order: 1 !important;
+    font-size: calc(14px * var(--ui-scale, 1)) !important;
+}
+
+#win98-window.square-mode #play-status-btn {
+    order: 2 !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+}
+
+#win98-window.square-mode #play-status-btn::after {
+    content: attr(data-square-icon);
+    font-size: calc(13px * var(--ui-scale, 1));
+    line-height: 1;
+}
+
+#win98-window.square-mode #btn-next {
+    order: 3 !important;
+    font-size: calc(14px * var(--ui-scale, 1)) !important;
+}
+
+#win98-window.square-mode #btn-priority {
+    order: 4 !important;
+}
+
+#win98-window.square-mode #btn-prev svg,
+#win98-window.square-mode #btn-next svg,
+#win98-window.square-mode #btn-priority svg,
+#win98-window.square-mode #play-status-btn svg {
+    width: calc(16px * var(--ui-scale, 1)) !important;
+    height: calc(16px * var(--ui-scale, 1)) !important;
+}
+
+/* ---------------- ESCALADO INTERNO DEL CONTADOR ---------------- */
+html.is-embedded #counter-window:not(.vertical-mode) .stat-label {
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    gap: calc(5px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #counter-window:not(.vertical-mode) .stat-label svg {
+    width: calc(13px * var(--ui-scale, 1)) !important;
+    height: calc(13px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #counter-window:not(.vertical-mode) .stat-bar {
+    height: calc(24px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #counter-window:not(.vertical-mode) .stat-value {
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #counter-window:not(.vertical-mode) .stat-btn {
+    width: calc(20px * var(--ui-scale, 1)) !important;
+    height: calc(18px * var(--ui-scale, 1)) !important;
+    font-size: calc(11px * var(--ui-scale, 1)) !important;
+}
+
+/* ---------------- CONTADOR: FORMATO VERTICAL (MÁS ALTO QUE ANCHO) ---------------- */
+#counter-window.vertical-mode .counter-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: calc(10px * var(--ui-scale, 1)) !important;
+    padding: calc(8px * var(--ui-scale, 1)) !important;
+    box-sizing: border-box !important;
+}
+
+#counter-window.vertical-mode .stat-row {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    display: grid !important;
+    grid-template-columns: auto minmax(26px, 1fr) !important;
+    grid-template-rows: auto 1fr auto !important;
+    column-gap: calc(5px * var(--ui-scale, 1)) !important;
+    row-gap: calc(5px * var(--ui-scale, 1)) !important;
+    align-items: center !important;
+    justify-items: center !important;
+}
+
+#counter-window.vertical-mode .stat-header,
+#counter-window.vertical-mode .stat-label {
+    display: contents !important;
+}
+
+#counter-window.vertical-mode .stat-actions {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    gap: 3px !important;
+}
+
+#counter-window.vertical-mode.compact .stat-actions {
+    display: none !important;
+}
+
+#counter-window.vertical-mode .stat-label > span {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    writing-mode: vertical-rl !important;
+    transform: rotate(180deg) !important;
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    font-weight: bold !important;
+    white-space: nowrap !important;
+    align-self: center !important;
+    line-height: 1 !important;
+}
+
+#counter-window.vertical-mode .stat-bar {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    max-width: calc(36px * var(--ui-scale, 1)) !important;
+    height: 100% !important;
+    min-height: 70px !important;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+}
+
+#counter-window.vertical-mode .progress-fill {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: var(--fill-pct, 0%) !important;
+    transition: height 0.25s ease !important;
+}
+
+#counter-window.vertical-mode .stat-value {
+    position: relative !important;
+    z-index: 2 !important;
+    writing-mode: vertical-rl !important;
+    transform: rotate(180deg) !important;
+    font-size: calc(12px * var(--ui-scale, 1)) !important;
+    font-weight: bold !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+}
+
+#counter-window.vertical-mode .stat-label > svg {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+    width: calc(16px * var(--ui-scale, 1)) !important;
+    height: calc(16px * var(--ui-scale, 1)) !important;
+    margin-top: 2px !important;
+}
+
+/* ---------------- GROSOR PERSONALIZADO DE MARCOS (- / +) ---------------- */
+html[data-chrome-custom="1"] .win98-window,
+html[data-chrome-custom="1"] .msn-window {
+    border-width: var(--chrome-border-w, 2px) !important;
+}
+
+html[data-chrome-custom="1"] .title-bar,
+html[data-chrome-custom="1"] .msn-titlebar {
+    min-height: var(--chrome-title-h, 24px) !important;
+    height: var(--chrome-title-h, 24px) !important;
+}
+
+html[data-chrome-custom="1"] .title-bar-text,
+html[data-chrome-custom="1"] .msn-title-text {
+    font-size: var(--chrome-title-font, 12px) !important;
+}
+
+html[data-chrome-custom="1"] .win-btn-small,
+html[data-chrome-custom="1"] .msn-ctl {
+    min-width: var(--chrome-ctl-w, 18px) !important;
+    width: var(--chrome-ctl-w, 18px) !important;
+    height: var(--chrome-ctl-h, 16px) !important;
+    font-size: var(--chrome-ctl-font, 10px) !important;
+}
+
+html[data-os="macosx_aqua"][data-chrome-custom="1"] .win-btn-small,
+html[data-os="macosx_aqua"][data-chrome-custom="1"] .msn-ctl {
+    min-width: calc(var(--chrome-ctl-h, 16px) - 3px) !important;
+    width: calc(var(--chrome-ctl-h, 16px) - 3px) !important;
+    height: calc(var(--chrome-ctl-h, 16px) - 3px) !important;
+    font-size: 0 !important;
+}
+
+/* ==========================================================================
+   MARCO DE JUEGO: MODO VACÍO (HUECO 100% TRANSPARENTE PARA JUEGO DEBAJO)
+   ========================================================================== */
+html.is-frame-page[data-frame-bg="empty"],
+html.is-frame-page[data-frame-bg="empty"] body {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+}
+
+html.is-frame-page[data-frame-bg="empty"][data-os] .win98-window,
+html.is-frame-page[data-frame-bg="empty"][data-skin] .win98-window,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .title-bar {
+    background-color: var(--title-start, #000080) !important;
+}
+
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .status-bar {
+    background-color: var(--bg-main, #c0c0c0) !important;
+    background-image: var(--bg-texture, none) !important;
+}
+
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .wolfy-frame-hole,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .window-body,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .frame-bezel {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    padding: 0 !important;
+    border-left: 4px solid var(--bg-main, #c0c0c0) !important;
+    border-right: 4px solid var(--bg-main, #c0c0c0) !important;
+    box-shadow: none !important;
+}
+
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .wolfy-frame-hole .frame-bezel,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .wolfy-frame-hole .game-viewport,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .game-viewport,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .frame-viewport {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    box-shadow: inset 1px 1px 0 var(--border-shadow, #808080), inset -1px -1px 0 var(--border-light, #ffffff) !important;
+}
+
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .game-viewport > *,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .frame-viewport > *,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window .standby-overlay,
+html.is-frame-page[data-frame-bg="empty"] .is-frame-window #standby-screen {
+    display: none !important;
+}
+
+/* ==========================================================================
+   ANTI-DELAY Y ANTI-DUPLICACIÓN AL REDIMENSIONAR EN PERFILES
+   ========================================================================== */
+html.is-embedded .win98-window,
+html.is-embedded .msn-window,
+html.is-embedded .window-body,
+html.is-embedded .msn-main,
+html.is-embedded .msn-transcript-wrap,
+html.is-embedded .msn-messages,
+html.is-embedded .msn-avatar-col,
+html.is-embedded .frame-bezel,
+html.is-embedded .game-viewport {
+    transition: none !important;
+}
+
+html.is-embedded .msn-transcript-wrap,
+html.is-embedded .msn-messages {
+    contain: layout paint;
+}
+
+html.is-embedded.is-resizing .win98-window,
+html.is-embedded.is-resizing .msn-window,
+html.is-embedded.is-resizing .msn-window * {
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* ==========================================================================
+   AJUSTES FINOS: CONTADOR COMPACTO Y CABECERA / ÁREA DE CHAT MSN
+   ========================================================================== */
+html.is-embedded #counter-window.compact:not(.vertical-mode) .counter-body {
+    padding: calc(4px * var(--ui-scale, 1)) calc(8px * var(--ui-scale, 1)) !important;
+    gap: calc(8px * var(--ui-scale, 1)) !important;
+    align-items: center !important;
+}
+
+html.is-embedded #counter-window.compact:not(.vertical-mode) .stat-row {
+    gap: calc(3px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded #counter-window.compact:not(.vertical-mode) .stat-bar {
+    height: calc(20px * var(--ui-scale, 1)) !important;
+}
+
+html.is-embedded .msn-main {
+    flex: 1 1 auto !important;
+    min-height: 84px !important;
+    overflow: hidden !important;
+}
+
+html.is-embedded .msn-transcript-wrap {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Cabecera del Chat MSN: etiquetas juntas y usuario + reloj en bloque */
+.wolfy-chat-head {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    column-gap: 5px !important;
+    row-gap: 1px !important;
+}
+
+.wolfy-chat-badges {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+.wolfy-chat-user-row {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    flex: 1 1 150px !important;
+    min-width: 115px !important;
+    max-width: 100% !important;
+}
+
+.wolfy-chat-author-wrap {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+}
+
+.wolfy-chat-author-wrap > :first-child {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.wolfy-chat-time {
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+    white-space: nowrap !important;
+}

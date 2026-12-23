@@ -1,0 +1,116 @@
+﻿html,
+body.frame-page {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+body.frame-page {
+    padding: 4px;
+}
+
+.frame-window {
+    width: fit-content;
+    display: inline-flex;
+    flex-direction: column;
+}
+
+.frame-bezel {
+    margin: 3px 1px 2px 1px;
+    padding: 2px;
+    background: var(--body-bg);
+    border-top: 2px solid var(--border-shadow);
+    border-left: 2px solid var(--border-shadow);
+    border-right: 2px solid var(--border-light);
+    border-bottom: 2px solid var(--border-light);
+    box-shadow: inset 1px 1px 0 var(--border-dark), inset -1px -1px 0 var(--border-inner-light);
+}
+
+.game-viewport {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    background: #000000;
+    transition: width 0.2s ease, height 0.2s ease;
+}
+
+.game-viewport.is-transparent {
+    background: transparent;
+}
+
+.game-viewport.is-transparent .standby-screen {
+    display: none;
+}
+
+.game-viewport.is-chroma {
+    background-color: var(--frame-chroma-color, #00b140) !important;
+    background-image: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.game-viewport.is-chroma .standby-screen {
+    display: none;
+}
+
+.standby-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #d4d4d4;
+    text-shadow: 1px 1px 0 #000000;
+}
+
+.hourglass-icon {
+    image-rendering: pixelated;
+    animation: wolfy-hourglass-flip 3.2s steps(1, end) infinite;
+}
+
+.hourglass-stream {
+    animation: wolfy-sand-blink 0.8s steps(2, end) infinite;
+}
+
+@keyframes wolfy-hourglass-flip {
+    0%, 78% {
+        transform: rotate(0deg);
+    }
+    84% {
+        transform: rotate(90deg);
+    }
+    90%, 100% {
+        transform: rotate(180deg);
+    }
+}
+
+@keyframes wolfy-sand-blink {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.standby-text {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.standby-res {
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+.frame-status-bar {
+    font-size: 11px;
+}

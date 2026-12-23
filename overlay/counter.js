@@ -203,17 +203,42 @@ document.getElementById("btn-f-minus")?.addEventListener("click", () => fetchSta
 document.getElementById("btn-s-plus")?.addEventListener("click", () => fetchState("/counter?addSubs=1"));
 document.getElementById("btn-s-minus")?.addEventListener("click", () => fetchState("/counter?addSubs=-1"));
 
+const embedParams = new URLSearchParams(location.search);
+const IS_EMBED = embedParams.get("embed") === "1" && window.self !== window.top;
+const EMBED_UID = embedParams.get("uid") || "";
+
+function notifyEmbedCompact(isCompact) {
+    if (!IS_EMBED || !EMBED_UID) return;
+    try {
+        window.parent.postMessage({ source: "wolfy-embed", uid: EMBED_UID, type: "compactChanged", compact: isCompact }, "*");
+    } catch { }
+}
+
+function setCompactMode(nextCompact, notifyParent = true) {
+    skinsController?.closeDropdown?.();
+    dom.window?.classList.toggle("compact", nextCompact);
+    if (dom.btnMinimize) dom.btnMinimize.textContent = "_";
+    if (dom.btnExpand) {
+        dom.btnExpand.textContent = nextCompact ? "❐" : "□";
+        dom.btnExpand.title = nextCompact ? "Salir de modo compacto" : "Alternar modo compacto";
+    }
+    applyCounterMarquee(true);
+    if (notifyParent) notifyEmbedCompact(nextCompact);
+}
+
 dom.btnMinimize?.addEventListener("click", () => {
     skinsController?.closeDropdown?.();
-    const isCompact = dom.window.classList.toggle("compact");
-    dom.btnMinimize.textContent = isCompact ? "+" : "_";
-    applyCounterMarquee(true);
 });
 
-dom.btnExpand?.addEventListener("click", () => {
-    dom.window?.classList.remove("compact");
-    if (dom.btnMinimize) dom.btnMinimize.textContent = "_";
-    applyCounterMarquee(true);
+dom.btnExpand?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setCompactMode(!dom.window?.classList.contains("compact"), true);
+});
+
+window.addEventListener("message", (e) => {
+    if (e.data?.source === "wolfy-profile" && e.data?.type === "resetDefaultMode") {
+        setCompactMode(false, false);
+    }
 });
 
 fetchState("/state");

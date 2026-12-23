@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-skin="default" data-os="win98" data-exp-bg="theme">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolfy Expositor</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="skins.css" />
+    <link rel="stylesheet" href="os-themes.css" />
+    <style>
+        html, body.expositor-page {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+            user-select: none;
+        }
+
+        .expositor-window {
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            box-sizing: border-box !important;
+        }
+
+        .expositor-window .title-bar {
+            min-height: var(--chrome-title-h, 24px);
+        }
+
+        .expositor-window .title-bar-left {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .expositor-window .title-bar-text {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .expositor-body {
+            --exp-bg-color: #ffffff;
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            margin: 3px;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: inset 1px 1px 0 var(--border-shadow, #808080), inset -1px -1px 0 var(--border-light, #ffffff);
+        }
+
+        /* MODO 1: FONDO VINCULADO A LA SKIN Y ESTILO ACTIVO */
+        html[data-exp-bg="theme"] .expositor-body {
+            background: var(--inset-bg, transparent);
+        }
+
+        /* MODO 2: COLOR PLANO PERSONALIZADO */
+        html[data-exp-bg="flat"] .expositor-body {
+            background: var(--exp-bg-color) !important;
+            background-color: var(--exp-bg-color) !important;
+            background-image: none !important;
+        }
+
+        .expositor-img {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .expositor-body.has-image .expositor-img {
+            display: block;
+        }
+
+        .expositor-empty {
+            width: 100%;
+            height: 100%;
+            border: 2px dashed var(--border-shadow, #808080);
+            background: rgba(255, 255, 255, 0.25);
+            color: var(--text-main, #000000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 4px;
+            padding: 10px;
+            box-sizing: border-box;
+            pointer-events: none;
+            cursor: pointer;
+        }
+
+        .expositor-body.has-image .expositor-empty {
+            display: none;
+        }
+
+        body:not(.is-edit) .expositor-empty {
+            opacity: 0;
+        }
+
+        .expositor-body.can-click-empty {
+            cursor: pointer;
+        }
+
+        .expositor-empty-icon {
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 1;
+            opacity: 0.75;
+        }
+
+        .expositor-empty-text {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .expositor-empty-sub {
+            font-size: 10px;
+            opacity: 0.78;
+        }
+
+        .expositor-drop-hint {
+            display: none;
+            position: absolute;
+            inset: 6px;
+            z-index: 5;
+            border: 2px dashed var(--accent-color, #0078d7);
+            background: rgba(0, 120, 215, 0.22);
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+            font-size: 13px;
+            font-weight: bold;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .expositor-body.is-drag-over .expositor-drop-hint {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="expositor-page" data-widget="expositor">
+<div class="win98-window expositor-window" id="expositor-window">
+    <div class="title-bar">
+        <div class="title-bar-left">
+            <span class="title-bar-text" id="expositor-title">Expositor</span>
+        </div>
+        <div class="title-bar-controls">
+            <div class="win-btn-small wolfy-embed-min" title="Minimizar / Ocultar en OBS">_</div>
+            <div class="win-btn-small wolfy-embed-close" title="Cerrar y quitar del perfil">×</div>
+        </div>
+    </div>
+
+    <div class="window-body expositor-body" id="expositor-dropzone">
+        <img id="expositor-img" class="expositor-img" alt="" />
+        <div class="expositor-empty" id="expositor-empty">
+            <div class="expositor-empty-icon">+</div>
+            <div class="expositor-empty-text">Arrastra una imagen o GIF aquí</div>
+            <div class="expositor-empty-sub" id="expositor-sub">o haz clic para elegir archivo</div>
+        </div>
+        <div class="expositor-drop-hint">Suelta la imagen aquí</div>
+        <input type="file" id="expositor-file-input" accept="image/*" hidden />
+    </div>
+</div>
+
+<script src="os-themes.js"></script>
+<script src="skins.js"></script>
+<script src="plugin-loader.js"></script>
+<script src="embed-bridge.js"></script>
+<script>
+    (function () {
+        const BASE_URL = "http://localhost:5123";
+        const embed = window.WolfyEmbed;
+        const params = new URLSearchParams(location.search);
+        const uid = embed?.uid || params.get("uid") || "";
+        const isEdit = embed ? embed.isEdit : params.get("edit") === "1";
+
+        if (isEdit) document.body.classList.add("is-edit");
+
+        const titleEl = document.getElementById("expositor-title");
+        const dropzone = document.getElementById("expositor-dropzone");
+        const imgEl = document.getElementById("expositor-img");
+        const subEl = document.getElementById("expositor-sub");
+        const fileInput = document.getElementById("expositor-file-input");
+
+        let currentVersion = 0;
+        let currentTitleMode = "file";
+        let dragDepth = 0;
+
+        function postToParent(payload) {
+            embed?.post?.(payload);
+        }
+
+        function readImageDimensions(url) {
+            return new Promise((resolve) => {
+                const probe = new Image();
+                probe.onload = () => resolve({ w: probe.naturalWidth || 0, h: probe.naturalHeight || 0 });
+                probe.onerror = () => resolve({ w: 0, h: 0 });
+                probe.src = url;
+            });
+        }
+
+        function applyExpositorData(title, version, titleMode, bgMode, bgColor) {
+            currentTitleMode = titleMode || "file";
+            const cleanMode = bgMode === "flat" ? "flat" : "theme";
+            document.documentElement.setAttribute("data-exp-bg", cleanMode);
+            dropzone.style.setProperty("--exp-bg-color", /^#[0-9a-fA-F]{6}$/.test(bgColor || "") ? bgColor : "#ffffff");
+
+            if (currentTitleMode === "none") {
+                titleEl.textContent = "";
+            } else {
+                const cleanTitle = (title || "").trim();
+                titleEl.textContent = cleanTitle || (currentTitleMode === "custom" ? "" : "Expositor");
+            }
+
+            const ver = Number(version || 0);
+            if (ver > 0 && uid) {
+                if (ver !== currentVersion) {
+                    currentVersion = ver;
+                    imgEl.src = `${BASE_URL}/expositor/image?uid=${encodeURIComponent(uid)}&v=${ver}`;
+                }
+                dropzone.classList.add("has-image");
+                dropzone.classList.remove("can-click-empty");
+            } else {
+                currentVersion = 0;
+                imgEl.removeAttribute("src");
+                dropzone.classList.remove("has-image");
+                if (isEdit) dropzone.classList.add("can-click-empty");
+            }
+        }
+
+        imgEl.addEventListener("load", () => {
+            if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+                postToParent({
+                    type: "expositorMetrics",
+                    naturalWidth: imgEl.naturalWidth,
+                    naturalHeight: imgEl.naturalHeight
+                });
+            }
+        });
+
+        imgEl.addEventListener("error", () => {
+            if (currentVersion > 0) {
+                dropzone.classList.remove("has-image");
+                if (isEdit) dropzone.classList.add("can-click-empty");
+            }
+        });
+
+        async function uploadFile(file) {
+            if (!file || !uid) return;
+            const isImg = (file.type && file.type.startsWith("image/")) ||
+                /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(file.name || "");
+            if (!isImg) {
+                subEl.textContent = "Solo se admiten imágenes o GIFs";
+                return;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+                subEl.textContent = "El archivo supera el máximo de 20 MB";
+                return;
+            }
+
+            const previewUrl = URL.createObjectURL(file);
+            const dims = await readImageDimensions(previewUrl);
+
+            imgEl.src = previewUrl;
+            if (currentTitleMode === "file") {
+                titleEl.textContent = file.name || "Expositor";
+            }
+            dropzone.classList.add("has-image");
+            dropzone.classList.remove("can-click-empty");
+
+            try {
+                const res = await fetch(
+                    `${BASE_URL}/expositor/upload?uid=${encodeURIComponent(uid)}&name=${encodeURIComponent(file.name || "imagen.png")}`,
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": file.type || "image/png" },
+                        body: file
+                    }
+                );
+                if (!res.ok) throw new Error();
+                const data = await res.json();
+                if (data && data.ok) {
+                    currentVersion = Number(data.version || Date.now());
+                    if (currentTitleMode === "file") {
+                        titleEl.textContent = data.title || file.name || "Expositor";
+                    }
+                    imgEl.addEventListener("load", () => URL.revokeObjectURL(previewUrl), { once: true });
+                    imgEl.src = `${BASE_URL}/expositor/image?uid=${encodeURIComponent(uid)}&v=${currentVersion}`;
+                    postToParent({
+                        type: "expositorUpdated",
+                        title: data.title || file.name || "",
+                        version: currentVersion,
+                        naturalWidth: dims.w,
+                        naturalHeight: dims.h
+                    });
+                }
+            } catch {
+                URL.revokeObjectURL(previewUrl);
+                subEl.textContent = "Error al guardar (verifica que el puente esté abierto)";
+                dropzone.classList.remove("has-image");
+                if (isEdit) dropzone.classList.add("can-click-empty");
+            }
+        }
+
+        dropzone.addEventListener("click", () => {
+            if (isEdit && !dropzone.classList.contains("has-image")) {
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener("change", () => {
+            const file = fileInput.files && fileInput.files[0];
+            fileInput.value = "";
+            if (file) uploadFile(file);
+        });
+
+        window.addEventListener("dragenter", (e) => {
+            if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes("Files")) return;
+            e.preventDefault();
+            dragDepth++;
+            dropzone.classList.add("is-drag-over");
+        });
+
+        window.addEventListener("dragover", (e) => {
+            if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes("Files")) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "copy";
+        });
+
+        window.addEventListener("dragleave", (e) => {
+            if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes("Files")) return;
+            dragDepth = Math.max(0, dragDepth - 1);
+            if (dragDepth === 0) dropzone.classList.remove("is-drag-over");
+        });
+
+        window.addEventListener("drop", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dragDepth = 0;
+            dropzone.classList.remove("is-drag-over");
+            const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            if (file) uploadFile(file);
+        });
+
+        embed?.onMessage?.("setExpositorData", (msg) => {
+            applyExpositorData(msg.title, msg.version, msg.titleMode, msg.bgMode, msg.bgColor);
+        });
+        embed?.onMessage?.("openFilePicker", () => fileInput.click());
+
+        try {
+            window.WolfySkins?.apply?.(localStorage.getItem("wolfy_fm_skin") || "default");
+            window.WolfyOsThemes?.apply?.(localStorage.getItem("wolfy_fm_window_style") || "win98");
+        } catch { }
+
+        if (isEdit) dropzone.classList.add("can-click-empty");
+
+        // Solo consultar /state al abrirse suelto fuera de un perfil
+        if (!embed?.isEmbedded) {
+            fetch(`${BASE_URL}/state`, { cache: "no-store" })
+                .then(r => r.ok ? r.json() : null)
+                .then(s => {
+                    if (!s) return;
+                    if (s.skin) window.WolfySkins?.apply?.(s.skin);
+                    if (s.windowStyle) window.WolfyOsThemes?.apply?.(s.windowStyle);
+                })
+                .catch(() => {});
+        }
+    })();
+</script>
+</body>
+</html>

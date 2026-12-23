@@ -483,8 +483,26 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 
+# ==========================================
+# Wolfy FM — Compilados, datos locales y plugins
+# ==========================================
 App/
 .idea/
-wolfy_state.json
+
+# Credenciales, estado local y archivos subidos (NO SUBIR)
 wolfy_secrets.json
+wolfy_state.json
+wolfy_profiles.json
+wolfy_chat_sound.bin
+wolfy_chat_avatar.bin
+wolfy_expositor*
+*.bin
+overlay/profiles/*.html
+plugins_data/
+plugin_data/
+
+# Plugins externos y paquetes comprimidos (se publican en repo aparte)
+plugins/pokemon/
 *.zip
+*.rar
+*.7z

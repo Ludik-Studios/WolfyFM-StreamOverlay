@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wolfy Stats - Contador</title>
+    <title>Wolfy Stats</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="skins.css" />
     <link rel="stylesheet" href="counter.css" />
+    <link rel="stylesheet" href="os-themes.css" />
 </head>
 <body>
 
@@ -18,8 +19,8 @@
             <span class="title-bar-text" id="window-title">Wolfy Stats</span>
         </div>
         <div class="title-bar-controls">
-            <div class="win-btn-small" id="btn-minimize" title="Alternar modo compacto">_</div>
-            <div class="win-btn-small" id="btn-expand" title="Expandir ventana">□</div>
+            <div class="win-btn-small wolfy-embed-min" id="btn-minimize" title="Minimizar / Ocultar en OBS">_</div>
+            <div class="win-btn-small wolfy-embed-max" id="btn-expand" title="Alternar modo compacto">□</div>
         </div>
     </div>
 
@@ -81,7 +82,11 @@
     </div>
 </div>
 
+<script src="os-themes.js"></script>
 <script src="skins.js"></script>
+<script src="plugin-loader.js"></script>
+<script src="embed-bridge.js"></script>
+<script src="counter-layout.js"></script>
 <script src="counter.js"></script>
 </body>
 </html>
