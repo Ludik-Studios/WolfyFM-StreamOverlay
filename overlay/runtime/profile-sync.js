@@ -19,12 +19,78 @@
             renderWidgets,
             normalizeExpositorTitleMode,
             normalizeExpositorBgMode,
-            normalizeExpositorBgColor
+            normalizeExpositorBgColor,
+            onHistoryChange,
+            onHistoryRestore
         } = deps;
 
         const customSseListeners = new Map();
         let activeEventSource = null;
         let bridgeStateInitialized = false;
+
+        /* ================= HISTORIAL UNDO / REDO ================= */
+        const MAX_HISTORY = 50;
+        const undoStack = [];
+        const redoStack = [];
+        let currentHistorySnap = null;
+        let currentHistorySig = "";
+
+        function cloneProfile(prof) {
+            try {
+                if (typeof structuredClone === "function") return structuredClone(prof);
+            } catch { }
+            return JSON.parse(JSON.stringify(prof));
+        }
+
+        function emitHistoryChange() {
+            if (typeof onHistoryChange !== "function") return;
+            try {
+                onHistoryChange({
+                    canUndo: undoStack.length > 0,
+                    canRedo: redoStack.length > 0,
+                    undoCount: undoStack.length,
+                    redoCount: redoStack.length
+                });
+            } catch { }
+        }
+
+        function syncHistoryBaseline(prof, clearStacks = false) {
+            if (clearStacks) {
+                undoStack.length = 0;
+                redoStack.length = 0;
+            }
+            currentHistorySnap = cloneProfile(prof);
+            currentHistorySig = computeLayoutSig(prof);
+            emitHistoryChange();
+        }
+
+        function recordHistoryIfChanged(prof) {
+            const nextSig = computeLayoutSig(prof);
+            if (!currentHistorySnap) {
+                currentHistorySnap = cloneProfile(prof);
+                currentHistorySig = nextSig;
+                emitHistoryChange();
+                return false;
+            }
+            if (nextSig === currentHistorySig) return false;
+
+            undoStack.push(currentHistorySnap);
+            if (undoStack.length > MAX_HISTORY) undoStack.shift();
+            redoStack.length = 0;
+            currentHistorySnap = cloneProfile(prof);
+            currentHistorySig = nextSig;
+            emitHistoryChange();
+            return true;
+        }
+
+        function getHistoryState() {
+            return {
+                canUndo: undoStack.length > 0,
+                canRedo: redoStack.length > 0,
+                undoCount: undoStack.length,
+                redoCount: redoStack.length
+            };
+        }
 
         function getCacheKey() {
             return `wolfy_profile_cache_${profileId}`;
@@ -167,8 +233,17 @@
             }
         }
 
-        async function saveProfileToBridge() {
+        async function saveProfileToBridge(options = {}) {
             cancelPendingLiveSync();
+            const skipHistory = Boolean(options && typeof options === "object" && options.skipHistory);
+            if (!skipHistory) {
+                recordHistoryIfChanged(state.profile);
+            } else {
+                currentHistorySnap = cloneProfile(state.profile);
+                currentHistorySig = computeLayoutSig(state.profile);
+                emitHistoryChange();
+            }
+
             state.mutationVersion++;
             state.ignoreSyncUntil = Date.now() + 3000;
             state.lastLayoutSig = computeLayoutSig(state.profile);
@@ -191,6 +266,37 @@
                 });
                 state.ignoreSyncUntil = Date.now() + 2000;
             } catch { }
+        }
+
+        async function applyHistorySnapshot(targetSnap) {
+            const normalized = normalizeProfileData(targetSnap);
+            state.profile = normalized;
+            state.widgetModes.clear();
+            state.lastLayoutSig = computeLayoutSig(normalized);
+            updateStageSize();
+            renderWidgets();
+            if (typeof onHistoryRestore === "function") {
+                try { onHistoryRestore(); } catch { }
+            }
+            await saveProfileToBridge({ skipHistory: true });
+        }
+
+        async function undo() {
+            if (undoStack.length === 0) return false;
+            const prevSnap = undoStack.pop();
+            redoStack.push(currentHistorySnap || cloneProfile(state.profile));
+            if (redoStack.length > MAX_HISTORY) redoStack.shift();
+            await applyHistorySnapshot(prevSnap);
+            return true;
+        }
+
+        async function redo() {
+            if (redoStack.length === 0) return false;
+            const nextSnap = redoStack.pop();
+            undoStack.push(currentHistorySnap || cloneProfile(state.profile));
+            if (undoStack.length > MAX_HISTORY) undoStack.shift();
+            await applyHistorySnapshot(nextSnap);
+            return true;
         }
 
         function applyBridgeState(s) {
@@ -324,6 +430,7 @@
                 }
                 if (fastApplied) {
                     state.lastLayoutSig = computeLayoutSig(state.profile);
+                    syncHistoryBaseline(state.profile, false);
                     return;
                 }
             }
@@ -332,6 +439,7 @@
             if (sig !== state.lastLayoutSig) {
                 state.lastLayoutSig = sig;
                 state.profile = normalized;
+                syncHistoryBaseline(state.profile, false);
                 updateStageSize();
                 renderWidgets();
                 try { localStorage.setItem(getCacheKey(), JSON.stringify(normalized)); } catch { }
@@ -442,6 +550,7 @@
                     }
                 }
             } catch { }
+            syncHistoryBaseline(state.profile, true);
         }
 
         return {
@@ -457,7 +566,10 @@
             connectProfileStream,
             pollProfile,
             loadFromCache,
-            onSseEvent
+            onSseEvent,
+            undo,
+            redo,
+            getHistoryState
         };
     }
 

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="skins.css" />
     <link rel="stylesheet" href="os-themes.css" />
     <link rel="stylesheet" href="panel.css" />
+    <link rel="stylesheet" href="wordart.css" />
 </head>
 <body class="panel-page" data-widget="panel">
 
@@ -29,6 +30,7 @@
         <a class="menu-item menu-link" href="counter.html" target="_blank" title="Abrir Wolfy Stats en otra pestaña"><u>C</u>ontador</a>
         <a class="menu-item menu-link" href="frame.html" target="_blank" title="Abrir Wolfy Game Frame en otra pestaña"><u>M</u>arco</a>
         <a class="menu-item menu-link" href="chat.html" target="_blank" title="Abrir Chat MSN en otra pestaña">C<u>h</u>at MSN</a>
+        <a class="menu-item menu-link" href="alerts.html" target="_blank" title="Abrir Widget de Alertas en otra pestaña">A<u>l</u>ertas</a>
         <span class="menu-item" id="menu-refresh-all" title="Refrescar caché de medios y sincronizar Twitch"><u>A</u>ctualizar todo</span>
     </div>
 
@@ -40,6 +42,7 @@
             <button class="tab-btn" data-tab="counter" type="button">Contador y Metas</button>
             <button class="tab-btn" data-tab="frame" type="button">Marco de Juego</button>
             <button class="tab-btn" data-tab="chat" type="button">Chat MSN</button>
+            <button class="tab-btn" data-tab="alerts" type="button">Alertas</button>
             <button class="tab-btn" data-tab="profiles" type="button">Perfiles</button>
             <button class="tab-btn" data-tab="plugins" type="button">Plugins</button>
             <button class="tab-btn tab-btn-right" data-tab="last-profile" id="tab-btn-last-profile" type="button" title="Último perfil cargado">Último perfil</button>
@@ -562,7 +565,186 @@
                 </fieldset>
             </section>
 
-            <!-- TAB 6: PERFILES DE LAYOUT (UN SOLO HTML PARA OBS/STREAMLABS) -->
+            <!-- TAB 6: ALERTAS -->
+            <section class="tab-pane" id="tab-alerts">
+                <fieldset class="win98-group">
+                    <legend>Alertas en vivo y pruebas rápidas</legend>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Estado de alertas:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn alert-global-enabled-btn" data-val="true" type="button">Activadas</button>
+                            <button class="win98-btn alert-global-enabled-btn" data-val="false" type="button">En pausa</button>
+                        </div>
+                    </div>
+
+                    <div class="marquee-control-row">
+                        <span class="field-label">Audio general:</span>
+                        <div class="marquee-btn-group">
+                            <button class="win98-btn alert-global-mute-btn" data-val="false" type="button">Activo</button>
+                            <button class="win98-btn alert-global-mute-btn" data-val="true" type="button">Silenciar todo</button>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <label>
+                            <span>Animación de entrada:</span>
+                            <select class="win98-select" id="select-alert-enter" style="height:24px;padding:0 6px;font-family:inherit;font-size:12px;">
+                                <option value="pop">Pop clásico</option>
+                                <option value="slide">Deslizar desde abajo</option>
+                                <option value="zoom">Zoom</option>
+                                <option value="fade">Desvanecer</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Animación de salida:</span>
+                            <select class="win98-select" id="select-alert-exit" style="height:24px;padding:0 6px;font-family:inherit;font-size:12px;">
+                                <option value="minimize">Minimizar ventana</option>
+                                <option value="fade">Desvanecer</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="marquee-control-row" style="margin-top:6px;">
+                        <span class="field-label">Probar ahora:</span>
+                        <div class="marquee-btn-group" style="flex-wrap:wrap;">
+                            <button class="win98-btn alert-quick-test-btn" data-test-type="follow" type="button">Follow</button>
+                            <button class="win98-btn alert-quick-test-btn" data-test-type="subscription" type="button">Sub</button>
+                            <button class="win98-btn alert-quick-test-btn" data-test-type="gift" type="button">Subs Regaladas</button>
+                            <button class="win98-btn alert-quick-test-btn" data-test-type="donation" type="button">Donación</button>
+                            <button class="win98-btn alert-quick-test-btn" data-test-type="bits" type="button">Bits</button>
+                            <button class="win98-btn alert-quick-test-btn" data-test-type="raid" type="button">Raid</button>
+                            <button class="win98-btn" id="btn-alerts-clear" type="button">Limpiar cola</button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="win98-group">
+                    <legend>Personalizar por tipo de alerta</legend>
+
+                    <div class="marquee-btn-group" style="flex-wrap:wrap;margin-bottom:10px;">
+                        <button class="win98-btn alert-type-tab is-active" data-alert-type="follow" type="button">Follow</button>
+                        <button class="win98-btn alert-type-tab" data-alert-type="subscription" type="button">Suscripción</button>
+                        <button class="win98-btn alert-type-tab" data-alert-type="gift" type="button">Subs Regaladas</button>
+                        <button class="win98-btn alert-type-tab" data-alert-type="donation" type="button">Donación</button>
+                        <button class="win98-btn alert-type-tab" data-alert-type="bits" type="button">Bits</button>
+                        <button class="win98-btn alert-type-tab" data-alert-type="raid" type="button">Raid</button>
+                    </div>
+
+                    <label style="display:flex;align-items:center;gap:6px;margin-bottom:8px;cursor:pointer;">
+                        <input type="checkbox" id="chk-alert-type-enabled" checked />
+                        <span>Habilitar este tipo de alerta</span>
+                    </label>
+
+                    <div class="form-stack">
+                        <label>
+                            <span>Título de la ventana:</span>
+                            <input type="text" id="input-alert-title" placeholder="Ej: ¡Nuevo Seguidor!" />
+                        </label>
+                        <label>
+                            <span>Texto debajo del GIF (usa {nombre} y {cantidad}):</span>
+                            <input type="text" id="input-alert-template" placeholder="Ej: ¡{nombre} ahora te sigue!" />
+                        </label>
+                    </div>
+
+                    <div class="form-grid-2" style="margin-top:8px;">
+                        <label>
+                            <span>Estilo de texto (WordArt):</span>
+                            <select class="win98-select" id="select-alert-text-style" style="height:24px;padding:0 6px;font-family:inherit;font-size:12px;">
+                                <option value="classic">Clásico del tema</option>
+                                <option value="wordart_rainbow">WordArt Arcoíris</option>
+                                <option value="wordart_3d">WordArt 3D Fuego</option>
+                                <option value="wordart_chrome">Cromo</option>
+                                <option value="wordart_wave">WordArt Ola Azul</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span>Animación del texto:</span>
+                            <select class="win98-select" id="select-alert-text-anim" style="height:24px;padding:0 6px;font-family:inherit;font-size:12px;">
+                                <option value="none">Ninguna (fijo)</option>
+                                <option value="wave">Ola (letras ondulando)</option>
+                                <option value="float">Flotar / Balanceo</option>
+                                <option value="bounce">Rebote (Bounce)</option>
+                                <option value="pulse">Pulso / Destello</option>
+                                <option value="shake">Hype / Temblor</option>
+                                <option value="shine">Desfile de color / Brillo</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="form-stack" id="alert-font-row" style="margin-top:6px;">
+                        <span class="field-label" style="font-size:12px;">Tipografía (Clásico del tema):</span>
+                        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                            <select class="win98-select" id="select-alert-text-font" style="flex:1 1 220px;min-width:180px;height:24px;padding:0 6px;font-family:inherit;font-size:12px;">
+                                <option value="default">Por defecto del tema</option>
+                                <option value="vaporwave">Ｗｏｌｆｙ － ＦＭ (Vaporwave ancho)</option>
+                                <option value="vaporwave_tight">W o l f y  -  F M (Espaciada)</option>
+                                <option value="floral_shoppe">MACプラス (Floral Shoppe Menta)</option>
+                                <option value="pixel_paint">vaporwave (Pixel MS Paint)</option>
+                                <option value="gothic">𝔚𝔬𝔩𝔣𝔶 - 𝔉𝔐 (Gótica)</option>
+                                <option value="script">𝒲𝑜𝓁𝒻𝓎 - 𝐹𝑀 (Cursiva caligráfica)</option>
+                                <option value="double_struck">𝕎𝕠𝕝𝕗𝕪 - 𝔽𝕄 (Doble trazo)</option>
+                                <option value="uppercase">WOLFY - FM (Mayúsculas)</option>
+                                <option value="serif">Wolfy - FM (Serif)</option>
+                                <option value="sans_italic">Wolfy - FM (Cursiva)</option>
+                                <option value="monospace">Wolfy - FM (Monoespaciada)</option>
+                                <option value="circled">Ⓦⓞⓛⓕⓨ - ⒻⓂ (Círculos)</option>
+                            </select>
+                            <label style="display:inline-flex;flex-direction:row;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;flex:0 0 auto;width:fit-content;">
+                                <input type="checkbox" id="chk-alert-text-bold" style="width:auto;min-width:0;margin:0;flex:0 0 auto;" />
+                                <span>Negrita</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="alert-style-preview-box">
+                        <div id="alert-text-style-preview" style="font-weight:700;">¡WolfyViewer ahora te sigue!</div>
+                    </div>
+
+                    <label style="display:flex;align-items:center;gap:6px;margin:8px 0;cursor:pointer;">
+                        <input type="checkbox" id="chk-alert-show-msg" checked />
+                        <span>Mostrar mensaje del viewer (donaciones, bits y resubs)</span>
+                    </label>
+
+                    <div class="form-grid-2">
+                        <label>
+                            <span>Duración en pantalla (segundos):</span>
+                            <input type="number" id="input-alert-duration" min="1.5" max="20" step="0.5" value="5" />
+                        </label>
+                        <label>
+                            <span>Volumen (<span id="alert-vol-label">80</span>%):</span>
+                            <input type="range" id="input-alert-volume" min="0" max="100" value="80" />
+                        </label>
+                    </div>
+
+                    <div class="conn-status-row" style="margin-top:10px;align-items:center;">
+                        <span>Imagen / GIF actual: <strong id="alert-img-current">Ícono retro por defecto</strong></span>
+                        <img id="alert-img-preview" alt="Vista previa" hidden style="max-height:48px;max-width:96px;border:1px solid #808080;object-fit:contain;" />
+                    </div>
+                    <div class="chat-upload-row">
+                        <input type="file" id="input-alert-img-file" accept="image/*" />
+                        <button class="win98-btn" id="btn-alert-upload-img" type="button">Subir GIF/Imagen</button>
+                        <button class="win98-btn" id="btn-alert-reset-img" type="button">Quitar imagen</button>
+                    </div>
+
+                    <div class="conn-status-row" style="margin-top:8px;">
+                        <span>Sonido actual: <strong id="alert-snd-current">Timbre retro integrado</strong></span>
+                    </div>
+                    <div class="chat-upload-row">
+                        <input type="file" id="input-alert-snd-file" accept="audio/*" />
+                        <button class="win98-btn" id="btn-alert-upload-snd" type="button">Subir sonido</button>
+                        <button class="win98-btn" id="btn-alert-reset-snd" type="button">Usar timbre retro</button>
+                        <button class="win98-btn" id="btn-alert-preview-snd" type="button">Probar sonido</button>
+                    </div>
+
+                    <div class="actions-end" style="margin-top:10px;">
+                        <button class="win98-btn" id="btn-alert-test-current" type="button">Guardar y probar esta alerta</button>
+                        <button class="win98-btn" id="btn-alert-save-type" type="button">Guardar cambios</button>
+                    </div>
+                </fieldset>
+            </section>
+
+            <!-- TAB 7: PERFILES DE LAYOUT (UN SOLO HTML PARA OBS/STREAMLABS) -->
             <section class="tab-pane" id="tab-profiles">
                 <fieldset class="win98-group">
                     <legend>Perfiles de pantalla completa (Layout unificado)</legend>
@@ -582,11 +764,10 @@
                             <input type="file" id="input-profiles-import" accept=".json,application/json" hidden />
                         </div>
                     </div>
-                    
                 </fieldset>
             </section>
 
-            <!-- TAB 7: PLUGINS INSTALADOS -->
+            <!-- TAB 8: PLUGINS INSTALADOS -->
             <section class="tab-pane" id="tab-plugins">
                 <fieldset class="win98-group">
                     <legend>Instalar plugin (.zip / .rar / .7z)</legend>
@@ -620,7 +801,7 @@
                 </fieldset>
             </section>
 
-            <!-- TAB 8: ÚLTIMO PERFIL CARGADO -->
+            <!-- TAB 9: ÚLTIMO PERFIL CARGADO -->
             <section class="tab-pane" id="tab-last-profile">
                 <fieldset class="win98-group">
                     <legend>Último perfil cargado</legend>
@@ -643,5 +824,7 @@
 <script src="skins.js"></script>
 <script src="plugin-loader.js"></script>
 <script src="panel.js"></script>
+<script src="alert-fonts.js"></script>
+<script src="panel-alerts.js"></script>
 </body>
 </html>

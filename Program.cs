@@ -13,6 +13,7 @@ internal static class Program
     private static readonly ExpositorService Expositors = new(Profiles, pid => BroadcastProfileUpdate(pid));
     private static readonly HttpRouter Router = new("http://localhost:5123/");
     private static readonly PluginManager Plugins = new();
+    private static readonly AlertsService Alerts = new(Sse);
 
     private static StreamlabsClient? _streamlabsClient;
     private static TwitchClient? _twitchClient;
@@ -28,6 +29,7 @@ internal static class Program
         Store.Load();
         Profiles.Load();
         Plugins.Load();
+        Alerts.Load();
 
         var secrets = Store.GetSecretsSnapshot();
         var (chatTwitchCh, chatKickCh) = Store.GetChatChannels();
@@ -56,6 +58,7 @@ internal static class Program
             Media,
             Expositors,
             Plugins,
+            Alerts,
             () => _streamlabsClient,
             () => _twitchClient,
             () => _chatHub,
@@ -98,7 +101,6 @@ internal static class Program
 
     private static object BuildStatePayload() =>
         Store.BuildStatePayload(_streamlabsClient, _twitchClient, _chatHub);
-    
 
     private static void BroadcastProfileUpdate(string profileId, string senderId = "", bool isLive = false)
     {
@@ -136,10 +138,12 @@ internal static class Program
     private static void HandleTwitchSync(TwitchSyncResult sync) =>
         Store.HandleTwitchSync(sync);
 
-    private static void HandleStreamlabsEvent(string eventType, string userName)
+    private static void HandleStreamlabsEvent(string eventType, string userName, string amountText, string userMessage)
     {
         if (Store.HandleStreamlabsEvent(eventType, userName))
             _twitchClient?.TriggerSyncSoon(2500);
+
+        Alerts.EmitLiveAlert(eventType, userName, amountText, userMessage);
     }
 
     private static void ExitApplication()

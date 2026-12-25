@@ -487,12 +487,16 @@ $RECYCLE.BIN/
 # Wolfy FM — Compilados, datos locales y plugins
 # ==========================================
 App/
+dist/
+cache/
 .idea/
 
 # Credenciales, estado local y archivos subidos (NO SUBIR)
 wolfy_secrets.json
 wolfy_state.json
 wolfy_profiles.json
+wolfy_alerts.json
+wolfy_alerts_media/
 wolfy_chat_sound.bin
 wolfy_chat_avatar.bin
 wolfy_expositor*

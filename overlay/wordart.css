@@ -1,0 +1,564 @@
+﻿/* ==========================================================================
+   Wolfy FM — Estilos WordArt / Vaporwave + Animaciones + Tipografías
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&family=Press+Start+2P&family=Roboto+Condensed:wght@500;700&display=swap");
+
+:where(:root) {
+    --wolfy-font-scale: 1;
+    --text-color: #111111;
+    --inset-bg: rgba(255, 255, 255, 0.85);
+    --border-dark: #808080;
+}
+
+.wa-active {
+    padding: 8px 12px 10px;
+    overflow: visible !important;
+}
+
+.wa-has-anim {
+    padding: 6px 8px;
+    overflow: visible !important;
+}
+
+.wa-motion {
+    display: inline-block;
+    max-width: 100%;
+    will-change: transform, filter;
+}
+
+.wa-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.18;
+}
+
+.wa-chars-wrap {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.28em;
+    row-gap: 4px;
+    padding: 4px 2px;
+}
+
+.wa-word {
+    display: inline-flex;
+    white-space: nowrap;
+}
+
+.wa-char {
+    --ci: 0;
+    --wy: 0px;
+    --wp: 0%;
+    position: relative;
+    display: inline-block;
+    will-change: transform;
+}
+
+.wa-shadow,
+.wa-fill,
+.wa-char-shadow,
+.wa-char-fill {
+    display: block;
+    word-break: break-word;
+}
+
+.wa-shadow,
+.wa-char-shadow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+.wa-fill,
+.wa-char-fill {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- 1. WordArt Arcoíris --- */
+.wa-style-wordart_rainbow {
+    font-family: "Arial Black", "Impact", "Segoe UI", sans-serif;
+    font-size: calc(22px * var(--wolfy-font-scale, 1));
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.wa-style-wordart_rainbow .wa-fill {
+    background: linear-gradient(
+            90deg,
+            #d60087 0%,
+            #eb2525 14.3%,
+            #f59e0b 28.6%,
+            #ecec10 42.9%,
+            #22c55e 57.1%,
+            #0284c7 71.4%,
+            #6d28d9 85.7%,
+            #d60087 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.7px rgba(0, 0, 0, 0.38);
+}
+
+.wa-style-wordart_rainbow .wa-char-fill {
+    background: linear-gradient(
+            90deg,
+            #d60087 0%,
+            #eb2525 14.3%,
+            #f59e0b 28.6%,
+            #ecec10 42.9%,
+            #22c55e 57.1%,
+            #0284c7 71.4%,
+            #6d28d9 85.7%,
+            #d60087 100%
+    );
+    background-size: 650% 100%;
+    background-position: var(--wp, 0%) 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.7px rgba(0, 0, 0, 0.38);
+}
+
+.wa-style-wordart_rainbow .wa-shadow,
+.wa-style-wordart_rainbow .wa-char-shadow {
+    color: rgba(0, 0, 0, 0.28);
+    transform-origin: bottom center;
+    transform: skewX(42deg) scaleY(0.52) translate(6px, 4px);
+    filter: blur(0.45px);
+}
+
+/* --- 2. WordArt 3D Fuego --- */
+.wa-style-wordart_3d {
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: calc(25px * var(--wolfy-font-scale, 1));
+    font-weight: 900;
+    letter-spacing: 0.025em;
+}
+
+.wa-style-wordart_3d .wa-wrap {
+    transform: rotate(-4deg) skewX(-6deg);
+    padding-bottom: 6px;
+}
+
+.wa-style-wordart_3d.wa-has-anim .wa-wrap {
+    transform: none;
+}
+
+.wa-style-wordart_3d .wa-fill,
+.wa-style-wordart_3d .wa-char-fill {
+    background: linear-gradient(
+            180deg,
+            #fff55a 0%,
+            #ffd000 42%,
+            #ff7b00 82%,
+            #e04800 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.85px #7c2d00;
+}
+
+.wa-style-wordart_3d .wa-shadow,
+.wa-style-wordart_3d .wa-char-shadow {
+    color: #7c2d00;
+    text-shadow:
+            1px 1px 0 #7c2d00,
+            2px 2px 0 #732700,
+            3px 3px 0 #692200,
+            4px 4px 0 #5e1d00,
+            5px 5px 0 #531700,
+            6px 6px 0 #471200,
+            7px 7px 0 #3a0d00,
+            8px 9px 6px rgba(0, 0, 0, 0.38);
+}
+
+/* --- 3. Cromo --- */
+.wa-style-wordart_chrome {
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: calc(25px * var(--wolfy-font-scale, 1));
+    font-weight: 900;
+    letter-spacing: 0.025em;
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35));
+}
+
+.wa-style-wordart_chrome .wa-fill,
+.wa-style-wordart_chrome .wa-char-fill {
+    background: linear-gradient(
+            180deg,
+            #1e3a8a 0%,
+            #60a5fa 26%,
+            #ffffff 48%,
+            #2b1810 51%,
+            #b45309 65%,
+            #fdba74 83%,
+            #ffffff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.8px #111111;
+}
+
+.wa-style-wordart_chrome .wa-shadow,
+.wa-style-wordart_chrome .wa-char-shadow {
+    color: #0b0b0b;
+    text-shadow:
+            1px 1px 0 #0b0b0b,
+            2px 2px 0 #0b0b0b,
+            3px 3px 0 #0b0b0b,
+            4px 4px 0 #0b0b0b,
+            5px 5px 0 #0b0b0b,
+            6px 7px 5px rgba(0, 0, 0, 0.42);
+}
+
+/* --- 4. WordArt Ola Azul --- */
+.wa-style-wordart_wave {
+    font-family: "Impact", "Arial Black", sans-serif;
+    font-size: calc(23px * var(--wolfy-font-scale, 1));
+    font-weight: 900;
+    letter-spacing: 0.015em;
+}
+
+.wa-style-wordart_wave .wa-char {
+    transform: translateY(var(--wy, 0px));
+}
+
+.wa-style-wordart_wave.wa-has-anim .wa-char {
+    transform: none;
+}
+
+.wa-style-wordart_wave .wa-char-shadow {
+    color: #1d3b8b;
+    -webkit-text-stroke: 4px #1d3b8b;
+    text-shadow: 2px 3px 0 #0f172a;
+}
+
+.wa-style-wordart_wave .wa-char-fill {
+    background: linear-gradient(180deg, #bae6fd 0%, #38bdf8 52%, #0284c7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==========================================================================
+   ANIMACIONES INDEPENDIENTES (combinables con cualquier estilo)
+   ========================================================================== */
+
+/* 1. Ola (Wave) letra por letra desde orden default */
+.wa-anim-wave .wa-char {
+    animation: waAnimWave 1.2s infinite;
+    animation-delay: calc(var(--ci, 0) * 65ms);
+}
+
+@keyframes waAnimWave {
+    0% {
+        transform: translateY(0);
+        animation-timing-function: ease-out;
+    }
+    25% {
+        transform: translateY(-5px);
+        animation-timing-function: ease-in-out;
+    }
+    75% {
+        transform: translateY(5px);
+        animation-timing-function: ease-in;
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* 2. Rebote (Bounce) letra por letra */
+.wa-anim-bounce .wa-char {
+    transform-origin: center bottom;
+    animation: waAnimBounce 1.25s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+    animation-delay: calc(var(--ci, 0) * 55ms);
+}
+
+@keyframes waAnimBounce {
+    0%, 56%, 100% {
+        transform: translateY(0) scale(1, 1);
+    }
+    20% {
+        transform: translateY(-9px) scale(0.95, 1.07);
+    }
+    38% {
+        transform: translateY(0) scale(1.07, 0.92);
+    }
+}
+
+/* 3. Flotar / Balanceo retro desde posición recta */
+.wa-anim-float {
+    animation: waAnimFloat 2.4s infinite;
+}
+
+@keyframes waAnimFloat {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        animation-timing-function: ease-out;
+    }
+    25% {
+        transform: translate3d(0, -4px, 0) rotate(-1.6deg);
+        animation-timing-function: ease-in-out;
+    }
+    75% {
+        transform: translate3d(0, 4px, 0) rotate(1.6deg);
+        animation-timing-function: ease-in;
+    }
+    100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+}
+
+/* 4. Pulso / Destello */
+.wa-anim-pulse {
+    animation: waAnimPulse 1.35s ease-in-out infinite;
+}
+
+@keyframes waAnimPulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.065);
+        filter: brightness(1.18) drop-shadow(0 0 8px rgba(255, 255, 255, 0.65));
+    }
+}
+
+/* 5. Hype / Temblor (Shake) */
+.wa-anim-shake {
+    animation: waAnimShake 0.34s linear infinite;
+}
+
+@keyframes waAnimShake {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    20%  { transform: translate3d(-2.2px, -1.4px, 0) rotate(-1.1deg); }
+    40%  { transform: translate3d(2.2px, 1.2px, 0) rotate(1.1deg); }
+    60%  { transform: translate3d(-1.8px, 1.5px, 0) rotate(-0.8deg); }
+    80%  { transform: translate3d(1.8px, -1.2px, 0) rotate(0.8deg); }
+    100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+/* 6. Desfile de color / Brillo (loop continuo sin corte) */
+.wa-style-wordart_rainbow .wa-anim-shine .wa-fill {
+    background: linear-gradient(
+            90deg,
+            #d60087 0%,
+            #eb2525 7.14%,
+            #f59e0b 14.28%,
+            #ecec10 21.43%,
+            #22c55e 28.57%,
+            #0284c7 35.71%,
+            #6d28d9 42.86%,
+            #d60087 50%,
+            #eb2525 57.14%,
+            #f59e0b 64.28%,
+            #ecec10 71.43%,
+            #22c55e 78.57%,
+            #0284c7 85.71%,
+            #6d28d9 92.86%,
+            #d60087 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: repeat-x;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: waRainbowSlide 2.2s linear infinite;
+}
+
+@keyframes waRainbowSlide {
+    0%   { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.wa-style-wordart_3d .wa-anim-shine,
+.wa-style-wordart_chrome .wa-anim-shine,
+.wa-style-wordart_wave .wa-anim-shine {
+    animation: waMetalShine 1.75s ease-in-out infinite;
+}
+
+@keyframes waMetalShine {
+    0%, 100% {
+        filter: brightness(1) contrast(1);
+    }
+    45% {
+        filter: brightness(1.36) contrast(1.12) drop-shadow(0 0 7px rgba(255, 245, 190, 0.72));
+    }
+}
+
+.wa-style-classic .wa-anim-shine .wa-classic-fill {
+    background: linear-gradient(
+            110deg,
+            var(--text-color, #111111) 0%,
+            var(--text-color, #111111) 36%,
+            #fff59d 50%,
+            var(--text-color, #111111) 64%,
+            var(--text-color, #111111) 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: waClassicGlint 2.1s linear infinite;
+}
+
+@keyframes waClassicGlint {
+    0%   { background-position: 200% 50%; }
+    100% { background-position: -40% 50%; }
+}
+
+/* Caja de vista previa dentro del Panel de Control */
+.alert-style-preview-box {
+    margin-top: 6px;
+    min-height: 62px;
+    padding: 14px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--inset-bg, rgba(255, 255, 255, 0.85));
+    border: 1px solid var(--border-dark, #808080);
+    box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+}
+
+.alert-style-preview-box .wa-style-wordart_rainbow,
+.alert-style-preview-box .wa-style-wordart_3d,
+.alert-style-preview-box .wa-style-wordart_chrome,
+.alert-style-preview-box .wa-style-wordart_wave {
+    font-size: 20px;
+}
+
+/* ==========================================================================
+   Tipografías condicionales para el estilo "Clásico del tema"
+   ========================================================================== */
+
+#alert-font-row[hidden] {
+    display: none !important;
+}
+
+#alert-font-row label {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 5px;
+    margin: 0;
+}
+
+.wa-style-classic.wa-font-default {
+    font-weight: 400;
+}
+
+.wa-style-classic.wa-font-vaporwave {
+    font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+.wa-style-classic.wa-font-vaporwave_tight {
+    font-family: "Segoe UI", "Tahoma", sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+}
+
+.wa-style-classic.wa-font-gothic,
+.wa-style-classic.wa-font-script,
+.wa-style-classic.wa-font-double_struck {
+    font-family: "Cambria Math", "Segoe UI Symbol", "Segoe UI", serif;
+    font-weight: 400;
+    font-size: calc(19px * var(--wolfy-font-scale, 1));
+    letter-spacing: 0.02em;
+}
+
+.wa-style-classic.wa-font-uppercase {
+    font-family: "Segoe UI", "Arial", sans-serif;
+    text-transform: uppercase;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+}
+
+.wa-style-classic.wa-font-serif {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-weight: 400;
+}
+
+.wa-style-classic.wa-font-sans_italic {
+    font-family: "Segoe UI", "Arial", sans-serif;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.wa-style-classic.wa-font-monospace {
+    font-family: "Consolas", "Courier New", monospace;
+    font-weight: 400;
+}
+
+.wa-style-classic.wa-font-circled {
+    font-family: "Segoe UI Symbol", "Segoe UI", sans-serif;
+    font-weight: 400;
+    font-size: calc(18.5px * var(--wolfy-font-scale, 1));
+    letter-spacing: 0.04em;
+}
+
+/* Activador de Negrita (checkbox) */
+.wa-style-classic.wa-font-bold {
+    font-weight: 700;
+}
+
+/* Gótica y Cursiva caligráfica ya cambian a glifos Unicode en negrita real */
+.wa-style-classic.wa-font-gothic.wa-font-bold,
+.wa-style-classic.wa-font-script.wa-font-bold {
+    font-weight: 400;
+}
+
+.wa-style-classic.wa-font-double_struck.wa-font-bold,
+.wa-style-classic.wa-font-circled.wa-font-bold {
+    font-weight: 700;
+    -webkit-text-stroke: 0.35px currentColor;
+}
+
+/* Floral Shoppe (Vaporwave Menta 90s) */
+.wa-style-classic.wa-font-floral_shoppe {
+    --text-color: #54f5a7;
+    font-family: "Roboto Condensed", "Noto Sans JP", "MS PGothic", "Arial Narrow", sans-serif;
+    font-weight: 500;
+    font-size: calc(20px * var(--wolfy-font-scale, 1));
+    letter-spacing: 0.08em;
+    color: #54f5a7;
+    text-shadow:
+            1px 1px 0 rgba(16, 46, 33, 0.85),
+            2px 2px 2px rgba(0, 0, 0, 0.58);
+}
+
+.wa-style-classic.wa-font-floral_shoppe .alert-highlight {
+    color: #88ffca;
+}
+
+.wa-style-classic.wa-font-floral_shoppe.wa-font-bold {
+    font-weight: 700;
+}
+
+/* Pixel (MS Paint) */
+.wa-style-classic.wa-font-pixel_paint {
+    font-family: "Press Start 2P", "Consolas", "Courier New", monospace;
+    font-weight: 400;
+    font-size: calc(13.5px * var(--wolfy-font-scale, 1));
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+}
+
+.wa-style-classic.wa-font-pixel_paint.wa-font-bold {
+    font-weight: 400;
+    text-shadow: 1px 0 0 currentColor;
+}

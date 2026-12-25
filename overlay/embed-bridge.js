@@ -16,7 +16,7 @@
         document.documentElement.setAttribute("data-font-custom", fs !== 100 ? "1" : "0");
         document.documentElement.setAttribute("data-border-trans", bt >= 100 ? "2" : (bt > 0 ? "1" : "0"));
     }
-    
+
     try {
         applyVisualPreferences(
             localStorage.getItem("wolfy_ui_font_scale") || 100,
@@ -197,6 +197,22 @@
         e.stopPropagation();
         post({ type: "contextmenu", clientX: e.clientX, clientY: e.clientY });
     }, true);
+
+    document.addEventListener("keydown", (e) => {
+        if (!isEdit || !uid) return;
+        if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+        const tag = (e.target?.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select" || e.target?.isContentEditable) return;
+
+        const key = (e.key || "").toLowerCase();
+        if (key === "z" && !e.shiftKey) {
+            e.preventDefault();
+            post({ type: "historyUndo" });
+        } else if ((key === "z" && e.shiftKey) || (key === "y" && !e.shiftKey)) {
+            e.preventDefault();
+            post({ type: "historyRedo" });
+        }
+    });
 
     const mainWin = document.querySelector(".win98-window");
     if (mainWin && typeof MutationObserver !== "undefined") {

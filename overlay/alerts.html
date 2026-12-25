@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-skin="default" data-os="win98">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wolfy Alerts</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="skins.css" />
+    <link rel="stylesheet" href="os-themes.css" />
+    <link rel="stylesheet" href="alerts.css" />
+    <link rel="stylesheet" href="wordart.css" />
+</head>
+<body class="alerts-page" data-widget="alerts">
+<main class="alerts-stage" id="alerts-stage">
+    <section class="win98-window alert-window is-idle" id="alert-window" aria-live="polite">
+        <div class="title-bar" id="alert-titlebar">
+            <div class="title-bar-left">
+                <span class="alert-title-icon" id="alert-title-icon" aria-hidden="true">🔔</span>
+                <span class="title-bar-text" id="alert-title-text">Wolfy Alerts</span>
+            </div>
+            <div class="title-bar-controls">
+                <div class="win-btn-small alert-ctl-min" id="btn-minimize" title="Minimizar">_</div>
+                <div class="win-btn-small wolfy-embed-close" title="Cerrar">×</div>
+            </div>
+        </div>
+
+        <div class="window-body alert-body" id="alert-body">
+            <div class="alert-media-wrap" id="alert-media-wrap">
+                <img class="alert-media-img" id="alert-media-img" alt="" hidden />
+                <div class="alert-media-fallback" id="alert-media-fallback"></div>
+            </div>
+
+            <div class="alert-text-wrap" id="alert-text-wrap">
+                <div class="alert-headline" id="alert-headline">Alertas listas</div>
+                <div class="alert-submessage" id="alert-submessage" hidden></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="os-themes.js"></script>
+<script src="skins.js"></script>
+<script src="plugin-loader.js"></script>
+<script src="embed-bridge.js"></script>
+<script src="alert-fonts.js"></script>
+<script src="alerts.js"></script>
+</body>
+</html>

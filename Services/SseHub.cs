@@ -1,4 +1,4 @@
-﻿    using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Net;
 using System.Text;
 using System.Text.Json;
@@ -46,11 +46,43 @@ internal sealed class SseHub
         }
     }
 
-    public async Task HandleProfileStreamAsync(
+    public Task HandleProfileStreamAsync(
         HttpListenerContext context,
         string profileId,
         object? initialProfileDto,
         object initialStatePayload,
+        Func<bool> isServerListening)
+    {
+        var initPayload = new
+        {
+            type = "init",
+            senderId = "",
+            profile = initialProfileDto,
+            state = initialStatePayload
+        };
+        return HandleStreamCoreAsync(context, profileId, "profile", initPayload, isServerListening);
+    }
+
+    public Task HandleAlertStreamAsync(
+        HttpListenerContext context,
+        object initialConfigPayload,
+        object initialStatePayload,
+        Func<bool> isServerListening)
+    {
+        var initPayload = new
+        {
+            type = "init",
+            config = initialConfigPayload,
+            state = initialStatePayload
+        };
+        return HandleStreamCoreAsync(context, AlertsService.SseChannelId, "alertsInit", initPayload, isServerListening);
+    }
+
+    private async Task HandleStreamCoreAsync(
+        HttpListenerContext context,
+        string channelId,
+        string initEventName,
+        object initPayload,
         Func<bool> isServerListening)
     {
         var response = context.Response;
@@ -60,17 +92,11 @@ internal sealed class SseHub
         response.ContentType = "text/event-stream; charset=utf-8";
         response.SendChunked = true;
 
-        var client = new SseClient { ProfileId = profileId, Response = response };
+        var client = new SseClient { ProfileId = channelId, Response = response };
         lock (_sseLock) { _clients.Add(client); }
 
-        string initJson = JsonSerializer.Serialize(new
-        {
-            type = "init",
-            senderId = "",
-            profile = initialProfileDto,
-            state = initialStatePayload
-        });
-        await SendFrameAsync(client, "profile", initJson);
+        string initJson = JsonSerializer.Serialize(initPayload);
+        await SendFrameAsync(client, initEventName, initJson);
 
         try
         {

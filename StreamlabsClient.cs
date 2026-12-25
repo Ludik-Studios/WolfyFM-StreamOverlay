@@ -6,7 +6,7 @@ namespace StreamMediaBridge;
 
 internal sealed class StreamlabsClient
 {
-    private readonly Action<string, string> _onEvent;
+    private readonly Action<string, string, string, string> _onEvent;
     private readonly HashSet<string> _seenIds = new();
     private readonly object _sync = new();
 
@@ -14,7 +14,7 @@ internal sealed class StreamlabsClient
     public bool IsConnected { get; private set; }
     public string LastError { get; private set; } = "";
 
-    public StreamlabsClient(Action<string, string> onEvent)
+    public StreamlabsClient(Action<string, string, string, string> onEvent)
     {
         _onEvent = onEvent;
     }
@@ -166,6 +166,10 @@ internal sealed class StreamlabsClient
             {
                 "follow" => "follow",
                 "subscription" or "resub" => "subscription",
+                "subgift" or "submysterygift" or "gift_sub" => "gift",
+                "donation" or "tip" => "donation",
+                "bits" or "cheer" => "bits",
+                "raid" or "host" => "raid",
                 _ => ""
             };
             if (string.IsNullOrEmpty(normalizedType)) return;
@@ -188,7 +192,7 @@ internal sealed class StreamlabsClient
     private void ProcessEventItem(string normalizedType, JsonElement item)
     {
         bool isTest = item.TryGetProperty("isTest", out var testProp) && testProp.ValueKind == JsonValueKind.True;
-        string? eventId = item.TryGetProperty("_id", out var idProp) ? idProp.GetString() : null;
+        string? eventId = GetScalarProp(item, "_id") ?? GetScalarProp(item, "id");
 
         if (!isTest && !string.IsNullOrWhiteSpace(eventId))
         {
@@ -199,16 +203,57 @@ internal sealed class StreamlabsClient
             }
         }
 
-        string name = GetStringProp(item, "name")
-                   ?? GetStringProp(item, "from")
-                   ?? GetStringProp(item, "display_name")
-                   ?? "Alguien";
+        string finalType = normalizedType;
+        string subType = (GetScalarProp(item, "sub_type") ?? "").ToLowerInvariant();
+        if (finalType == "subscription" && (subType.Contains("gift") || IsTrue(item, "is_gift")))
+        {
+            finalType = "gift";
+        }
 
-        _onEvent(normalizedType, name.Trim());
+        string name = (finalType == "gift"
+            ? (GetScalarProp(item, "gifter_display_name") ?? GetScalarProp(item, "gifter") ?? GetScalarProp(item, "name"))
+            : (GetScalarProp(item, "name") ?? GetScalarProp(item, "from") ?? GetScalarProp(item, "display_name")))
+            ?? "Alguien";
+
+        string amountText = finalType switch
+        {
+            "donation" => GetScalarProp(item, "formatted_amount")
+                ?? FormatDonationAmount(GetScalarProp(item, "amount"), GetScalarProp(item, "currency")),
+            "bits" => GetScalarProp(item, "amount") ?? "",
+            "raid" => GetScalarProp(item, "raiders") ?? GetScalarProp(item, "viewers") ?? GetScalarProp(item, "amount") ?? "",
+            "gift" => GetScalarProp(item, "mass_gift_count") ?? GetScalarProp(item, "amount") ?? "1",
+            "subscription" => FormatSubMonths(GetScalarProp(item, "months")),
+            _ => ""
+        };
+
+        string userMessage = GetScalarProp(item, "message") ?? "";
+
+        _onEvent(finalType, name.Trim(), amountText.Trim(), userMessage.Trim());
     }
 
-    private static string? GetStringProp(JsonElement el, string propName) =>
-        el.TryGetProperty(propName, out var p) && p.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(p.GetString())
-            ? p.GetString()
-            : null;
+    private static string FormatDonationAmount(string? amount, string? currency)
+    {
+        if (string.IsNullOrWhiteSpace(amount)) return "";
+        return string.IsNullOrWhiteSpace(currency) ? $"${amount}" : $"{amount} {currency}";
+    }
+
+    private static string FormatSubMonths(string? monthsRaw)
+    {
+        if (!int.TryParse(monthsRaw, out int m) || m <= 1) return "";
+        return $"{m} meses";
+    }
+
+    private static bool IsTrue(JsonElement el, string propName) =>
+        el.TryGetProperty(propName, out var p) && p.ValueKind == JsonValueKind.True;
+
+    private static string? GetScalarProp(JsonElement el, string propName)
+    {
+        if (!el.TryGetProperty(propName, out var p)) return null;
+        return p.ValueKind switch
+        {
+            JsonValueKind.String when !string.IsNullOrWhiteSpace(p.GetString()) => p.GetString(),
+            JsonValueKind.Number => p.GetRawText(),
+            _ => null
+        };
+    }
 }

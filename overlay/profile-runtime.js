@@ -105,6 +105,11 @@
     };
 
     const customWidgetMessageHandlers = new Map();
+    const historyUi = {
+        syncButtons: null,
+        toastEl: null,
+        toastTimer: 0
+    };
 
     function onWidgetMessage(type, handler) {
         if (!type || typeof handler !== "function") return;
@@ -123,7 +128,7 @@
     let menus = null;
     let dragResize = null;
 
-    function saveProfileToBridge() { return sync.saveProfileToBridge(); }
+    function saveProfileToBridge(opts) { return sync.saveProfileToBridge(opts); }
     function sendBridgeGet(ep) { return sync.sendBridgeGet(ep); }
     function bringToFront(uid, persist) { return layers.bringToFront(uid, persist); }
     function sendToBack(uid, persist) { return layers.sendToBack(uid, persist); }
@@ -167,7 +172,13 @@
         renderWidgets,
         normalizeExpositorTitleMode: RT.expositor.normalizeTitleMode,
         normalizeExpositorBgMode: RT.expositor.normalizeBgMode,
-        normalizeExpositorBgColor: RT.expositor.normalizeBgColor
+        normalizeExpositorBgColor: RT.expositor.normalizeBgColor,
+        onHistoryChange: (info) => {
+            if (typeof historyUi.syncButtons === "function") historyUi.syncButtons(info);
+        },
+        onHistoryRestore: () => {
+            DockHost.refreshPanels(getRuntimeApi());
+        }
     });
 
     expositor = RT.expositor.create({
@@ -261,6 +272,100 @@
         inferWidgetMode,
         renderLayersPanel
     });
+
+    /* ================= HISTORIAL (CTRL+Z / CTRL+Y) ================= */
+    function isEditableTarget(target) {
+        if (!target || !(target instanceof Element)) return false;
+        const tag = (target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return true;
+        return Boolean(target.isContentEditable);
+    }
+
+    function showHistoryToast(text) {
+        if (!IS_EDIT_URL) return;
+        if (!historyUi.toastEl) {
+            const el = document.createElement("div");
+            el.id = "profile-history-toast";
+            el.className = "win98-window";
+            el.style.cssText = [
+                "position:fixed",
+                "left:50%",
+                "bottom:18px",
+                "transform:translateX(-50%)",
+                "padding:5px 12px",
+                "font-size:12px",
+                "font-weight:bold",
+                "z-index:99999",
+                "pointer-events:none",
+                "opacity:0",
+                "transition:opacity 0.16s ease"
+            ].join(";");
+            document.body.appendChild(el);
+            historyUi.toastEl = el;
+        }
+        historyUi.toastEl.textContent = text;
+        historyUi.toastEl.style.opacity = "1";
+        clearTimeout(historyUi.toastTimer);
+        historyUi.toastTimer = setTimeout(() => {
+            if (historyUi.toastEl) historyUi.toastEl.style.opacity = "0";
+        }, 1400);
+    }
+
+    async function performUndo() {
+        if (!IS_EDIT_URL || state.isManipulating || state.activeDrag) return;
+        closeContextMenu();
+        const ok = await sync.undo();
+        if (ok) {
+            const info = sync.getHistoryState();
+            showHistoryToast(info.undoCount > 0 ? `↶ Deshecho (${info.undoCount} más)` : "↶ Deshecho");
+        }
+    }
+
+    async function performRedo() {
+        if (!IS_EDIT_URL || state.isManipulating || state.activeDrag) return;
+        closeContextMenu();
+        const ok = await sync.redo();
+        if (ok) {
+            const info = sync.getHistoryState();
+            showHistoryToast(info.redoCount > 0 ? `↷ Rehecho (${info.redoCount} más)` : "↷ Rehecho");
+        }
+    }
+
+    function initHistoryControls() {
+        if (!IS_EDIT_URL || !dom.sideDock || document.getElementById("profile-dock-history-bar")) return;
+
+        const bar = document.createElement("div");
+        bar.id = "profile-dock-history-bar";
+        bar.className = "win98-window";
+        bar.style.cssText = "display:flex;gap:6px;padding:6px;align-items:center;";
+        bar.innerHTML = `
+            <button type="button" class="win98-btn" id="btn-dock-undo" style="flex:1;padding:3px 6px;" title="Deshacer (Ctrl + Z)" disabled>↶ Deshacer</button>
+            <button type="button" class="win98-btn" id="btn-dock-redo" style="flex:1;padding:3px 6px;" title="Rehacer (Ctrl + Y)" disabled>↷ Rehacer</button>
+        `;
+
+        const fontBar = document.getElementById("profile-dock-font-bar");
+        if (fontBar && fontBar.parentNode === dom.sideDock) {
+            fontBar.insertAdjacentElement("afterend", bar);
+        } else {
+            dom.sideDock.prepend(bar);
+        }
+
+        const btnUndo = bar.querySelector("#btn-dock-undo");
+        const btnRedo = bar.querySelector("#btn-dock-redo");
+
+        btnUndo.addEventListener("click", () => { void performUndo(); });
+        btnRedo.addEventListener("click", () => { void performRedo(); });
+
+        historyUi.syncButtons = (info) => {
+            if (!info) return;
+            btnUndo.disabled = !info.canUndo;
+            btnRedo.disabled = !info.canRedo;
+            btnUndo.title = info.canUndo ? `Deshacer (Ctrl + Z) • ${info.undoCount} paso${info.undoCount === 1 ? "" : "s"}` : "Nada que deshacer";
+            btnRedo.title = info.canRedo ? `Rehacer (Ctrl + Y) • ${info.redoCount} paso${info.redoCount === 1 ? "" : "s"}` : "Nada que rehacer";
+        };
+
+        historyUi.syncButtons(sync.getHistoryState());
+    }
 
     /* ================= TEMA, MARCOS Y GEOMETRÍA ================= */
     function applyTheme(skin, osStyle) {
@@ -752,11 +857,11 @@
 
         const iframe = document.createElement("iframe");
         iframe.className = "profile-widget-iframe";
+        iframe.allow = "autoplay";
         iframe.setAttribute("scrolling", "no");
+        iframe.setAttribute("allowtransparency", "true");
         const sep = meta.src.includes("?") ? "&" : "?";
         iframe.src = `${meta.src}${sep}embed=1&uid=${encodeURIComponent(uid)}${IS_EDIT_URL ? "&edit=1" : ""}`;
-        iframe.allow = "autoplay";
-        iframe.setAttribute("allowtransparency", "true");
         iframe.addEventListener("load", () => {
             const live = getWidgetByUid(uid);
             if (!live) return;
@@ -951,6 +1056,9 @@
             pulseWidgetHighlight,
             sendToWidgetIframe,
             saveProfile: saveProfileToBridge,
+            undo: performUndo,
+            redo: performRedo,
+            getHistoryState: sync.getHistoryState,
             onSseEvent: sync.onSseEvent,
             onWidgetMessage,
             onPluginsLoaded,
@@ -965,6 +1073,15 @@
     window.addEventListener("message", (e) => {
         const msg = e.data;
         if (!msg || msg.source !== "wolfy-embed" || !msg.uid) return;
+
+        if (msg.type === "historyUndo") {
+            void performUndo();
+            return;
+        }
+        if (msg.type === "historyRedo") {
+            void performRedo();
+            return;
+        }
 
         const uid = msg.uid;
         const item = getWidgetByUid(uid);
@@ -1097,6 +1214,23 @@
             if (state.activeDrag) dragResize.endActiveDrag(false);
             closeContextMenu();
             closeResolutionModal();
+            return;
+        }
+
+        if (!IS_EDIT_URL) return;
+        if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+        if (isEditableTarget(e.target) || isEditableTarget(document.activeElement)) return;
+        const ctrlModal = document.getElementById("profile-control-modal");
+        if (ctrlModal?.classList.contains("is-open")) return;
+        if (dom.resModal?.classList.contains("open")) return;
+
+        const key = (e.key || "").toLowerCase();
+        if (key === "z" && !e.shiftKey) {
+            e.preventDefault();
+            void performUndo();
+        } else if ((key === "z" && e.shiftKey) || (key === "y" && !e.shiftKey)) {
+            e.preventDefault();
+            void performRedo();
         }
     });
 
@@ -1128,7 +1262,7 @@
                 </div>
             </div>
             <div class="profile-control-dock-body">
-                <iframe class="profile-control-dock-iframe" src="../index.html?embed=1" title="Wolfy Control Panel"></iframe>
+                <iframe class="profile-control-dock-iframe" src="../index.html?embed=1" allow="autoplay" title="Wolfy Control Panel"></iframe>
             </div>
         `;
 
@@ -1540,6 +1674,15 @@
         applyDockLayout();
     }
 
+    function unlockAllWidgetAudio() {
+        dom.widgetsLayer?.querySelectorAll(".profile-widget").forEach(el => {
+            sendToWidgetIframe(el, { type: "unlockAudio" });
+        });
+    }
+
+    window.addEventListener("pointerdown", unlockAllWidgetAudio, { passive: true });
+    window.addEventListener("keydown", unlockAllWidgetAudio, { passive: true });
+
     /* ================= ARRANQUE ================= */
     sync.loadFromCache();
     updateStageSize();
@@ -1558,6 +1701,7 @@
     sync.connectProfileStream();
     initEmbeddedControlPanel();
     initDockFontSlider();
+    initHistoryControls();
     initDockResizer();
 
     void sync.pollProfile();

@@ -170,4 +170,57 @@
         defH: 300,
         defaultVisible: false
     });
+
+    register("alerts", {
+        label: "Wolfy Alerts (Alertas)",
+        shortLabel: "Alertas",
+        addLabel: "Añadir Alertas",
+        src: "../alerts.html",
+        minW: 260,
+        minH: 220,
+        defW: 420,
+        defH: 340,
+        contextMenu: ({ menuEl, appendStandardFooter, positionMenu, api }) => {
+            menuEl.style.width = "305px";
+
+            const title = document.createElement("div");
+            title.className = "profile-ctx-title";
+            title.textContent = "Wolfy Alerts — Pruebas rápidas";
+            menuEl.appendChild(title);
+
+            const grp = document.createElement("div");
+            grp.className = "profile-ctx-group";
+            grp.innerHTML = `
+                <div class="profile-ctx-group-label">Probar alerta en vivo</div>
+                <div class="profile-ctx-btn-group" style="flex-wrap:wrap;">
+                    <button type="button" class="win98-btn" data-test-alert="follow">Follow</button>
+                    <button type="button" class="win98-btn" data-test-alert="subscription">Sub</button>
+                    <button type="button" class="win98-btn" data-test-alert="gift">Subs Regaladas</button>
+                    <button type="button" class="win98-btn" data-test-alert="donation">Donación</button>
+                    <button type="button" class="win98-btn" data-test-alert="bits">Bits</button>
+                    <button type="button" class="win98-btn" data-test-alert="raid">Raid</button>
+                </div>
+                <div class="profile-ctx-row" style="justify-content:flex-end;margin-top:4px;">
+                    <button type="button" class="win98-btn" id="ctx-alerts-clear">Limpiar cola</button>
+                </div>
+            `;
+
+            grp.querySelectorAll("[data-test-alert]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    void fetch(`${api.baseUrl}/alerts/test?type=${encodeURIComponent(btn.dataset.testAlert)}`, { method: "POST" }).catch(() => {});
+                });
+            });
+
+            grp.querySelector("#ctx-alerts-clear")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                void fetch(`${api.baseUrl}/alerts/clear`, { method: "POST" }).catch(() => {});
+            });
+
+            menuEl.appendChild(grp);
+            appendStandardFooter();
+            positionMenu();
+        }
+    });
+    
 })();

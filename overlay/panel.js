@@ -1709,7 +1709,8 @@ const BASE_WIDGET_LABELS = {
     counter: "Wolfy Stats",
     frame: "Marco de Juego",
     chat: "Chat MSN",
-    expositor: "Expositor"
+    expositor: "Expositor",
+    alerts: "Alertas"
 };
 
 function resolveWidgetDisplayName(w) {

@@ -14,6 +14,7 @@ public static void RegisterCoreRoutes(
         MediaService media,
         ExpositorService expositors,
         PluginManager plugins,
+        AlertsService alerts,
         Func<StreamlabsClient?> getStreamlabs,
         Func<TwitchClient?> getTwitch,
         Func<ChatHub?> getChatHub,
@@ -181,6 +182,104 @@ public static void RegisterCoreRoutes(
                 () => router.IsListening));
             return Task.CompletedTask;
         });
+        
+        // ---------------- ALERTAS EN TIEMPO REAL ----------------
+        router.MapGet("/alerts/stream", ctx =>
+        {
+            ctx.MarkDetached();
+            _ = Task.Run(() => sse.HandleAlertStreamAsync(
+                ctx.RawContext,
+                alerts.BuildConfigPayload(),
+                buildStatePayload(),
+                () => router.IsListening));
+            return Task.CompletedTask;
+        });
+
+        router.MapGet("/alerts/config", ctx => ctx.WriteJsonAsync(new
+        {
+            ok = true,
+            config = alerts.BuildConfigPayload()
+        }));
+
+        router.MapPost("/alerts/config", async ctx =>
+        {
+            using var doc = await ctx.ReadJsonBodyAsync();
+            bool ok = doc != null && alerts.UpdateConfigFromJson(doc.RootElement);
+            await ctx.WriteJsonAsync(new
+            {
+                ok,
+                config = alerts.BuildConfigPayload()
+            });
+        });
+
+        router.MapGet("/alerts/media", async ctx =>
+        {
+            var (found, bytes, mime) = await alerts.TryReadMediaAsync(ctx.GetQuery("type"), ctx.GetQuery("kind"));
+            if (!found)
+            {
+                ctx.WriteStatus(404);
+                return;
+            }
+            await ctx.WriteBytesAsync(bytes, mime);
+        });
+
+        router.MapPost("/alerts/media", async ctx =>
+        {
+            string type = ctx.GetQuery("type").Trim();
+            string kind = ctx.GetQuery("kind").Trim();
+            string name = ctx.GetQuery("name").Trim();
+            string mime = ctx.Request.ContentType ?? "";
+            byte[] data = await ctx.ReadBodyBytesAsync();
+
+            var (ok, error) = await alerts.SaveMediaAsync(type, kind, data, name, mime);
+            await ctx.WriteJsonAsync(new
+            {
+                ok,
+                error,
+                config = alerts.BuildConfigPayload()
+            }, ok ? 200 : 400);
+        });
+
+        router.MapAny("/alerts/media/reset", ctx =>
+        {
+            bool ok = alerts.ResetMedia(ctx.GetQuery("type"), ctx.GetQuery("kind"));
+            return ctx.WriteJsonAsync(new
+            {
+                ok,
+                config = alerts.BuildConfigPayload()
+            });
+        });
+
+        router.MapAny("/alerts/test", async ctx =>
+        {
+            string type = ctx.GetQuery("type").Trim();
+            string user = ctx.GetQuery("user").Trim();
+            string amount = ctx.GetQuery("amount").Trim();
+            string message = ctx.GetQuery("message").Trim();
+
+            if (ctx.IsPost)
+            {
+                using var doc = await ctx.ReadJsonBodyAsync();
+                if (doc != null)
+                {
+                    var r = doc.RootElement;
+                    if (r.TryGetProperty("type", out var t)) type = (t.GetString() ?? type).Trim();
+                    if (r.TryGetProperty("user", out var u)) user = (u.GetString() ?? user).Trim();
+                    if (r.TryGetProperty("amount", out var a)) amount = (a.GetString() ?? amount).Trim();
+                    if (r.TryGetProperty("message", out var m)) message = (m.GetString() ?? message).Trim();
+                }
+            }
+
+            var emitted = alerts.EmitTestAlert(type, user, amount, message);
+            await ctx.WriteJsonAsync(new { ok = emitted != null, alert = emitted });
+        });
+
+        router.MapAny("/alerts/clear", ctx =>
+        {
+            alerts.ClearQueue();
+            return ctx.WriteJsonAsync(new { ok = true });
+        });
+        
         
         // ---------------- OAUTH TWITCH ----------------
         router.MapAny("/twitch/callback", async ctx =>
